@@ -10,10 +10,6 @@ services:
     build: ./painel
   calendario:
     build: ./calendario
-    environment:
-      JWT_SECRET: ${JWT_SECRET:-troque-este-segredo-local}
-      ADMIN_USER: ${ADMIN_USER:-carol}
-      ADMIN_PASS: ${ADMIN_PASS:-senha-local-123}
     volumes:
       - cal-data:/data
 volumes:

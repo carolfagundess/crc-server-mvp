@@ -12,17 +12,8 @@ Abra http://localhost:8080/
 - `/` portal com os cards
 - `/app/` painel CRC (baixado do GitHub, branch homolog, na hora do build)
 - `/calendario/` Escalas da equipe (público, só leitura: Visão mensal + Horários da equipe)
-- `/calendario/login` login da equipe (JWT, 1h)
-- `/calendario/admin` gestão: adicionar/editar/remover reforços (salvos no servidor)
 
-Login local padrão: usuário `carol`, senha `senha-local-123`.
-Para trocar, crie um arquivo `.env` ao lado do compose.yml:
-```
-ADMIN_USER=carol
-ADMIN_PASS=uma-senha-forte
-JWT_SECRET=um-texto-aleatorio-longo
-```
-e rode `docker compose up -d` de novo.
+Esta versão é o **protótipo público** (só leitura): sem login e sem tela de gestão.
 
 ## Comandos úteis
 - Ver logs: `docker compose logs -f`
@@ -40,18 +31,16 @@ srv-local/
    │  ├─ server.js              ponto de entrada
    │  ├─ config/env.js          variáveis de ambiente
    │  ├─ routes/index.js        rotas → controllers
-   │  ├─ controllers/           auth, reforço, status, páginas
+   │  ├─ controllers/           escala, reforço, status, páginas
    │  ├─ models/reforcoModel.js dados + validação (JSON no volume)
-   │  ├─ services/              JWT e login (com limite de tentativas)
-   │  ├─ middlewares/           requireAuth (exige JWT)
    │  └─ utils/http.js
-   ├─ views/                    index.html (público e /admin), login.html
+   ├─ views/                    index.html
    └─ public/css · public/js    estilos e scripts do front
 ```
 
 ## Dados (JSON, volume `cal-data`)
 - `escala.json`: agentes, folgas de sábado, férias, feriados e horários predefinidos. Na primeira subida é copiado de `calendario/data-inicial/escala.json`.
-- `reforcos.json`: reforços adicionados na /admin.
+- `reforcos.json`: reforços (nesta versão, só leitura).
 
 Para mudar agentes, férias ou feriados, edite o `escala.json` do volume:
 ```powershell
@@ -63,4 +52,4 @@ Basta recarregar a página; não precisa reiniciar.
 
 ## Como funciona
 Caddy (porta 8080) roteia por caminho: `/app/*` → container painel, `/calendario/*` → container calendário (Node, sem dependências), resto → portal estático.
-A API `/calendario/api/reforcos` exige JWT (HS256, 1h) para POST/PUT/DELETE; GET é público. Tema claro por padrão; o botão lua/sol salva a escolha no navegador. Na VM é o mesmo compose, só trocando a porta para 80.
+A API é só leitura (`/calendario/api/escala`, `/calendario/api/reforcos`). Tema claro por padrão; o botão lua/sol salva a escolha no navegador. Na VM é o mesmo compose, só trocando a porta para 80.
