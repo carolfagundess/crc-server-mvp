@@ -27,6 +27,11 @@ a.card:hover,a.card:focus-visible{border-color:#60a5fa;transform:translateY(-2px
 footer{margin-top:44px;padding-top:18px;border-top:1px solid #1e3a70;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#7d8bab;font-size:12px}
 footer b{color:#60a5fa}footer .mid{display:inline-flex;align-items:center;gap:6px}
 @media(max-width:640px){body{padding:24px 18px}h1{font-size:24px}.top{margin-bottom:28px}.card{min-height:0}.card p{display:none}footer{flex-direction:column;text-align:center;align-items:center}}
+main{text-align:center}
+.cards{grid-template-columns:repeat(2,300px);justify-content:center;gap:28px}
+.card{min-height:280px;padding:28px;text-align:left}
+.card p{font-size:14px}
+@media(max-width:700px){.cards{grid-template-columns:minmax(0,340px)}.card{min-height:0}}
 </style>
 </head>
 <body><div class="wrap">
@@ -36,7 +41,6 @@ footer b{color:#60a5fa}footer .mid{display:inline-flex;align-items:center;gap:6p
 <div class="cards">
 <a class="card" href="/app/"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div><h3>Painel CRC</h3><p>Painel de ferramentas do setor.</p><div class="ft"><span class="path">/app/</span><span class="go">Abrir →</span></div></a>
 <a class="card" href="/calendario/"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg></div><h3>Escalas da equipe <span class="tag">público</span></h3><p>Calendário mensal de Fila, Grid e DigiSac. Visualização pública.</p><div class="ft"><span class="path">/calendario/</span><span class="go">Ver agenda →</span></div></a>
-<div class="card soon" aria-disabled="true"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div><h3>Novo serviço</h3><p>Espaço reservado para próximos apps.</p><div class="ft"><span class="path">/…/</span><span>em breve</span></div></div>
 </div>
 </main>
 <footer><span>CRC Server <b>v1.0</b> · atualizado em 09/12/2026</span><span class="mid"><i class="dot" id="dot"></i><span id="svc">verificando serviços…</span></span></footer>
