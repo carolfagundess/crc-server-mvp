@@ -1,0 +1,35 @@
+// Rotas: mapeia método + caminho para controllers.
+const auth = require('../controllers/authController');
+const reforco = require('../controllers/reforcoController');
+const status = require('../controllers/statusController');
+const page = require('../controllers/pageController');
+const requireAuth = require('../middlewares/requireAuth');
+const { json } = require('../utils/http');
+
+const routes = [
+  ['GET', '/', page.view('index')],
+  ['GET', '/admin', page.view('index')], // a própria página exige login (via /api/me)
+  ['GET', '/login', page.view('login')],
+  ['GET', '/api/status', status.show],
+  ['POST', '/api/login', auth.login],
+  ['GET', '/api/me', requireAuth(auth.me)],
+  ['GET', '/api/reforcos', reforco.index],
+  ['POST', '/api/reforcos', requireAuth(reforco.store)],
+  ['PUT', '/api/reforcos/:id', requireAuth(reforco.update)],
+  ['DELETE', '/api/reforcos/:id', requireAuth(reforco.destroy)],
+].map(([method, pattern, handler]) => ({ method, handler, re: new RegExp('^' + pattern.replace(/:(\w+)/g, '(?<$1>[^/]+)') + '$') }));
+
+module.exports = (req, res) => {
+  const pathname = new URL(req.url, 'http://x').pathname;
+  if (pathname.length > 1 && pathname.endsWith('/')) { res.writeHead(301, { Location: '../' + pathname.replace(/\/+$/, '').split('/').pop() }); return res.end(); }
+  let pathMatched = false;
+  for (const r of routes) {
+    const m = r.re.exec(pathname);
+    if (!m) continue;
+    pathMatched = true;
+    if (r.method === req.method) return r.handler(req, res, m.groups || {});
+  }
+  if (pathMatched) return json(res, 405, { error: 'método não permitido' });
+  if (pathname.startsWith('/api/')) return json(res, 404, { error: 'não encontrado' });
+  return page.static(req, res);
+};

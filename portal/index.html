@@ -1,24 +1,56 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CRC Server</title><style>
-*{box-sizing:border-box;margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif}
-body{background:#0f172a;color:#e2e8f0;min-height:100vh;padding:36px 48px}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px;max-width:1100px;margin-inline:auto}
-.logo{font-weight:800;font-size:20px}.logo b{color:#38bdf8}
-.st{font-size:12px;color:#4ade80;border:1px solid #166534;padding:4px 10px;border-radius:20px}
-main{max-width:1100px;margin:0 auto}h1{font-size:30px;margin-bottom:6px}.sub{color:#94a3b8;margin-bottom:32px}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>CRC Server</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#0b1530;color:#e8eefc;min-height:100vh;padding:40px 48px;font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif}
+.wrap{max-width:1100px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:48px}
+.logo{font-weight:800;font-size:21px}.logo b{color:#60a5fa}
+.st{font-size:12px;color:#4ade80;border:1px solid #166534;padding:4px 11px;border-radius:20px;display:inline-flex;align-items:center;gap:6px}
+.st i,.dot{width:8px;height:8px;border-radius:50%;background:#4ade80;display:inline-block}
+.st.off{color:#fbbf24;border-color:#92400e}.st.off i{background:#fbbf24}
+h1{font-size:32px;margin-bottom:6px}.sub{color:#a9b6d3;margin-bottom:34px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.card{background:#1e293b;border:1px solid #334155;border-radius:14px;padding:22px;min-height:190px;display:flex;flex-direction:column;color:inherit;text-decoration:none;transition:.15s}
-a.card:hover{border-color:#38bdf8;transform:translateY(-2px)}
-.ic{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-size:22px;margin-bottom:14px}
-.card h3{font-size:18px;margin-bottom:6px}.card p{color:#94a3b8;font-size:13px;flex:1}
-.ft{display:flex;justify-content:space-between;margin-top:14px;font-size:12px}.path{font-family:monospace;color:#64748b}.go{color:#38bdf8;font-weight:600}
-.tag{font-size:11px;padding:3px 8px;border-radius:10px;background:#14532d;color:#86efac;vertical-align:middle}
-.soon{opacity:.55;border-style:dashed}footer{margin-top:40px;color:#475569;font-size:12px;text-align:center}
-@media(max-width:640px){body{padding:22px 18px}h1{font-size:22px}}
-</style></head><body>
-<div class="top"><div class="logo">CRC <b>Server</b></div><span class="st">● online</span></div>
-<main><h1>Olá 👋</h1><p class="sub">Escolha um serviço para abrir.</p>
+.card{background:#12224a;border:1px solid #1e3a70;border-radius:14px;padding:22px;min-height:192px;display:flex;flex-direction:column;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
+a.card:hover,a.card:focus-visible{border-color:#60a5fa;transform:translateY(-2px);outline:none}
+.ic{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;margin-bottom:16px;background:#1d4ed8;color:#fff}
+.ic svg{width:22px;height:22px}
+.card h3{font-size:18px;margin-bottom:6px;display:flex;align-items:center;gap:8px}.card p{color:#a9b6d3;font-size:13px;flex:1;line-height:1.5}
+.ft{display:flex;justify-content:space-between;margin-top:18px;font-size:12px}.path{font-family:ui-monospace,Consolas,monospace;color:#7d8bab}.go{color:#60a5fa;font-weight:600}
+.tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;background:#14532d;color:#86efac}
+.soon{background:transparent;border-style:dashed;opacity:.55}.soon .ic{background:#1e3a70;color:#7d8bab}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid #1e3a70;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#7d8bab;font-size:12px}
+footer b{color:#60a5fa}footer .mid{display:inline-flex;align-items:center;gap:6px}
+@media(max-width:640px){body{padding:24px 18px}h1{font-size:24px}.top{margin-bottom:28px}.card{min-height:0}.card p{display:none}footer{flex-direction:column;text-align:center;align-items:center}}
+</style>
+</head>
+<body><div class="wrap">
+<div class="top"><div class="logo">CRC <b>Server</b></div><span class="st" id="st"><i></i><span>online</span></span></div>
+<main>
+<h1>Olá, Carol 👋</h1><p class="sub">Escolha um serviço para abrir.</p>
 <div class="cards">
-<a class="card" href="/app/"><div class="ic" style="background:#0c4a6e">📊</div><h3>Painel CRC</h3><p>Painel de monitoramento e gestão RADIUS.</p><div class="ft"><span class="path">/app/</span><span class="go">Abrir →</span></div></a>
-<a class="card" href="/calendario/"><div class="ic" style="background:#3b0764">📅</div><h3>Calendário <span class="tag">público</span></h3><p>Qualquer pessoa vê os eventos. Login só para criar/editar.</p><div class="ft"><span class="path">/calendario/</span><span class="go">Ver agenda →</span></div></a>
-<div class="card soon"><div class="ic" style="background:#334155">＋</div><h3>Novo serviço</h3><p>Espaço reservado para próximos apps.</p><div class="ft"><span class="path">/…/</span><span style="color:#64748b">em breve</span></div></div>
-</div><footer>Servido por Caddy · Docker</footer></main></body></html>
+<a class="card" href="/app/"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div><h3>Painel CRC</h3><p>Painel de ferramentas do setor.</p><div class="ft"><span class="path">/app/</span><span class="go">Abrir →</span></div></a>
+<a class="card" href="/calendario/"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg></div><h3>Escalas da equipe <span class="tag">público</span></h3><p>Calendário mensal de Fila, Grid e DigiSac. Visualização pública.</p><div class="ft"><span class="path">/calendario/</span><span class="go">Ver agenda →</span></div></a>
+<div class="card soon" aria-disabled="true"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div><h3>Novo serviço</h3><p>Espaço reservado para próximos apps.</p><div class="ft"><span class="path">/…/</span><span>em breve</span></div></div>
+</div>
+</main>
+<footer><span>CRC Server <b>v1.0</b> · atualizado em 09/12/2026</span><span class="mid"><i class="dot" id="dot"></i><span id="svc">verificando serviços…</span></span><span>Suporte: equipe CRC · ramal a confirmar</span></footer>
+</div>
+<script>
+(async()=>{
+  const ok=async u=>{try{return (await fetch(u,{method:'GET',cache:'no-store'})).ok;}catch{return false;}};
+  const [painel,cal]=await Promise.all([ok('/app/'),fetch('/calendario/api/status',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]);
+  const ativos=1+(painel?1:0)+(cal?1:0); // portal + apps
+  let txt=ativos+' serviços ativos';
+  if(cal){const d=Math.floor(cal.uptime/86400),h=Math.floor(cal.uptime%86400/3600),m=Math.floor(cal.uptime%3600/60);txt+=' · uptime '+(d?d+'d':h?h+'h':m+'min');}
+  document.getElementById('svc').textContent=txt;
+  if(ativos<3){document.getElementById('dot').style.background='#fbbf24';const st=document.getElementById('st');st.classList.add('off');st.lastChild.textContent='parcial';}
+})();
+</script>
+</body>
+</html>

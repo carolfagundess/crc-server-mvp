@@ -11,7 +11,9 @@ Abra http://localhost:8080/
 
 - `/` portal com os cards
 - `/app/` painel CRC (baixado do GitHub, branch homolog, na hora do build)
-- `/calendario/` calendário: qualquer um vê; "Entrar" libera criar/editar/excluir
+- `/calendario/` Escalas da equipe (público, só leitura: Visão mensal + Horários da equipe)
+- `/calendario/login` login da equipe (JWT, 1h)
+- `/calendario/admin` gestão: adicionar/editar/remover reforços (salvos no servidor)
 
 Login local padrão: usuário `carol`, senha `senha-local-123`.
 Para trocar, crie um arquivo `.env` ao lado do compose.yml:
@@ -24,9 +26,29 @@ e rode `docker compose up -d` de novo.
 
 ## Comandos úteis
 - Ver logs: `docker compose logs -f`
-- Parar: `docker compose down` (os eventos ficam no volume `cal-data`)
+- Parar: `docker compose down` (os reforços ficam no volume `cal-data`)
 - Atualizar painel do GitHub: `docker compose build --no-cache painel; docker compose up -d`
+
+## Estrutura (MVC)
+```
+srv-local/
+├─ compose.yml · Caddyfile      infraestrutura (proxy + containers)
+├─ portal/index.html            página inicial (/)
+├─ painel/Dockerfile            painel CRC, baixado do GitHub no build
+└─ calendario/                  app Escalas (Node, sem dependências)
+   ├─ src/
+   │  ├─ server.js              ponto de entrada
+   │  ├─ config/env.js          variáveis de ambiente
+   │  ├─ routes/index.js        rotas → controllers
+   │  ├─ controllers/           auth, reforço, status, páginas
+   │  ├─ models/reforcoModel.js dados + validação (JSON no volume)
+   │  ├─ services/              JWT e login (com limite de tentativas)
+   │  ├─ middlewares/           requireAuth (exige JWT)
+   │  └─ utils/http.js
+   ├─ views/                    index.html (público e /admin), login.html
+   └─ public/css · public/js    estilos e scripts do front
+```
 
 ## Como funciona
 Caddy (porta 8080) roteia por caminho: `/app/*` → container painel, `/calendario/*` → container calendário (Node, sem dependências), resto → portal estático.
-A API exige JWT (HS256, 1h) para POST/PUT/DELETE; GET é público. Na VM é o mesmo compose, só trocando a porta para 80.
+A API `/calendario/api/reforcos` exige JWT (HS256, 1h) para POST/PUT/DELETE; GET é público. Tema claro por padrão; o botão lua/sol salva a escolha no navegador. Na VM é o mesmo compose, só trocando a porta para 80.

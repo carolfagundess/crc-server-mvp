@@ -1,8 +1,11 @@
 FROM node:22-alpine
 WORKDIR /app
-COPY server.js ./
+COPY src ./src
+COPY views ./views
 COPY public ./public
 ENV DATA_DIR=/data
+# o volume de dados precisa pertencer ao usuário sem privilégios
+RUN mkdir -p /data && chown node:node /data
 EXPOSE 3000
 USER node
-CMD ["node", "server.js"]
+CMD ["node", "src/server.js"]

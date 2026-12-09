@@ -1,4 +1,10 @@
 :80 {
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy no-referrer
+		-Server
+	}
 	redir /app /app/
 	handle_path /app/* {
 		reverse_proxy painel:80
