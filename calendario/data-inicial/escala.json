@@ -1,0 +1,274 @@
+{
+  "_info": "Dados da escala. dias: SF = segunda a sexta, TS = terça a sábado. folgaSabado: ciclo de 4 semanas a partir de 14/12/2026 (null = ambos trabalham). tabela: horário exibido em Horários da equipe, quando diferente.",
+  "agentes": [
+    {
+      "id": "maia",
+      "nome": "GUSTAVO MAIA",
+      "dias": "TS",
+      "entrada": "08:22",
+      "intervalo": "11:30–12:30",
+      "saida": "17:46",
+      "area": "Fila",
+      "apelido": "Gustavo Maia",
+      "apelidoCurto": "Maia"
+    },
+    {
+      "id": "fabio",
+      "nome": "FABIO SCHREINER KUNZLER",
+      "dias": "TS",
+      "entrada": "08:03",
+      "intervalo": "13:00–14:00",
+      "saida": "17:27",
+      "area": "Fila",
+      "apelido": "Fabio",
+      "apelidoCurto": "Fabio"
+    },
+    {
+      "id": "schulz",
+      "nome": "GUSTAVO SAMUEL SCHULZ",
+      "dias": "SF",
+      "entrada": "08:22",
+      "intervalo": "11:30–12:30",
+      "saida": "17:46",
+      "area": "Fila"
+    },
+    {
+      "id": "peters",
+      "nome": "CARLOS OLIVEIRA PETERS",
+      "dias": "SF",
+      "entrada": "08:03",
+      "intervalo": "11:30–12:30",
+      "saida": "17:27",
+      "area": "Fila"
+    },
+    {
+      "id": "luis",
+      "nome": "LUIS EDUARDO JUNQUEIRA DA SILVA",
+      "dias": "SF",
+      "entrada": "09:00",
+      "intervalo": "12:48–14:24",
+      "saida": "19:00",
+      "area": "Fila"
+    },
+    {
+      "id": "marlon",
+      "nome": "MARLON RENAN KRUGER",
+      "dias": "SF",
+      "entrada": "08:00",
+      "intervalo": "12:42–13:54",
+      "saida": "17:36",
+      "area": "Fila / Projeto"
+    },
+    {
+      "id": "carolina",
+      "nome": "CAROLINA DA ROSA FAGUNDES",
+      "dias": "SF",
+      "entrada": "08:00",
+      "intervalo": "11:57–13:33",
+      "saida": "18:00",
+      "area": "Fila / Projeto",
+      "tabela": {
+        "entrada": "08:00",
+        "intervalo": "11:38–13:14",
+        "saida": "18:00"
+      }
+    },
+    {
+      "id": "weliton",
+      "nome": "WELITON PORTO",
+      "dias": "SF",
+      "entrada": "08:22",
+      "intervalo": "12:00–13:12",
+      "saida": "17:58",
+      "area": "Fila / Projeto",
+      "tabela": {
+        "entrada": "08:00",
+        "intervalo": "11:57–13:09",
+        "saida": "17:36"
+      }
+    },
+    {
+      "id": "stahnke",
+      "nome": "CARLOS ROBERTO STAHNKE",
+      "dias": "SF",
+      "entrada": "09:00",
+      "intervalo": "12:00–13:36",
+      "saida": "19:00",
+      "area": "DigiSac"
+    },
+    {
+      "id": "karolina",
+      "nome": "KAROLINA DE OLIVEIRA CUBERO",
+      "dias": "SF",
+      "entrada": "08:22",
+      "intervalo": "12:00–13:12",
+      "saida": "17:58",
+      "area": "Grid",
+      "tabela": {
+        "entrada": "08:24",
+        "intervalo": "12:00–13:12",
+        "saida": "18:00"
+      }
+    },
+    {
+      "id": "costa",
+      "nome": "GUSTAVO DE SOUZA COSTA",
+      "dias": "SF",
+      "entrada": "08:22",
+      "intervalo": "12:00–13:12",
+      "saida": "17:58",
+      "area": "Grid",
+      "tabela": {
+        "entrada": "08:24",
+        "intervalo": "12:00–13:12",
+        "saida": "18:00"
+      }
+    },
+    {
+      "id": "thomaz",
+      "nome": "THOMAZ GABRIEL PERINI",
+      "dias": "SF",
+      "entrada": "08:22",
+      "intervalo": "12:00–13:12",
+      "saida": "17:58",
+      "area": "Grid",
+      "tabela": {
+        "entrada": "08:00",
+        "intervalo": "12:00–13:12",
+        "saida": "18:00"
+      }
+    }
+  ],
+  "folgaSabado": [
+    "fabio",
+    null,
+    null,
+    "maia"
+  ],
+  "ferias": [
+    {
+      "agente": "maia",
+      "inicio": "2026-12-15",
+      "fim": "2027-01-03"
+    },
+    {
+      "agente": "luis",
+      "inicio": "2027-01-04",
+      "fim": "2027-01-17"
+    },
+    {
+      "agente": "fabio",
+      "inicio": "2027-02-16",
+      "fim": "2027-02-23"
+    },
+    {
+      "agente": "marlon",
+      "inicio": "2026-12-21",
+      "fim": "2027-01-03"
+    },
+    {
+      "agente": "carolina",
+      "inicio": "2027-01-04",
+      "fim": "2027-01-11"
+    },
+    {
+      "agente": "carolina",
+      "inicio": "2027-02-01",
+      "fim": "2027-02-14"
+    }
+  ],
+  "feriados": {
+    "2026-12-25": "Natal",
+    "2027-01-01": "Confraternização Universal",
+    "2027-03-26": "Sexta-feira Santa",
+    "2027-04-21": "Tiradentes",
+    "2027-05-01": "Dia do Trabalho",
+    "2027-09-07": "Independência do Brasil",
+    "2027-10-12": "Nossa Senhora Aparecida",
+    "2027-11-02": "Finados",
+    "2027-11-15": "Proclamação da República",
+    "2027-12-25": "Natal"
+  },
+  "horariosPredefinidos": [
+    {
+      "codigo": "CAD",
+      "entrada": "08:03",
+      "inicioIntervalo": "11:30",
+      "fimIntervalo": "12:30",
+      "saida": "17:27",
+      "rotulo": "Carlos P."
+    },
+    {
+      "codigo": "CCO",
+      "entrada": "09:00",
+      "inicioIntervalo": "12:00",
+      "fimIntervalo": "13:36",
+      "saida": "19:00",
+      "rotulo": "Carlos S."
+    },
+    {
+      "codigo": "CAD",
+      "entrada": "08:22",
+      "inicioIntervalo": "11:30",
+      "fimIntervalo": "12:30",
+      "saida": "17:46",
+      "rotulo": "Gustavo M. e Gustavo S."
+    },
+    {
+      "codigo": "INS",
+      "entrada": "08:24",
+      "inicioIntervalo": "12:00",
+      "fimIntervalo": "13:12",
+      "saida": "18:00",
+      "rotulo": "Karolina C. e Gustavo C."
+    },
+    {
+      "codigo": "CAD",
+      "entrada": "08:00",
+      "inicioIntervalo": "12:42",
+      "fimIntervalo": "13:54",
+      "saida": "17:36",
+      "rotulo": "Marlon K."
+    },
+    {
+      "codigo": "MAN",
+      "entrada": "08:00",
+      "inicioIntervalo": "11:57",
+      "fimIntervalo": "13:09",
+      "saida": "17:36",
+      "rotulo": "Weliton P."
+    },
+    {
+      "codigo": "MAN",
+      "entrada": "08:00",
+      "inicioIntervalo": "11:38",
+      "fimIntervalo": "13:14",
+      "saida": "18:00",
+      "rotulo": "Carolina F."
+    },
+    {
+      "codigo": "CCO",
+      "entrada": "09:00",
+      "inicioIntervalo": "12:48",
+      "fimIntervalo": "14:24",
+      "saida": "19:00",
+      "rotulo": "Luis S."
+    },
+    {
+      "codigo": "CAD",
+      "entrada": "08:03",
+      "inicioIntervalo": "13:00",
+      "fimIntervalo": "14:00",
+      "saida": "17:27",
+      "rotulo": "Fabio K."
+    },
+    {
+      "codigo": "",
+      "entrada": "08:00",
+      "inicioIntervalo": "12:00",
+      "fimIntervalo": "13:12",
+      "saida": "18:00",
+      "rotulo": "Thomaz P."
+    }
+  ]
+}

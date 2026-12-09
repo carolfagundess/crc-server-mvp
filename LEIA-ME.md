@@ -49,6 +49,18 @@ srv-local/
    └─ public/css · public/js    estilos e scripts do front
 ```
 
+## Dados (JSON, volume `cal-data`)
+- `escala.json`: agentes, folgas de sábado, férias, feriados e horários predefinidos. Na primeira subida é copiado de `calendario/data-inicial/escala.json`.
+- `reforcos.json`: reforços adicionados na /admin.
+
+Para mudar agentes, férias ou feriados, edite o `escala.json` do volume:
+```powershell
+docker compose cp calendario:/data/escala.json .\escala.json
+# edite o arquivo e depois:
+docker compose cp .\escala.json calendario:/data/escala.json
+```
+Basta recarregar a página; não precisa reiniciar.
+
 ## Como funciona
 Caddy (porta 8080) roteia por caminho: `/app/*` → container painel, `/calendario/*` → container calendário (Node, sem dependências), resto → portal estático.
 A API `/calendario/api/reforcos` exige JWT (HS256, 1h) para POST/PUT/DELETE; GET é público. Tema claro por padrão; o botão lua/sol salva a escolha no navegador. Na VM é o mesmo compose, só trocando a porta para 80.

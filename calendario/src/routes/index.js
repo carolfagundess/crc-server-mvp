@@ -2,6 +2,7 @@
 const auth = require('../controllers/authController');
 const reforco = require('../controllers/reforcoController');
 const status = require('../controllers/statusController');
+const escala = require('../controllers/escalaController');
 const page = require('../controllers/pageController');
 const requireAuth = require('../middlewares/requireAuth');
 const { json } = require('../utils/http');
@@ -13,6 +14,7 @@ const routes = [
   ['GET', '/api/status', status.show],
   ['POST', '/api/login', auth.login],
   ['GET', '/api/me', requireAuth(auth.me)],
+  ['GET', '/api/escala', escala.show],
   ['GET', '/api/reforcos', reforco.index],
   ['POST', '/api/reforcos', requireAuth(reforco.store)],
   ['PUT', '/api/reforcos/:id', requireAuth(reforco.update)],

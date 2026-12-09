@@ -1,19 +1,5 @@
-const sheet=[
-['maia','GUSTAVO MAIA','TS','08:22','11:30–12:30','17:46','Fila'],
-['fabio','FABIO SCHREINER KUNZLER','TS','08:03','13:00–14:00','17:27','Fila'],
-['schulz','GUSTAVO SAMUEL SCHULZ','SF','08:22','11:30–12:30','17:46','Fila'],
-['peters','CARLOS OLIVEIRA PETERS','SF','08:03','11:30–12:30','17:27','Fila'],
-['luis','LUIS EDUARDO JUNQUEIRA DA SILVA','SF','09:00','12:48–14:24','19:00','Fila'],
-['marlon','MARLON RENAN KRUGER','SF','08:00','12:42–13:54','17:36','Fila / Projeto'],
-['carolina','CAROLINA DA ROSA FAGUNDES','SF','08:00','11:57–13:33','18:00','Fila / Projeto'],
-['weliton','WELITON PORTO','SF','08:22','12:00–13:12','17:58','Fila / Projeto'],
-['stahnke','CARLOS ROBERTO STAHNKE','SF','09:00','12:00–13:36','19:00','DigiSac'],
-['karolina','KAROLINA DE OLIVEIRA CUBERO','SF','08:22','12:00–13:12','17:58','Grid'],
-['costa','GUSTAVO DE SOUZA COSTA','SF','08:22','12:00–13:12','17:58','Grid'],
-['thomaz','THOMAZ GABRIEL PERINI','SF','08:22','12:00–13:12','17:58','Grid']];
-// Ciclo de 4 semanas, sempre contado a partir de segunda, 14/12/2026.
-const saturdayOff=['fabio',null,null,'maia'];
-const shortOff={fabio:'Fabio',maia:'Gustavo Maia'};
+// Dados da escala vêm do servidor (escala.json). Formato interno igual ao original.
+let sheet=[],saturdayOff=[],shortOff={},mobileOff={},holidays={},vacations=[],presets=[],tableTimes={};
 const areas=['Fila','Fila / Projeto','Grid','DigiSac'];
 const weekdays=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
 const $=id=>document.getElementById('crc-'+id);
@@ -22,19 +8,9 @@ const dateFmt=new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'2-digit',tim
 const fullFmt=new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'UTC'});
 const namesFmt=new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric',timeZone:'UTC'});
 const firstUpper=s=>s.charAt(0).toUpperCase()+s.slice(1);
-const holidays={'2026-12-25':'Natal','2027-01-01':'Confraternização Universal','2027-03-26':'Sexta-feira Santa','2027-04-21':'Tiradentes','2027-05-01':'Dia do Trabalho','2027-09-07':'Independência do Brasil','2027-10-12':'Nossa Senhora Aparecida','2027-11-02':'Finados','2027-11-15':'Proclamação da República','2027-12-25':'Natal'};
 const holName=n=>n>=0?holidays[d(n).toISOString().slice(0,10)]||null:null;
 const isHol=n=>!!holName(n);
 const off=n=>n>=0&&n%7===5&&!isHol(n)?saturdayOff[Math.floor(n/7)%saturdayOff.length]:null;
-// Períodos inclusivos, em formato AAAA-MM-DD. Férias não reiniciam o ciclo de folgas.
-const vacations=[
- ['maia','2026-12-15','2027-01-03'],
- ['luis','2027-01-04','2027-01-17'],
- ['fabio','2027-02-16','2027-02-23'],
- ['marlon','2026-12-21','2027-01-03'],
- ['carolina','2027-01-04','2027-01-11'],
- ['carolina','2027-02-01','2027-02-14']
-];
 function onVacation(n){const key=d(n).toISOString().slice(0,10);return vacations.filter(v=>v[1]<=key&&key<=v[2]);}
 // Reforços vêm do servidor (públicos para leitura; gravação só na /admin com JWT).
 const BASE=location.pathname.replace(/\/(admin|login)?\/?$/,'/');
@@ -50,6 +26,14 @@ async function api(method,path,data){
  if(r.status===401&&ADMIN){localStorage.removeItem(TOKEN_KEY);location.href=BASE+'login';throw new Error('login');}
  if(!r.ok){let m='Erro '+r.status;try{m=(await r.json()).error||m;}catch{}throw new Error(m);}
  return r.status===204?null:r.json();
+}
+async function loadEscala(){
+ const e=await api('GET','escala');
+ sheet=e.agentes.map(a=>[a.id,a.nome,a.dias,a.entrada,a.intervalo,a.saida,a.area]);
+ saturdayOff=e.folgaSabado;holidays=e.feriados;vacations=e.ferias.map(v=>[v.agente,v.inicio,v.fim]);presets=e.horariosPredefinidos||[];
+ shortOff={};mobileOff={};tableTimes={};
+ for(const a of e.agentes){shortOff[a.id]=a.apelido||a.nome;mobileOff[a.id]=a.apelidoCurto||a.apelido||a.nome;if(a.tabela)tableTimes[a.id]=[a.tabela.entrada,a.tabela.intervalo,a.tabela.saida];}
+ $('template').replaceChildren(new Option('Escolha um horário',''),...presets.map(h=>new Option(h.entrada+'–'+h.inicioIntervalo+' / '+h.fimIntervalo+'–'+h.saida+(h.rotulo?' · '+h.rotulo:''),[h.codigo||'',h.entrada,h.inicioIntervalo,h.fimIntervalo,h.saida].join('|'))));
 }
 async function loadReinforcements(){
  try{all=await api('GET','reforcos');}catch{all=[];}
@@ -79,7 +63,6 @@ const monthFmt=new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric',time
 const dayMs=86400000;
 const areaAbbr=['F','P','G','D'];
 const areaCell=['Fila','Projeto','Grid','DigiSac'];
-const mobileOff={fabio:'Fabio',maia:'Maia'};
 function selectDay(n){selected=n;for(const b of $('dates').querySelectorAll('button'))b.setAttribute('aria-pressed',String(Number(b.dataset.n)===n));renderDetail();renderReinforcement(n);}
 function showMonth(m,keep=null){
  month=Math.max(0,m);
@@ -185,11 +168,11 @@ $('logout').addEventListener('click',()=>{localStorage.removeItem(TOKEN_KEY);loc
   $('admin').hidden=false;$('admin-list').hidden=false;$('sector-card').hidden=true;document.title='CRC Escalas · Gestão';
   setTimeout(()=>{localStorage.removeItem(TOKEN_KEY);location.href=BASE+'login?expirou=1';},Math.max(0,me.exp*1000-Date.now()));
  }
- await loadReinforcements();showMonth(0);if(ADMIN)renderAdminList();
+ await loadEscala();renderRoster();await loadReinforcements();showMonth(0);if(ADMIN)renderAdminList();
 })();
 // Escala regular do setor, conforme a tabela de referência; independente do calendário diário.
-{
- const adjustments={carolina:['08:00','11:38–13:14','18:00'],weliton:['08:00','11:57–13:09','17:36'],karolina:['08:24','12:00–13:12','18:00'],costa:['08:24','12:00–13:12','18:00'],thomaz:['08:00','12:00–13:12','18:00']};
+function renderRoster(){
+ const adjustments=tableTimes;
  const displayName=name=>name.toLocaleLowerCase('pt-BR').split(' ').map((part,i)=>i&&['da','das','de','do','dos'].includes(part)?part:firstUpper(part)).join(' ');
  const recurring=sheet.map(([id,name,days,start,interval,end,area])=>{const [a,b,c]=adjustments[id]||[start,interval,end];return {name:displayName(name),days,start:a,interval:b,end:c,area};});
  const row=(name,values)=>{const tr=el('tr'),th=el('th',name);th.scope='row';tr.append(th,...values.map(v=>el('td',String(v))));return tr;};
