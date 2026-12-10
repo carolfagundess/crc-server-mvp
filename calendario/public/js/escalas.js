@@ -95,7 +95,7 @@ function showMonth(m,keep=null){
   if(absent){const label=el('span',mobileOff[absent]+' · Folga','cal-chip cal-off cell-off');label.title='Folga: '+shortOff[absent];b.append(label);}
   if(gap){const label=el('span','Fila 18h–19h','cal-chip cal-gap cell-off');label.title='Cobertura pendente na Fila';b.append(label);}
   if(solo){const label=el('span','⚑ Sábado: '+people.length+(people.length===1?' agente':' agentes'),'cal-chip cal-gap cell-off');label.title='Sábado com menos de dois agentes na Fila';b.append(label);}
-  b.addEventListener('click',()=>selectDay(n));board.append(b);
+  b.addEventListener('click',ev=>{selectDay(n);if(ev.target.closest('.cell-off')){const t=document.querySelector('#crc-crews .cal-xtra')&&ev.target.closest('.cal-xtra')?document.querySelector('#crc-crews .cal-xtra').closest('li'):$('day');requestAnimationFrame(()=>t.scrollIntoView({block:'center'}));if(t.tagName==='LI'){t.classList.add('flash');setTimeout(()=>t.classList.remove('flash'),1600);}}});board.append(b);
  }
  selectDay(keep!==null&&keep>=Math.max(0,n0)&&keep<n0+total?keep:Math.max(0,n0));
 }

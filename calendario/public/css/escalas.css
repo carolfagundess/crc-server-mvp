@@ -273,3 +273,5 @@
 .crc-manual .cell-off{width:100%}
 .crc-manual .cal-legend>*,.crc-manual .controls>*,.crc-manual .cal-counts>*,.crc-manual .date>*{margin:0}
 .crc-manual .cal-counts .cal-chip{gap:3px}
+.crc-manual .cell-off{cursor:pointer}
+.crc-manual .crew li.flash{background:rgba(192,132,252,.22);border-radius:6px;transition:background .3s}
