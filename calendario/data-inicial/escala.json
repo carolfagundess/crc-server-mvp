@@ -1,5 +1,5 @@
 {
-  "_info": "Dados da escala. dias: SF = segunda a sexta, TS = terça a sábado. folgaSabado: ciclo de 4 semanas a partir de 14/12/2026 (null = ambos trabalham). tabela: horário exibido em Horários da equipe, quando diferente.",
+  "_info": "Dados da escala. dias: SF = segunda a sexta, TS = terça a sábado. folgaSabado: ciclo de 4 semanas a partir de 14/12/2026 (null = ambos trabalham).",
   "agentes": [
     {
       "id": "maia",
@@ -73,11 +73,6 @@
       "intervalo": "11:57–13:33",
       "saida": "18:00",
       "area": "Fila / Projeto",
-      "tabela": {
-        "entrada": "08:00",
-        "intervalo": "11:38–13:14",
-        "saida": "18:00"
-      },
       "cadastro": 3401
     },
     {
@@ -108,11 +103,6 @@
       "intervalo": "12:00–13:12",
       "saida": "17:58",
       "area": "Grid",
-      "tabela": {
-        "entrada": "08:24",
-        "intervalo": "12:00–13:12",
-        "saida": "18:00"
-      },
       "cadastro": 3192
     },
     {
@@ -123,11 +113,6 @@
       "intervalo": "12:00–13:12",
       "saida": "17:58",
       "area": "Grid",
-      "tabela": {
-        "entrada": "08:24",
-        "intervalo": "12:00–13:12",
-        "saida": "18:00"
-      },
       "cadastro": 1361
     },
     {
@@ -138,11 +123,6 @@
       "intervalo": "12:00–13:12",
       "saida": "17:58",
       "area": "Grid",
-      "tabela": {
-        "entrada": "08:00",
-        "intervalo": "12:00–13:12",
-        "saida": "18:00"
-      },
       "cadastro": 4306
     }
   ],
