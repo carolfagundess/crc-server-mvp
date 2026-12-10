@@ -1,0 +1,15 @@
+/* Tema CRC: azul-marinho, cards em vidro com faixa por categoria */
+:root{--bg:#0b1530;--bg2:#12224a;--bg3:#16295a;--border:#1e3a70;--border2:#2b4c8a;--accent:#1d4ed8;--accent-light:#60a5fa;--accent-bg:rgba(96,165,250,.15);--text:#e8eefc;--text2:#a9b6d3;--text3:#7d8bab}
+body{background:#0b1530 radial-gradient(1100px 520px at 60% -10%,#1b3a7a 0%,rgba(11,21,48,0) 70%) no-repeat fixed}.topbar,.sidebar{background:rgba(11,21,48,.6);backdrop-filter:blur(8px)}.main{background:transparent}.tool-card{background:rgba(18,34,74,.55);border:1px solid rgba(96,165,250,.18);backdrop-filter:blur(6px)}.tool-card:hover{border-color:#60a5fa;box-shadow:0 0 0 1px #60a5fa,0 14px 34px rgba(29,78,216,.35)}
+.tool-card{border-top:3px solid #60a5fa}.tool-card:has(.icon-green){border-top-color:#4ade80}.tool-card:has(.icon-amber){border-top-color:#fbbf24}.tool-card:has(.icon-purple){border-top-color:#c084fc}
+/* Navegação entre páginas */
+.crc-nav{display:flex;gap:4px;margin-left:24px}
+.crc-nav a{color:#a9b6d3;text-decoration:none;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid transparent}
+.crc-nav a:hover{color:#fff;border-color:#2b4c8a}
+.crc-nav a[aria-current=page]{color:#fff;background:#1d4ed8}
+.topbar-sep{flex:1}
+/* Navegação sempre no centro da barra do topo, igual em todas as páginas */
+.topbar,.bar,.topbar-in{position:relative}
+.crc-nav{position:absolute!important;left:50%;top:50%;transform:translate(-50%,-50%);margin:0!important}
+.crc-nav a{line-height:1.2;font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif}
+.crc-nav a{display:inline-flex;align-items:center;gap:6px}.crc-nav svg{flex:none;display:block}

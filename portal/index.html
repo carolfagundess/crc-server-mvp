@@ -4,56 +4,105 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>CRC Server</title>
+<title>CRC · Central de ferramentas</title>
 <style>
+/* Paleta CRC (azul-marinho) — a mesma em portal, painel, escalas e login */
+:root{--navy:#0b1530;--navy-2:#12224a;--navy-line:#1e3a70;--primary:#1d4ed8;--accent:#60a5fa;--on-navy:#e8eefc;--on-navy-2:#a9b6d3;--bg:#f4f6fb;--card:#fff;--text:#0b1530;--muted:#4c5672;--ok:#16a34a;--ok-soft:#dcfce7;--warn:#d97706}
 *{box-sizing:border-box;margin:0}
-body{background:#0b1530;color:#e8eefc;min-height:100vh;padding:40px 48px;font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif}
-.wrap{max-width:1100px;margin:0 auto}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:48px}
-.logo{font-weight:800;font-size:21px}.logo b{color:#60a5fa}
+body{min-height:100vh;background:var(--bg);color:var(--text);font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif;display:flex;flex-direction:column}
+.bar{background:var(--navy);color:var(--on-navy);display:flex;justify-content:space-between;align-items:center;padding:18px 40px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}.logo b{color:var(--accent)}
+.mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--primary),var(--accent));display:grid;place-items:center}.mark svg{width:16px;height:16px}
+.right{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--on-navy-2)}.right b{color:var(--on-navy);font-variant-numeric:tabular-nums}
 .st{font-size:12px;color:#4ade80;border:1px solid #166534;padding:4px 11px;border-radius:20px;display:inline-flex;align-items:center;gap:6px}
-.st i,.dot{width:8px;height:8px;border-radius:50%;background:#4ade80;display:inline-block}
-.st.off{color:#fbbf24;border-color:#92400e}.st.off i{background:#fbbf24}
-h1{font-size:32px;margin-bottom:6px}.sub{color:#a9b6d3;margin-bottom:34px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.card{background:#12224a;border:1px solid #1e3a70;border-radius:14px;padding:22px;min-height:192px;display:flex;flex-direction:column;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
-a.card:hover,a.card:focus-visible{border-color:#60a5fa;transform:translateY(-2px);outline:none}
-.ic{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;margin-bottom:16px;background:#1d4ed8;color:#fff}
-.ic svg{width:22px;height:22px}
-.card h3{font-size:18px;margin-bottom:6px;display:flex;align-items:center;gap:8px}.card p{color:#a9b6d3;font-size:13px;flex:1;line-height:1.5}
-.ft{display:flex;justify-content:space-between;margin-top:18px;font-size:12px}.path{font-family:ui-monospace,Consolas,monospace;color:#7d8bab}.go{color:#60a5fa;font-weight:600}
-.tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;background:#14532d;color:#86efac}
-.soon{background:transparent;border-style:dashed;opacity:.55}.soon .ic{background:#1e3a70;color:#7d8bab}
-footer{margin-top:44px;padding-top:18px;border-top:1px solid #1e3a70;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#7d8bab;font-size:12px}
-footer b{color:#60a5fa}footer .mid{display:inline-flex;align-items:center;gap:6px}
-@media(max-width:640px){body{padding:24px 18px}h1{font-size:24px}.top{margin-bottom:28px}.card{min-height:0}.card p{display:none}footer{flex-direction:column;text-align:center;align-items:center}}
-main{text-align:center}
-.cards{grid-template-columns:repeat(2,300px);justify-content:center;gap:28px}
-.card{min-height:280px;padding:28px;text-align:left}
-.card p{font-size:14px}
-@media(max-width:700px){.cards{grid-template-columns:minmax(0,340px)}.card{min-height:0}}
+.st.off{color:#fbbf24;border-color:#92400e}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
+.hero{background:var(--navy);color:var(--on-navy);padding:34px 24px 100px;text-align:center}
+.eyebrow{font:600 12px/1 ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.hero h1{font-size:36px;letter-spacing:-.02em;margin:12px 0 8px}.hero p{color:var(--on-navy-2)}
+main{width:100%;max-width:900px;margin:-66px auto 0;padding:0 24px 40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.tool{background:var(--card);border-radius:16px;padding:28px;box-shadow:0 12px 32px rgba(11,21,48,.12);border-top:4px solid var(--primary);min-height:250px;display:flex;flex-direction:column;gap:12px;color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.tool:hover,.tool:focus-visible{transform:translateY(-3px);box-shadow:0 18px 40px rgba(11,21,48,.18);outline:none}
+.tool.cal{border-top-color:var(--ok)}
+.ic{width:50px;height:50px;border-radius:12px;background:#dbe6fb;color:var(--primary);display:grid;place-items:center}.cal .ic{background:var(--ok-soft);color:var(--ok)}
+.ic svg{width:25px;height:25px}
+.tool h2{font-size:20px;display:flex;align-items:center;gap:8px}
+.tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;background:var(--ok-soft);color:#166534}
+.tool p{color:var(--muted);font-size:14px;line-height:1.55;flex:1}
+.ft{display:flex;justify-content:space-between;align-items:center}
+.svc{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ok)}.svc.off{color:var(--warn)}
+.btn{background:var(--primary);color:#fff;padding:9px 16px;border-radius:9px;font-weight:600;font-size:14px}.cal .btn{background:var(--ok)}
+.tool:hover .btn{filter:brightness(1.1)}
+footer{margin-top:auto;padding:18px 40px;color:#64748b;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #e2e8f0}
+footer b{color:var(--primary)}
+@media(max-width:700px){.bar,footer{padding:16px 18px}.right span:first-child{display:none}.hero h1{font-size:27px}main{grid-template-columns:1fr}.tool{min-height:0}}
+/* Fundo azul-marinho, cards brancos */
+/* P1: fundo inteiro azul-marinho, cards brancos */
+body{background:#0b1530 radial-gradient(1100px 520px at 50% -10%,#1b3a7a 0%,rgba(11,21,48,0) 70%) no-repeat}
+.bar{background:transparent;border-bottom:1px solid rgba(96,165,250,.15)}
+.hero{background:transparent;padding:56px 24px 44px}
+main{margin-top:0}
+.tool{box-shadow:0 18px 40px rgba(0,0,0,.35)}
+footer{color:#7d8bab;border-top-color:rgba(96,165,250,.12)}footer b{color:#60a5fa}
+/* Cards em vidro com faixa por categoria (igual ao painel) */
+.tool{background:rgba(18,34,74,.55);color:#e8eefc;border:1px solid rgba(96,165,250,.18);border-top:3px solid #60a5fa;backdrop-filter:blur(6px);box-shadow:none}
+.tool.cal{border-top-color:#4ade80}
+.tool:hover,.tool:focus-visible{border-color:#60a5fa;border-top-color:#60a5fa;box-shadow:0 0 0 1px #60a5fa,0 14px 34px rgba(29,78,216,.35)}
+.tool.cal:hover,.tool.cal:focus-visible{border-color:#4ade80;box-shadow:0 0 0 1px #4ade80,0 14px 34px rgba(22,163,74,.3)}
+.tool p{color:#a9b6d3}
+.ic{background:rgba(96,165,250,.15);color:#60a5fa}.cal .ic{background:rgba(74,222,128,.14);color:#4ade80}
+.tag{background:rgba(74,222,128,.14);color:#4ade80}
+.svc{color:#4ade80}.svc.off{color:#fbbf24}
+.btn{background:transparent;color:#60a5fa;padding:0}.cal .btn{background:transparent;color:#4ade80}
+.ft{border-top:1px solid rgba(96,165,250,.15);padding-top:14px}
+/* Sólido + botão preenchido */
+.tool{background:#16295a;border:1px solid #3b5a9a;border-top:5px solid #60a5fa;box-shadow:0 0 0 1px rgba(96,165,250,.25),0 18px 40px rgba(0,0,0,.45)}.tool.cal{border-top-color:#4ade80}.tool p{color:#d3dcf0}.tool h2{color:#fff}
+.btn{background:#1d4ed8;color:#fff;padding:9px 16px}.cal .btn{background:#16a34a;color:#fff}
+.crc-nav{display:flex;gap:4px;margin:0 auto 0 24px}.crc-nav a{color:#a9b6d3;text-decoration:none;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid transparent}.crc-nav a:hover{color:#fff;border-color:#2b4c8a}.crc-nav a[aria-current=page]{color:#fff;background:#1d4ed8}@media(max-width:700px){.crc-nav{display:none}}
+/* Navegação sempre no centro da barra do topo, igual em todas as páginas */
+.topbar,.bar,.topbar-in{position:relative}
+.crc-nav{position:absolute!important;left:50%;top:50%;transform:translate(-50%,-50%);margin:0!important}
+.crc-nav a{display:inline-flex;align-items:center;gap:6px}.crc-nav svg{flex:none;display:block}
 </style>
 </head>
-<body><div class="wrap">
-<div class="top"><div class="logo">CRC <b>Server</b></div><span class="st" id="st"><i></i><span>online</span></span></div>
+<body>
+<header class="bar">
+  <div class="logo"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>CRC <b>Server</b></div>
+  <nav class="crc-nav" aria-label="Páginas"><a href="/" aria-current="page"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Início</a><a href="/app/">Painel CRC</a><a href="/calendario/">Escalas</a></nav><div class="right"><span id="date"></span><b id="time"></b><span class="st" id="st"><i class="dot"></i><span>online</span></span></div>
+</header>
+<section class="hero">
+  <span class="eyebrow">Central de ferramentas</span>
+  <h1>Ferramentas do setor CRC</h1>
+  <p>Acesse os serviços da equipe em um só lugar.</p>
+</section>
 <main>
-<h1>Olá, Carol 👋</h1><p class="sub">Escolha um serviço para abrir.</p>
-<div class="cards">
-<a class="card" href="/app/"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div><h3>Painel CRC</h3><p>Painel de ferramentas do setor.</p><div class="ft"><span class="path">/app/</span><span class="go">Abrir →</span></div></a>
-<a class="card" href="/calendario/"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg></div><h3>Escalas da equipe <span class="tag">público</span></h3><p>Calendário mensal de Fila, Grid e DigiSac. Visualização pública.</p><div class="ft"><span class="path">/calendario/</span><span class="go">Ver agenda →</span></div></a>
-</div>
+  <a class="tool" href="/app/">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div>
+    <h2>Painel CRC</h2>
+    <p>Painel de ferramentas do setor.</p>
+    <div class="ft"><span class="svc" id="s-app"><i class="dot"></i><span>verificando…</span></span><span class="btn">Abrir painel →</span></div>
+  </a>
+  <a class="tool cal" href="/calendario/">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg></div>
+    <h2>Escalas da equipe <span class="tag">público</span></h2>
+    <p>Calendário mensal de Fila, Grid e DigiSac. Visualização pública.</p>
+    <div class="ft"><span class="svc" id="s-cal"><i class="dot"></i><span>verificando…</span></span><span class="btn">Ver agenda →</span></div>
+  </a>
 </main>
-<footer><span>CRC Server <b>v1.0</b> · atualizado em 09/12/2026</span><span class="mid"><i class="dot" id="dot"></i><span id="svc">verificando serviços…</span></span></footer>
-</div>
+<footer><span>CRC Server <b>v1.1</b> · atualizado em 10/12/2026</span><span id="svc">verificando serviços…</span></footer>
 <script>
+const $=id=>document.getElementById(id);
+const tick=()=>{const n=new Date();$('time').textContent=n.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});$('date').textContent=n.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'});};
+tick();setInterval(tick,30000);
 (async()=>{
-  const ok=async u=>{try{return (await fetch(u,{method:'GET',cache:'no-store'})).ok;}catch{return false;}};
-  const [painel,cal]=await Promise.all([ok('/app/'),fetch('/calendario/api/status',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]);
-  const ativos=1+(painel?1:0)+(cal?1:0); // portal + apps
-  let txt=ativos+' serviços ativos';
+  const app=await fetch('/app/',{cache:'no-store'}).then(r=>r.ok).catch(()=>false);
+  const cal=await fetch('/calendario/api/status',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+  const mark=(k,on)=>{const e=$('s-'+k);e.lastChild.textContent=on?'online':'indisponível';if(!on)e.classList.add('off');};
+  mark('app',app);mark('cal',!!cal);
+  const ativos=1+(app?1:0)+(cal?1:0);let txt=ativos+' serviços ativos';
   if(cal){const d=Math.floor(cal.uptime/86400),h=Math.floor(cal.uptime%86400/3600),m=Math.floor(cal.uptime%3600/60);txt+=' · uptime '+(d?d+'d':h?h+'h':m+'min');}
-  document.getElementById('svc').textContent=txt;
-  if(ativos<3){document.getElementById('dot').style.background='#fbbf24';const st=document.getElementById('st');st.classList.add('off');st.lastChild.textContent='parcial';}
+  $('svc').textContent=txt;
+  if(ativos<3){const st=$('st');st.classList.add('off');st.lastChild.textContent='parcial';}
 })();
 </script>
 </body>

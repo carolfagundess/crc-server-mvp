@@ -4,6 +4,7 @@
 		X-Frame-Options DENY
 		Referrer-Policy no-referrer
 		-Server
+		Cache-Control "no-cache"
 	}
 	redir /app /app/
 	handle_path /app/* {
