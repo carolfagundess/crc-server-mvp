@@ -65,7 +65,7 @@ const ul=el('ul');for(const [id,name,dias,start,interval,end] of list){const li=
 const monthFmt=new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric',timeZone:'UTC'});
 const dayMs=86400000;
 const areaAbbr=['F','P','G','D'];
-const areaCell=['Fila','Projeto','Grid','DigiSac'];
+const areaCell=['Fila','Fila/Proj.','Grid','DigiSac'];
 function selectDay(n){selected=n;for(const b of $('dates').querySelectorAll('button'))b.setAttribute('aria-pressed',String(Number(b.dataset.n)===n));renderDetail();renderReinforcement(n);}
 function showMonth(m,keep=null){
  month=Math.max(0,m);
@@ -84,11 +84,11 @@ function showMonth(m,keep=null){
   const away=onVacation(n), people=crew(n,away), absent=off(n), gap=pendingCoverage(n,away), solo=needsSaturday(n,people), hol=holName(n);
   const b=el('button','','date'+(i%7>=5?' weekend':'')+(absent?' has-off':'')+(hol?' is-holiday':'')+((gap||solo)?' has-gap':''));
   b.type='button';b.dataset.n=n;
-  const counts=areas.map(area=>people.filter(p=>p[6]===area||(area==='Fila'&&p[6]==='Fila / Projeto')).length);
+  const counts=areas.map(area=>people.filter(p=>p[6]===area).length);
   const info=areas.map((a,k)=>counts[k]&&k!==1?a+': '+counts[k]:'').filter(Boolean).join(', ');
   b.setAttribute('aria-label',namesFmt.format(d(n))+(info?', '+info:', sem escala')+(absent?', folga de '+shortOff[absent]:'')+(hol?', FERIADO: '+hol:'')+(solo?', sábado com menos de dois agentes na Fila':'')+(gap?', Fila das 18h às 19h sem cobertura':''));
   b.append(el('span',String(j+1),'day-num'));
-  if(people.length){const box=el('span','','cal-counts');box.setAttribute('aria-hidden','true');counts.forEach((v,k)=>{if(!v||k===1||k===2)return;const chip=el('span','','cal-chip a'+k);chip.title=areas[k]+': '+v;chip.append(el('span',areaCell[k]+' ','full-label'),el('span',areaAbbr[k]+' ','mini-label'),document.createTextNode(String(v)));box.append(chip);});b.append(box);}
+  if(people.length){const box=el('span','','cal-counts');box.setAttribute('aria-hidden','true');counts.forEach((v,k)=>{if(!v||k===2)return;const chip=el('span','','cal-chip a'+k);chip.title=areas[k]+': '+v;chip.append(el('span',areaCell[k]+' ','full-label'),el('span',areaAbbr[k]+' ','mini-label'),document.createTextNode(String(v)));box.append(chip);});b.append(box);}
   else if(!hol)b.append(el('span','Sem escala','mini'));
   {const xm=extraMonday(n,people);if(xm){b.classList.add('has-xtra');const label=el('span','⇄ '+(mobileOff[xm[0]]||xm[1])+' · segunda extra','cal-chip cal-xtra cell-off');label.title='Trabalha fora da escala padrão (compensa folga de sábado)';b.append(label);}}
   if(hol){const label=el('span','⚑ FERIADO','cal-chip cal-hol cell-off');label.title=hol;b.append(label);}
