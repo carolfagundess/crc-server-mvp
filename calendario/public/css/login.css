@@ -26,3 +26,7 @@ main>div{width:min(100%,400px)}
 .crc-nav a{color:#a9b6d3;text-decoration:none;font-size:.88rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid transparent}
 .crc-nav a:hover{color:#fff;border-color:#2b4c8a}
 .crc-nav a[aria-current=page]{color:#fff;background:#1d4ed8}
+/* Navegação sempre no centro da barra do topo, igual em todas as páginas */
+.topbar,.bar{position:relative}.topbar-in{position:static}
+.crc-nav{position:absolute!important;left:50%;top:50%;transform:translate(-50%,-50%);margin:0!important}
+.crc-nav a{font-size:13px;padding:6px 12px;line-height:1.2;font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif}

@@ -8,3 +8,7 @@ body{background:#0b1530 radial-gradient(1100px 520px at 60% -10%,#1b3a7a 0%,rgba
 .crc-nav a:hover{color:#fff;border-color:#2b4c8a}
 .crc-nav a[aria-current=page]{color:#fff;background:#1d4ed8}
 .topbar-sep{flex:1}
+/* Navegação sempre no centro da barra do topo, igual em todas as páginas */
+.topbar,.bar,.topbar-in{position:relative}
+.crc-nav{position:absolute!important;left:50%;top:50%;transform:translate(-50%,-50%);margin:0!important}
+.crc-nav a{line-height:1.2;font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif}
