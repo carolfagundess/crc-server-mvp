@@ -43,7 +43,7 @@ const coversLate=(start,end,from,to)=>start<='18:00'&&end>='19:00'&&(!from||to<=
 const pendingCoverage=(n,away)=>!isHol(n)&&n%7<=4&&away.some(v=>v[0]==='luis')&&!extras(n).some(a=>coversLate(a.start,a.end,a.from,a.to));
 // Terça a sábado: na semana da folga de sábado, trabalha na segunda (semana vira segunda a sexta).
 const weekOff=n=>n>=0?saturdayOff[Math.floor(n/7)%saturdayOff.length]||null:null;
-const regularCrew=(n,away)=>isHol(n)?[]:sheet.filter(p=>p[0]!==off(n)&&!away.some(v=>v[0]===p[0])&&(p[2]==='TS'?(n%7>=1&&n%7<=5)||(n%7===0&&weekOff(n)===p[0]):n%7<=4));
+const regularCrew=(n,away)=>isHol(n)?[]:sheet.filter(p=>p[0]!==off(n)&&!away.some(v=>v[0]===p[0])&&(p[2]==='TS'?(n%7>=1&&n%7<=5)||(n%7===0&&weekOff(n-7)===p[0]):n%7<=4));
 const crew=(n,away)=>[...regularCrew(n,away),...extras(n).map(a=>[a.agentId||a.id,a.name,'R',a.start,a.from?a.from+'–'+a.to:'',a.end,'Fila'])];
 const needsSaturday=(n,people)=>n%7===5&&!isHol(n)&&people.filter(p=>p[6]==='Fila'||p[6]==='Fila / Projeto').length<2;
 let month=0, selected=0;

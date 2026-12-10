@@ -10,7 +10,8 @@
       "saida": "17:46",
       "area": "Fila",
       "apelido": "Gustavo Maia",
-      "apelidoCurto": "Maia"
+      "apelidoCurto": "Maia",
+      "cadastro": 1267
     },
     {
       "id": "fabio",
@@ -21,7 +22,8 @@
       "saida": "17:27",
       "area": "Fila",
       "apelido": "Fabio",
-      "apelidoCurto": "Fabio"
+      "apelidoCurto": "Fabio",
+      "cadastro": 5856
     },
     {
       "id": "schulz",
@@ -30,7 +32,8 @@
       "entrada": "08:22",
       "intervalo": "11:30–12:30",
       "saida": "17:46",
-      "area": "Fila"
+      "area": "Fila",
+      "cadastro": 4039
     },
     {
       "id": "peters",
@@ -39,7 +42,8 @@
       "entrada": "08:03",
       "intervalo": "11:30–12:30",
       "saida": "17:27",
-      "area": "Fila"
+      "area": "Fila",
+      "cadastro": 844
     },
     {
       "id": "luis",
@@ -48,7 +52,8 @@
       "entrada": "09:00",
       "intervalo": "12:48–14:24",
       "saida": "19:00",
-      "area": "Fila"
+      "area": "Fila",
+      "cadastro": 3724
     },
     {
       "id": "marlon",
@@ -57,7 +62,8 @@
       "entrada": "08:00",
       "intervalo": "12:42–13:54",
       "saida": "17:36",
-      "area": "Fila / Projeto"
+      "area": "Fila / Projeto",
+      "cadastro": 1603
     },
     {
       "id": "carolina",
@@ -71,21 +77,18 @@
         "entrada": "08:00",
         "intervalo": "11:38–13:14",
         "saida": "18:00"
-      }
+      },
+      "cadastro": 3401
     },
     {
       "id": "weliton",
       "nome": "WELITON PORTO",
       "dias": "SF",
-      "entrada": "08:22",
-      "intervalo": "12:00–13:12",
-      "saida": "17:58",
+      "entrada": "08:00",
+      "intervalo": "11:57–13:09",
+      "saida": "17:36",
       "area": "Fila / Projeto",
-      "tabela": {
-        "entrada": "08:00",
-        "intervalo": "11:57–13:09",
-        "saida": "17:36"
-      }
+      "cadastro": 2011
     },
     {
       "id": "stahnke",
@@ -94,7 +97,8 @@
       "entrada": "09:00",
       "intervalo": "12:00–13:36",
       "saida": "19:00",
-      "area": "DigiSac"
+      "area": "DigiSac",
+      "cadastro": 989
     },
     {
       "id": "karolina",
@@ -108,7 +112,8 @@
         "entrada": "08:24",
         "intervalo": "12:00–13:12",
         "saida": "18:00"
-      }
+      },
+      "cadastro": 3192
     },
     {
       "id": "costa",
@@ -122,7 +127,8 @@
         "entrada": "08:24",
         "intervalo": "12:00–13:12",
         "saida": "18:00"
-      }
+      },
+      "cadastro": 1361
     },
     {
       "id": "thomaz",
@@ -136,14 +142,15 @@
         "entrada": "08:00",
         "intervalo": "12:00–13:12",
         "saida": "18:00"
-      }
+      },
+      "cadastro": 4306
     }
   ],
   "folgaSabado": [
     "fabio",
     null,
-    null,
-    "maia"
+    "maia",
+    null
   ],
   "ferias": [
     {
