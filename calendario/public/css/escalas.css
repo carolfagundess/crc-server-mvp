@@ -257,3 +257,19 @@
 .crc-manual .back{font-size:.9rem}
 /* Tema escuro: calendário fica claro dentro da moldura azul-marinho (melhor leitura) */
 :root[data-theme="dark"] .crc-manual .cal{--surface:#ffffff;--surface-2:#eef2f8;--fg:#0b1530;--muted:#4c5672;--subtle:#7d8bab;--border:#d5dceb;--border-strong:#b8c3da;--accent:#1d4ed8;--success:#047857;--success-soft:#d1fae5;--warning:#b45309;--warning-soft:#fef3c7;--danger:#b91c1c;--danger-soft:#fee2e2;--info:#1d4ed8;--info-soft:#dbeafe;background:#f4f6fb;color:#0b1530}
+/* Segunda extra (compensa folga de sábado) */
+.crc-manual .cal-xtra{--tone:#7c3aed;color:#6d28d9;background:#ede9fe;border:1px solid #c4b5fd}
+:root[data-theme="dark"] .crc-manual .crew .cal-xtra{color:#e9d5ff;background:rgba(192,132,252,.18);border-color:rgba(192,132,252,.4)}
+.crc-manual .date.has-xtra{box-shadow:inset 3px 0 0 #7c3aed}
+/* Legenda mais visível e alinhada */
+.crc-manual .cal-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface-2)}
+.crc-manual .cal-legend .cal-chip{display:inline-flex;align-items:center;min-height:24px;padding:3px 9px;font-size:.74rem;line-height:1}
+/* Botões anterior/próximo alinhados e do mesmo tamanho */
+.crc-manual .toolbar{align-items:flex-end}
+.crc-manual .controls{align-items:center}
+.crc-manual .controls .btn{display:inline-flex;align-items:center;justify-content:center;min-width:112px;height:40px;min-height:40px;padding:0 14px;border-radius:var(--radius-pill);line-height:1}
+/* Etiquetas centralizadas dentro do dia */
+.crc-manual .cal-counts .cal-chip,.crc-manual .cell-off{display:flex;align-items:center;justify-content:center;text-align:center;min-height:20px}
+.crc-manual .cell-off{width:100%}
+.crc-manual .cal-legend>*,.crc-manual .controls>*,.crc-manual .cal-counts>*,.crc-manual .date>*{margin:0}
+.crc-manual .cal-counts .cal-chip{gap:3px}

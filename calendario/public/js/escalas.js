@@ -44,6 +44,7 @@ const pendingCoverage=(n,away)=>!isHol(n)&&n%7<=4&&away.some(v=>v[0]==='luis')&&
 // Terça a sábado: na semana da folga de sábado, trabalha na segunda (semana vira segunda a sexta).
 const weekOff=n=>n>=0?saturdayOff[Math.floor(n/7)%saturdayOff.length]||null:null;
 const regularCrew=(n,away)=>isHol(n)?[]:sheet.filter(p=>p[0]!==off(n)&&!away.some(v=>v[0]===p[0])&&(p[2]==='TS'?(n%7>=1&&n%7<=5)||(n%7===0&&weekOff(n-7)===p[0]):n%7<=4));
+const extraMonday=(n,people)=>n%7===0&&!isHol(n)?people.find(p=>p[2]==='TS'&&weekOff(n-7)===p[0])||null:null;
 const crew=(n,away)=>[...regularCrew(n,away),...extras(n).map(a=>[a.agentId||a.id,a.name,'R',a.start,a.from?a.from+'–'+a.to:'',a.end,'Fila'])];
 const needsSaturday=(n,people)=>n%7===5&&!isHol(n)&&people.filter(p=>p[6]==='Fila'||p[6]==='Fila / Projeto').length<2;
 let month=0, selected=0;
@@ -60,7 +61,7 @@ $('crews').replaceChildren();
 if(!people.length){$('crews').append(el('p',isHol(n)?'Feriado: ninguém escalado.':'Sem equipe escalada nesta data.','muted empty-state'));return;}
 for(const area of areas){const list=people.filter(p=>p[6]===area);if(!list.length)continue;
 const sec=el('section','','crew');sec.dataset.area=area;
-const ul=el('ul');for(const [,name,,start,interval,end] of list){const li=el('li');li.append(el('strong',name),el('small',start+'–'+end+(interval?' · Intervalo '+interval:' · Sem intervalo registrado')));ul.append(li);}sec.append(el('h3',area+' · '+list.length),ul);$('crews').append(sec);}}
+const ul=el('ul');for(const [id,name,dias,start,interval,end] of list){const li=el('li');const xm=dias==='TS'&&n%7===0;const st=el('strong',name);if(xm)st.append(' ',el('span','⇄ segunda extra','cal-chip cal-xtra'));li.append(st,el('small',start+'–'+end+(interval?' · Intervalo '+interval:' · Sem intervalo registrado')));ul.append(li);}sec.append(el('h3',area+' · '+list.length),ul);$('crews').append(sec);}}
 const monthFmt=new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric',timeZone:'UTC'});
 const dayMs=86400000;
 const areaAbbr=['F','P','G','D'];
@@ -89,6 +90,7 @@ function showMonth(m,keep=null){
   b.append(el('span',String(j+1),'day-num'));
   if(people.length){const box=el('span','','cal-counts');box.setAttribute('aria-hidden','true');counts.forEach((v,k)=>{if(!v||k===1||k===2)return;const chip=el('span','','cal-chip a'+k);chip.title=areas[k]+': '+v;chip.append(el('span',areaCell[k]+' ','full-label'),el('span',areaAbbr[k]+' ','mini-label'),document.createTextNode(String(v)));box.append(chip);});b.append(box);}
   else if(!hol)b.append(el('span','Sem escala','mini'));
+  {const xm=extraMonday(n,people);if(xm){b.classList.add('has-xtra');const label=el('span','⇄ '+(mobileOff[xm[0]]||xm[1])+' · segunda extra','cal-chip cal-xtra cell-off');label.title='Trabalha fora da escala padrão (compensa folga de sábado)';b.append(label);}}
   if(hol){const label=el('span','⚑ FERIADO','cal-chip cal-hol cell-off');label.title=hol;b.append(label);}
   if(absent){const label=el('span',mobileOff[absent]+' · Folga','cal-chip cal-off cell-off');label.title='Folga: '+shortOff[absent];b.append(label);}
   if(gap){const label=el('span','Fila 18h–19h','cal-chip cal-gap cell-off');label.title='Cobertura pendente na Fila';b.append(label);}
