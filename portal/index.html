@@ -62,12 +62,13 @@ footer{color:#7d8bab;border-top-color:rgba(96,165,250,.12)}footer b{color:#60a5f
 /* Navegação sempre no centro da barra do topo, igual em todas as páginas */
 .topbar,.bar,.topbar-in{position:relative}
 .crc-nav{position:absolute!important;left:50%;top:50%;transform:translate(-50%,-50%);margin:0!important}
+.crc-nav a{display:inline-flex;align-items:center;gap:6px}.crc-nav svg{flex:none;display:block}
 </style>
 </head>
 <body>
 <header class="bar">
   <div class="logo"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>CRC <b>Server</b></div>
-  <nav class="crc-nav" aria-label="Páginas"><a href="/" aria-current="page">⌂ Início</a><a href="/app/">Painel CRC</a><a href="/calendario/">Escalas</a></nav><div class="right"><span id="date"></span><b id="time"></b><span class="st" id="st"><i class="dot"></i><span>online</span></span></div>
+  <nav class="crc-nav" aria-label="Páginas"><a href="/" aria-current="page"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Início</a><a href="/app/">Painel CRC</a><a href="/calendario/">Escalas</a></nav><div class="right"><span id="date"></span><b id="time"></b><span class="st" id="st"><i class="dot"></i><span>online</span></span></div>
 </header>
 <section class="hero">
   <span class="eyebrow">Central de ferramentas</span>

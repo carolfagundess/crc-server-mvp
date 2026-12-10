@@ -30,3 +30,4 @@ main>div{width:min(100%,400px)}
 .topbar,.bar{position:relative}.topbar-in{position:static}
 .crc-nav{position:absolute!important;left:50%;top:50%;transform:translate(-50%,-50%);margin:0!important}
 .crc-nav a{font-size:13px;padding:6px 12px;line-height:1.2;font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif}
+.crc-nav a{display:inline-flex;align-items:center;gap:6px}.crc-nav svg{flex:none;display:block}
