@@ -4,9 +4,9 @@ const { jwtSecret, jwtTtlSeconds } = require('../config/env');
 const b64 = b => Buffer.from(b).toString('base64url');
 const mac = data => crypto.createHmac('sha256', jwtSecret).update(data).digest('base64url');
 
-exports.sign = sub => {
+exports.sign = (sub, role = 'admin') => {
   const h = b64(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));
-  const p = b64(JSON.stringify({ sub, exp: Math.floor(Date.now() / 1000) + jwtTtlSeconds }));
+  const p = b64(JSON.stringify({ sub, role, exp: Math.floor(Date.now() / 1000) + jwtTtlSeconds }));
   return `${h}.${p}.${mac(`${h}.${p}`)}`;
 };
 

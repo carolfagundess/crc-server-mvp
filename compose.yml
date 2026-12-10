@@ -12,8 +12,15 @@ services:
     build: ./calendario
     environment:
       JWT_SECRET: ${JWT_SECRET:-troque-este-segredo-local}
-      ADMIN_USER: ${ADMIN_USER:-carol}
-      ADMIN_PASS: ${ADMIN_PASS:-senha-local-123}
+      AUTH_PROVIDER: ${AUTH_PROVIDER:-local}
+      ADMIN_USER: ${ADMIN_USER:-admin}
+      ADMIN_PASS_HASH: ${ADMIN_PASS_HASH:-}
+      ADMIN_PASS: ${ADMIN_PASS:-}
+      ENTRA_TENANT_ID: ${ENTRA_TENANT_ID:-}
+      ENTRA_CLIENT_ID: ${ENTRA_CLIENT_ID:-}
+      ENTRA_CLIENT_SECRET: ${ENTRA_CLIENT_SECRET:-}
+      ENTRA_ADMIN_GROUP_ID: ${ENTRA_ADMIN_GROUP_ID:-}
+      ENTRA_REDIRECT_URI: ${ENTRA_REDIRECT_URI:-}
     volumes:
       - cal-data:/data
 volumes:

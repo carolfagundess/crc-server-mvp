@@ -64,3 +64,9 @@ Basta recarregar a página; não precisa reiniciar.
 ## Como funciona
 Caddy (porta 8080) roteia por caminho: `/app/*` → container painel, `/calendario/*` → container calendário (Node, sem dependências), resto → portal estático.
 A API `/calendario/api/reforcos` exige JWT (HS256, 1h) para POST/PUT/DELETE; GET é público. Tema claro por padrão; o botão lua/sol salva a escolha no navegador. Na VM é o mesmo compose, só trocando a porta para 80.
+
+## Login do admin
+- Hoje: `AUTH_PROVIDER=local`, usuário `ADMIN_USER` e senha em hash `ADMIN_PASS_HASH` no `.env`.
+  Gerar hash: `node calendario/scripts/hash-senha.js "<senha>"` (no `.env`, troque cada `$` por `$$`).
+- Futuro (Microsoft Entra ID): preencher `ENTRA_*` no `.env` e mudar `AUTH_PROVIDER=entra`.
+  Módulo em `calendario/src/services/auth/entraProvider.js`; rotas `/calendario/auth/microsoft` e `/callback` já reservadas.
