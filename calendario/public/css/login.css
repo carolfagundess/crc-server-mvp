@@ -22,3 +22,7 @@ main{padding:72px 16px}
 main>div{width:min(100%,400px)}
 .box{width:100%;padding:32px}
 .err{min-height:0;margin:0}.err:not(:empty){margin-top:12px}
+.crc-nav{display:flex;gap:4px;margin:0 auto 0 24px}
+.crc-nav a{color:#a9b6d3;text-decoration:none;font-size:.88rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid transparent}
+.crc-nav a:hover{color:#fff;border-color:#2b4c8a}
+.crc-nav a[aria-current=page]{color:#fff;background:#1d4ed8}

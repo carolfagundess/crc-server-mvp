@@ -280,3 +280,9 @@
 .crc-manual .crew[data-area='Fila']{--team-color:var(--c-fila)}.crc-manual .crew[data-area='Fila / Projeto']{--team-color:var(--c-proj)}.crc-manual .crew[data-area='Grid']{--team-color:var(--c-grid)}.crc-manual .crew[data-area='DigiSac']{--team-color:var(--c-digi)}
 :root[data-theme="dark"] .crc-manual .crew[data-area='Fila']{--team-color:#60a5fa}:root[data-theme="dark"] .crc-manual .crew[data-area='Fila / Projeto']{--team-color:#f472b6}:root[data-theme="dark"] .crc-manual .crew[data-area='Grid']{--team-color:#22d3ee}:root[data-theme="dark"] .crc-manual .crew[data-area='DigiSac']{--team-color:#34d399}
 .crc-manual .crews>*{margin:0}.crc-manual .crews{align-items:stretch}
+/* Navegação entre páginas */
+.crc-nav{display:flex;gap:4px;margin:0 auto 0 24px}
+.crc-nav a{color:#a9b6d3;text-decoration:none;font-size:.88rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid transparent}
+.crc-nav a:hover{color:#fff;border-color:#2b4c8a}
+.crc-nav a[aria-current=page]{color:#fff;background:#1d4ed8}
+@media(max-width:620px){.crc-nav{margin-left:8px}.crc-nav a{padding:5px 8px;font-size:.78rem}}
