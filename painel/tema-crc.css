@@ -2,3 +2,9 @@
 :root{--bg:#0b1530;--bg2:#12224a;--bg3:#16295a;--border:#1e3a70;--border2:#2b4c8a;--accent:#1d4ed8;--accent-light:#60a5fa;--accent-bg:rgba(96,165,250,.15);--text:#e8eefc;--text2:#a9b6d3;--text3:#7d8bab}
 body{background:#0b1530 radial-gradient(1100px 520px at 60%% -10%%,#1b3a7a 0%%,rgba(11,21,48,0) 70%%) no-repeat fixed}.topbar,.sidebar{background:rgba(11,21,48,.6);backdrop-filter:blur(8px)}.main{background:transparent}.tool-card{background:rgba(18,34,74,.55);border:1px solid rgba(96,165,250,.18);backdrop-filter:blur(6px)}.tool-card:hover{border-color:#60a5fa;box-shadow:0 0 0 1px #60a5fa,0 14px 34px rgba(29,78,216,.35)}
 .tool-card{border-top:3px solid #60a5fa}.tool-card:has(.icon-green){border-top-color:#4ade80}.tool-card:has(.icon-amber){border-top-color:#fbbf24}.tool-card:has(.icon-purple){border-top-color:#c084fc}
+/* Brilho da categoria: degradê na cor do serviço e ícone preenchido */
+.tool-card{--cat:96,165,250;background:linear-gradient(160deg,rgba(var(--cat),.26),#12224a 55%);border:1px solid #3b5a9a;border-top:4px solid rgb(var(--cat))}
+.tool-card:has(.icon-green){--cat:74,222,128}.tool-card:has(.icon-amber){--cat:251,191,36}.tool-card:has(.icon-purple){--cat:192,132,252}
+.tool-card h3{color:#fff}.tool-card p{color:#d3dcf0}
+.tool-card-icon{background:rgb(var(--cat))!important;color:#0b1530!important;border:0}
+.tool-card:hover{border-color:rgb(var(--cat));box-shadow:0 0 0 1px rgb(var(--cat)),0 14px 34px rgba(var(--cat),.3)}
