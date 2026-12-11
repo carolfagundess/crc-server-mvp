@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src data: blob:; font-src data: https://fonts.gstatic.com; media-src data: blob:; connect-src 'self'; frame-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231d4ed8%27/%3E%3Cg fill=%27none%27 stroke=%27%23fff%27 stroke-width=%272.2%27 stroke-linecap=%27round%27%3E%3Crect x=%277%27 y=%279%27 width=%2718%27 height=%2716%27 rx=%272.5%27/%3E%3Cpath d=%27M7 14h18M12 6.5v4M20 6.5v4%27/%3E%3C/g%3E%3Cg fill=%27%23fff%27%3E%3Ccircle cx=%2712%27 cy=%2719%27 r=%271.4%27/%3E%3Ccircle cx=%2716%27 cy=%2719%27 r=%271.4%27/%3E%3Ccircle cx=%2720%27 cy=%2719%27 r=%271.4%27/%3E%3C/g%3E%3C/svg%3E">
+  <title>CRC Escalas · Horários da equipe</title>
+  <link rel="stylesheet" href="css/escalas.css">
+  <script>document.documentElement.dataset.theme=localStorage.getItem('crc-tema')==='dark'?'dark':'light'</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap">
+</head>
+<body>
+  <header class="topbar"><div class="topbar-in"><a class="logo" href="/" title="Voltar ao portal">CRC <b>Escalas</b></a><nav class="crc-nav" aria-label="Páginas"><a href="/"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Início</a><a href="/app/">Painel CRC</a><a href="/calendario/" aria-current="page">Escalas</a></nav><div class="acts"><button type="button" class="tb" id="crc-theme" aria-label="Alternar tema claro/escuro">🌙</button></div></div></header>
+  <main class="artifact">
+<div class="crc-manual">
+<nav class="crc-tabs" aria-label="Seções de Escalas"><a href="./">Calendário</a><a href="horarios" aria-current="page">Horários da equipe</a></nav>
+<section class="card crc-sector" id="crc-sector-card" aria-labelledby="crc-roster-title"><span class="eyebrow">CRC / Configuração</span><h2 id="crc-roster-title">Horários da equipe</h2><p class="muted">Escala regular de segunda a sábado. Para férias, feriados, folgas e reforços, consulte o calendário mensal.</p><div class="scroll-x" tabindex="0" role="region" aria-label="Horários regulares da equipe"><table class="sector-roster"><thead><tr><th scope="col">Nome</th><th scope="col">Dias</th><th scope="col">Entrada</th><th scope="col">Intervalo</th><th scope="col">Saída</th></tr></thead><tbody id="crc-sector-roster"></tbody></table></div></section>
+</div>
+  </main>
+  <script src="js/horarios.js"></script>
+</body>
+</html>

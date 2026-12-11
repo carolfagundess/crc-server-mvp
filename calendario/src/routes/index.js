@@ -7,6 +7,7 @@ const { json } = require('../utils/http');
 
 const routes = [
   ['GET', '/', page.view('index')],
+  ['GET', '/horarios', page.view('horarios')],
   ['GET', '/api/status', status.show],
   ['GET', '/api/escala', escala.show],
   ['GET', '/api/reforcos', reforco.index],
