@@ -11,6 +11,7 @@ const routes = [
   ['GET', '/', page.view('index')],
   ['GET', '/admin', page.view('index')], // a própria página exige login (via /api/me)
   ['GET', '/login', page.view('login')],
+  ['GET', '/horarios', page.view('horarios')],
   ['GET', '/api/status', status.show],
   ['POST', '/api/login', auth.login],
   ['GET', '/api/me', requireAuth(auth.me)],

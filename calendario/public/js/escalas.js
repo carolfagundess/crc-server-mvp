@@ -232,17 +232,10 @@ $('logout').addEventListener('click',()=>{localStorage.removeItem(TOKEN_KEY);loc
  if(ADMIN){
   if(!token){location.href=BASE+'login';return;}
   const me=await api('GET','me');
+  {const tab=document.querySelector('.crc-tabs a[aria-current]');if(tab)tab.href='admin';}
   $('admin-tag').hidden=false;$('login-link').hidden=true;$('who').hidden=false;$('who').textContent=me.user;$('logout').hidden=false;
   $('admin').hidden=false;$('admin-list').hidden=false;$('admin').after($('day-card'));$('dash').hidden=false;document.title='CRC Escalas · Gestão';
   setTimeout(()=>{localStorage.removeItem(TOKEN_KEY);location.href=BASE+'login?expirou=1';},Math.max(0,me.exp*1000-Date.now()));
  }
- await loadEscala();renderRoster();await loadReinforcements();showMonth(0);if(ADMIN)renderAdminList();
+ await loadEscala();await loadReinforcements();showMonth(0);if(ADMIN)renderAdminList();
 })();
-// Escala regular do setor, conforme a tabela de referência; independente do calendário diário.
-function renderRoster(){
- const adjustments=tableTimes;
- const displayName=name=>name.toLocaleLowerCase('pt-BR').split(' ').map((part,i)=>i&&['da','das','de','do','dos'].includes(part)?part:firstUpper(part)).join(' ');
- const recurring=sheet.map(([id,name,days,start,interval,end,area])=>{const [a,b,c]=adjustments[id]||[start,interval,end];return {name:displayName(name),days,start:a,interval:b,end:c,area};});
- const row=(name,values)=>{const tr=el('tr'),th=el('th',name);th.scope='row';tr.append(th,...values.map(v=>el('td',String(v))));return tr;};
- $('sector-roster').replaceChildren(...recurring.map(p=>row(p.name,[p.days==='TS'?'Terça a sábado':'Segunda a sexta',p.start,p.interval,p.end,p.area])),row('Vaga 12927902',['Segunda a sexta','—','—','—','Vaga aberta']));
-}
