@@ -1535,3 +1535,108 @@ body {
   border: 1px solid rgba(245, 158, 11, 0.28);
   color: var(--amber-light);
 }
+
+/* ── RELATÓRIOS DE ENTREGA (tudo prefixado: não afeta as outras páginas) ── */
+#page-relatorios [hidden] {
+  display: none !important;
+}
+
+#page-relatorios textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border2);
+  background: var(--bg3);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+#page-relatorios input[type="file"] {
+  flex: 1;
+  color: var(--text2);
+  font-size: 13px;
+}
+
+#page-relatorios .modo[aria-pressed="false"] {
+  background: transparent;
+  border: 1px solid var(--border2);
+  color: var(--text2);
+}
+
+#page-relatorios #rel-pendencias {
+  background: var(--amber-bg);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  border-left: 4px solid var(--amber);
+  border-radius: var(--radius-sm);
+  color: var(--amber-light);
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+
+#page-relatorios #rel-pendencias ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  columns: 2;
+  column-gap: 24px;
+}
+
+#page-relatorios #rel-pendencias li {
+  margin-bottom: 2px;
+}
+
+@media (max-width: 700px) {
+  #page-relatorios #rel-pendencias ul {
+    columns: 1;
+  }
+}
+
+#page-relatorios #rel-documento {
+  background: #fff;
+  color: #111;
+  padding: 32px;
+  border-radius: 8px;
+  line-height: 1.6;
+}
+
+#page-relatorios #rel-documento h3 {
+  margin-bottom: 16px;
+}
+
+#page-relatorios #rel-documento section {
+  margin-bottom: 16px;
+}
+
+#page-relatorios .rel-ajuda {
+  color: var(--text2);
+  font-size: 13px;
+  margin: 8px 0;
+}
+
+/* Botões de modo: espaço até o card abaixo e mesma altura (ativo e inativo) */
+#page-relatorios .btn-row[role="group"] {
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+#page-relatorios .modo {
+  border: 1px solid transparent;
+}
+
+/* Todas as linhas de botões da página: mais espaço entre os botões */
+#page-relatorios .btn-row {
+  gap: 14px;
+}
+
+#page-relatorios .btn-row .btn {
+  min-width: 150px;
+}
+
+/* Gerar pré-visualização / Limpar (fim do formulário) */
+#page-relatorios #acoes {
+  gap: 20px;
+  margin-top: 8px;
+  margin-bottom: 24px;
+}

@@ -114,6 +114,15 @@
                 </svg>
                 Verificador Equip.
             </button>
+            <button id="nav-relatorios" class="nav-btn">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="8" y1="13" x2="16" y2="13"></line>
+                    <line x1="8" y1="17" x2="14" y2="17"></line>
+                </svg>
+                Relatórios de entrega
+            </button>
         </nav>
 
         <main class="main">
@@ -240,6 +249,20 @@
                         <p>A partir do MAC de uma porta conhecida, calcula o endereço MAC de todas as interfaces do
                             equipamento MikroTik.</p>
                         <span class="tool-card-tag tag-green">MikroTik · Interfaces</span>
+                    </div>
+                    <div class="tool-card" onclick="showPage('relatorios')">
+                        <div class="tool-card-icon icon-purple">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="8" y1="13" x2="16" y2="13"></line>
+                                <line x1="8" y1="17" x2="14" y2="17"></line>
+                            </svg>
+                        </div>
+                        <h3>Relatórios de entrega</h3>
+                        <p>Gera o relatório de entrega a partir de um modelo, preenchido à mão ou colado do Assyst.</p>
+                        <span class="tool-card-tag tag-purple">Entrega · Assyst</span>
                     </div>
                 </div>
             </div>
@@ -1792,6 +1815,70 @@
                                 <div class="copiado-msg" id="mac-copiado">✓ Copiado para a área de transferência!</div>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page" id="page-relatorios">
+                <button class="back-btn" onclick="showPage('home', document.getElementById('nav-home'))">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M5 12l7 7M5 12l7-7" />
+                    </svg>
+                    Voltar ao início
+                </button>
+                <div class="tool-page-header">
+                    <div>
+                        <h2>Relatórios de entrega</h2>
+                        <p>Escolha o modelo, preencha os campos, revise o texto e copie ou imprima.</p>
+                    </div>
+                </div>
+                <div class="form-full">
+                    <div id="form-area">
+                        <div class="btn-row" role="group" aria-label="Modo de preenchimento">
+                            <button type="button" class="btn btn-primary modo" id="modo-manual" aria-pressed="true">
+                                Preencher à mão
+                            </button>
+                            <button type="button" class="btn btn-primary modo" id="modo-arquivo" aria-pressed="false">
+                                Colar do Assyst
+                            </button>
+                        </div>
+                        <div class="form-card" id="imp-card" hidden>
+                            <div class="form-card-title">Importar do Assyst</div>
+                            <p class="rel-ajuda">
+                                No Assyst, clique em "Copiar Relatório Entrega" e depois em Colar e formatar (ou use
+                                Ctrl+V na caixa). Também aceita o arquivo .txt.
+                            </p>
+                            <textarea id="imp-texto" rows="4" placeholder="Protocolo: ..."></textarea>
+                            <div class="btn-row">
+                                <button type="button" class="btn btn-success" id="imp-colar">Colar e formatar</button>
+                            </div>
+                            <div class="btn-row">
+                                <input type="file" id="imp-arquivo" accept=".txt,text/plain" />
+                                <button class="btn btn-primary" id="imp-preencher">Formatar texto</button>
+                            </div>
+                            <p class="rel-ajuda" id="imp-aviso"></p>
+                        </div>
+                        <div class="form-card" id="modelo-card">
+                            <div class="campo">
+                                <label for="rel-modelo">Modelo</label>
+                                <select id="rel-modelo"></select>
+                            </div>
+                        </div>
+                        <div id="rel-campos"></div>
+                        <div class="btn-row" id="acoes">
+                            <button class="btn btn-primary" id="rel-gerar">Gerar pré-visualização</button>
+                            <button class="btn btn-danger" id="rel-limpar">Limpar</button>
+                        </div>
+                    </div>
+                    <div id="rel-saida" class="form-card" hidden>
+                        <div class="form-card-title">Pré-visualização (clique no texto para editar)</div>
+                        <div id="rel-pendencias" hidden></div>
+                        <div id="rel-documento" contenteditable="true"></div>
+                        <div class="btn-row">
+                            <button class="btn btn-success" id="rel-copiar">Copiar relatório</button>
+                            <button class="btn btn-secondary" id="rel-salvar-txt">Salvar em .txt</button>
+                        </div>
+                        <p class="rel-ajuda" id="rel-copiado"></p>
                     </div>
                 </div>
             </div>
