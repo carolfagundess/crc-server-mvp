@@ -1,0 +1,1537 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Fundo principal e variações */
+  --bg: #0f1117;
+  --bg2: #171923;
+  --bg3: #1e2130;
+
+  --border: rgba(255, 255, 255, 0.08);
+  --border2: rgba(255, 255, 255, 0.15);
+
+  /* Cores representativas (Sobrias) */
+  --accent: #3b82f6;
+  --accent-light: #60a5fa;
+  --accent-bg: rgba(59, 130, 246, 0.15);
+
+  --green: #22c55e;
+  --green-light: #4ade80;
+  --green-bg: rgba(34, 197, 94, 0.15);
+
+  --amber: #f59e0b;
+  --amber-light: #fbbf24;
+  --amber-bg: rgba(245, 158, 11, 0.15);
+
+  --purple: #a855f7;
+  --purple-light: #c084fc;
+  --purple-bg: rgba(168, 85, 247, 0.15);
+
+  --red: #ef4444;
+
+  --text: #f1f5f9;
+  --text2: #94a3b8;
+  --text3: #64748b;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── TOPBAR ── */
+.topbar {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.topbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.topbar-logo svg {
+  color: var(--accent2);
+}
+
+.topbar-sep {
+  flex: 1;
+}
+
+.topbar-status {
+  font-size: 12px;
+  color: var(--text3);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* ── LAYOUT ── */
+.layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar-section {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text3);
+  padding: 12px 10px 6px;
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 13.5px;
+  color: var(--text2);
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  transition: background 0.15s, color 0.15s;
+  position: relative;
+}
+
+.nav-btn:hover {
+  background: var(--bg3);
+  color: var(--text);
+}
+
+.nav-btn.active {
+  background: var(--accent-bg);
+  color: var(--accent-light);
+}
+
+.nav-btn.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  background: var(--accent);
+  border-radius: 0 3px 3px 0;
+}
+
+.nav-badge {
+  margin-left: auto;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 20px;
+  background: var(--accent-bg);
+  color: var(--accent-light);
+}
+
+.nav-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.nav-btn.active .nav-icon {
+  opacity: 1;
+}
+
+.nav-badge {
+  margin-left: auto;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 20px;
+  background: rgba(59, 130, 246, 0.15);
+  color: var(--accent2);
+}
+
+/* ── MAIN ── */
+.main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 28px 32px;
+}
+
+/* ── PÁGINAS ── */
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+/* ── HOME ── */
+.home-header {
+  margin-bottom: 28px;
+}
+
+.home-header h1 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.home-header p {
+  font-size: 14px;
+  color: var(--text2);
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.tool-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tool-card:hover {
+  border-color: var(--border2);
+  background: var(--bg3);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.tool-card:active {
+  transform: translateY(-1px);
+}
+
+/* ── ÍCONES CORES SÓLIDAS E FLAT ── */
+.tool-card-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.icon-blue {
+  background: var(--accent-bg);
+  color: var(--accent-light);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.icon-green {
+  background: var(--green-bg);
+  color: var(--green-light);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.icon-amber {
+  background: var(--amber-bg);
+  color: var(--amber-light);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.icon-purple {
+  background: var(--purple-bg);
+  color: var(--purple-light);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+.tool-card h3 {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tool-card p {
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.5;
+}
+
+.tool-card-tag {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  width: fit-content;
+  font-weight: 600;
+  margin-top: auto;
+  display: inline-block;
+  /* Mantenha isso para evitar quebra feia de linha */
+  line-height: 1.4;
+  /* Mantenha isso para espaçamento de linhas */
+}
+
+.tag-blue {
+  background: var(--accent-bg);
+  color: var(--accent-light);
+}
+
+.tag-green {
+  background: var(--green-bg);
+  color: var(--green-light);
+}
+
+.tag-amber {
+  background: var(--amber-bg);
+  color: var(--amber-light);
+}
+
+.tag-purple {
+  background: var(--purple-bg);
+  color: var(--purple-light);
+}
+
+.tag-red {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--red);
+}
+
+/* ── VISUALIZAÇÃO DE MODALIDADE (Verificador Equip.) ── */
+.equip-view {
+  display: none;
+}
+
+.equip-view.active {
+  display: block;
+}
+
+.status-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 20px;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.doc-table .obs-note {
+  display: block;
+  color: var(--text3);
+  font-size: 11.5px;
+  margin-top: 3px;
+}
+
+/* ── FERRAMENTA GENÉRICA ── */
+.tool-page-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tool-page-header h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.tool-page-header p {
+  font-size: 13px;
+  color: var(--text2);
+  margin-top: 3px;
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: none;
+  color: var(--text2);
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+  margin-bottom: 20px;
+}
+
+.back-btn:hover {
+  border-color: var(--border2);
+  color: var(--text);
+}
+
+/* ── FORM STYLES ── */
+.form-wrap {
+  max-width: 560px;
+}
+
+.form-full {
+  max-width: 100%;
+}
+
+.campo {
+  margin-bottom: 16px;
+}
+
+.campo label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text2);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border2);
+  background: var(--bg3);
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.campo input:focus,
+.campo select:focus {
+  border-color: var(--accent);
+}
+
+.campo input::placeholder {
+  color: var(--text3);
+}
+
+.campo select option {
+  background: var(--bg3);
+}
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 9px 18px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:hover {
+  opacity: 0.88;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-success {
+  background: var(--green);
+  color: #fff;
+}
+
+.btn-danger {
+  background: var(--red);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: var(--bg3);
+  color: var(--text2);
+  border: 1px solid var(--border2);
+}
+
+/* ── RESULTADO ── */
+.resultado-box {
+  margin-top: 20px;
+  padding: 16px;
+  background: var(--bg);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  white-space: pre-wrap;
+  word-break: break-all;
+  color: var(--accent2);
+  min-height: 60px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.copiado-msg {
+  font-size: 12px;
+  color: var(--green);
+  margin-top: 8px;
+  display: none;
+}
+
+/* ── VLAN GRID ── */
+.vlans-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.vlan-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 7px 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text2);
+  transition: border-color 0.12s, color 0.12s;
+}
+
+.vlan-item:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.vlan-item input {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--accent);
+}
+
+.porta-bloco {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.porta-bloco > label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.vlan-dica {
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: var(--text3);
+  margin-top: 14px;
+}
+
+.vlan-dica code {
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  color: var(--accent-light);
+  background: var(--accent-bg);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* ── TABELA DE VLANs (Wifi Business) ── */
+.vlan-cabecalho,
+.vlan-row {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr) 174px 30px;
+  gap: 12px;
+  align-items: center;
+}
+
+.vlan-cabecalho {
+  padding: 0 13px 9px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text3);
+}
+
+.vlan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vlan-row {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  transition: border-color 0.16s, background 0.16s;
+}
+
+.vlan-row:has(input[type=checkbox]:checked) {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.vlan-check {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  margin: 0;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text2);
+  transition: color 0.16s;
+}
+
+.vlan-row:has(input[type=checkbox]:checked) .vlan-check { color: var(--text); }
+
+.vlan-check input {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.vlan-check strong {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: inherit;
+}
+
+.vlan-nome,
+.vlan-rede,
+.vlan-id {
+  border: 1px solid var(--border2);
+  background: var(--bg2);
+  color: var(--text);
+  font-family: 'Courier New', monospace;
+  font-size: 12.5px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.vlan-nome { min-width: 0; }
+
+.vlan-nome:focus,
+.vlan-rede:focus,
+.vlan-id:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+.vlan-nome.erro,
+.vlan-rede.erro,
+.vlan-id.erro {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.16);
+}
+
+.vlan-nome:disabled,
+.vlan-rede:disabled,
+.vlan-id:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.vlan-nome-fixo,
+.vlan-fixo {
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px dashed var(--border2);
+  border-radius: var(--radius-sm);
+  font-family: 'Courier New', monospace;
+  font-size: 11.5px;
+  color: var(--text3);
+  cursor: help;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vlan-fixo { text-align: center; }
+.vlan-rede, .vlan-fixo { width: 174px; }
+
+.vlan-rede-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.vlan-hosts {
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  color: var(--text3);
+  padding-left: 2px;
+  min-height: 12px;
+  white-space: nowrap;
+}
+
+.vlan-hosts.invalido { color: var(--red); }
+
+.vlan-extra {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.vlan-id-wrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.vlan-tag {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--text3);
+  flex-shrink: 0;
+}
+
+.vlan-id {
+  width: 62px;
+  flex-shrink: 0;
+  text-align: center;
+  font-weight: 700;
+}
+
+.vlan-remover {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(239, 68, 68, 0.26);
+  background: transparent;
+  color: var(--red);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.vlan-remover:hover {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: var(--red);
+}
+
+@media (max-width: 880px) {
+  .vlan-cabecalho { display: none; }
+  .vlan-row { grid-template-columns: 1fr 1fr; }
+  .vlan-rede, .vlan-fixo { width: 100%; }
+}
+
+/* ── VERIFICADOR EQUIP ── */
+.equip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.equip-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.equip-card label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.equip-card select {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border2);
+  background: var(--bg3);
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+}
+
+.equip-card select:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.resultado-equip {
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 20px;
+  min-height: 80px;
+}
+
+.resultado-equip h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--text2);
+}
+
+.equip-row {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.equip-row strong {
+  color: var(--text3);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  min-width: 110px;
+}
+
+.equip-row span {
+  color: var(--text);
+}
+
+.equip-alert {
+  color: var(--amber);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ── CALCULADORA IPV4 ── */
+.ipv4-form-full {
+  max-width: 960px;
+}
+
+.ipv4-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.ipv4-fields-grid .campo {
+  margin-bottom: 0;
+}
+
+.ipv4-fields-grid .campo label {
+  display: flex;
+  align-items: flex-end;
+  min-height: 30px;
+}
+
+.campo input[readonly] {
+  background: var(--bg);
+  color: var(--text2);
+  cursor: default;
+}
+
+.ipv4-hint {
+  font-size: 12px;
+  color: var(--text3);
+  margin-top: -6px;
+  margin-bottom: 16px;
+}
+
+.ipv4-ajuda {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 20px;
+  margin-bottom: 20px;
+}
+
+.ipv4-ajuda summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-light);
+  list-style: none;
+}
+
+.ipv4-ajuda summary::-webkit-details-marker {
+  display: none;
+}
+
+.ipv4-ajuda summary::before {
+  content: '▸ ';
+}
+
+.ipv4-ajuda[open] summary::before {
+  content: '▾ ';
+}
+
+.ipv4-ajuda[open] summary {
+  margin-bottom: 12px;
+}
+
+.ipv4-ajuda .doc-list {
+  margin-bottom: 0;
+}
+
+/* ── GERADOR DE MAC ── */
+.mac-layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.mac-resumo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.mac-resumo .campo {
+  margin-bottom: 0;
+}
+
+.mac-vazio {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--text3);
+  font-size: 13px;
+}
+
+.mac-vazio strong {
+  display: block;
+  color: var(--text2);
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.mac-tabela-wrap {
+  max-height: 510px;
+  overflow-y: auto;
+  margin-bottom: 0;
+}
+
+.mac-tabela-wrap .doc-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+@media (max-width: 880px) {
+  .mac-layout { grid-template-columns: 1fr; }
+}
+
+.mac-mono {
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.mac-tipo {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.mac-tipo-ether {
+  background: var(--accent-bg);
+  color: var(--accent-light);
+}
+
+.mac-tipo-sfp {
+  background: var(--purple-bg);
+  color: var(--purple-light);
+}
+
+.mac-tipo-serial {
+  background: var(--amber-bg);
+  color: var(--amber-light);
+}
+
+.doc-table tr.mac-ref td {
+  background: var(--green-bg);
+}
+
+.mac-copiar-linha {
+  padding: 5px 10px;
+  font-size: 11px;
+}
+
+/* ── SEPARADOR ── */
+.section-divider {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin: 20px 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ── COMPONENTES DE GRID E CARDS (UI/UX) ── */
+.form-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.form-card-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.grid-3-7 {
+  display: grid;
+  grid-template-columns: 3fr 7fr;
+  gap: 16px;
+}
+
+/* Esconde margens extras dentro do grid */
+.grid-2 .campo,
+.grid-3-7 .campo {
+  margin-bottom: 0;
+}
+
+/* Layout do Novo Acesso */
+.layout-duas-colunas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+/* ── DOCUMENTAÇÃO (TABELAS E LISTAS) ── */
+.table-responsive {
+  overflow-x: auto;
+  margin-bottom: 24px;
+}
+
+.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg2);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  font-size: 13px;
+}
+
+.doc-table th,
+.doc-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.doc-table th {
+  background: var(--bg3);
+  color: var(--text3);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 11px;
+}
+
+.doc-table tr:last-child td {
+  border-bottom: none;
+}
+
+.doc-list {
+  list-style-type: none;
+  /* Removemos o bullet padrão para usar um customizado */
+  padding-left: 0;
+  color: var(--text2);
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.doc-list li {
+  margin-bottom: 10px;
+  padding-left: 20px;
+  position: relative;
+}
+
+.doc-list li::before {
+  content: '•';
+  color: var(--accent);
+  position: absolute;
+  left: 0;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.doc-list code {
+  background: var(--bg3);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'Courier New', Courier, monospace;
+  color: var(--accent2);
+  font-weight: 600;
+  border: 1px solid var(--border);
+}
+
+/* ── LINHAS DE PORTA (VPLS Evento) ── */
+.porta-linha {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.porta-linha select {
+  flex: 1;
+}
+
+.porta-linha .btn-danger {
+  padding: 9px 14px;
+  font-size: 12px;
+}
+
+/* ── LINHA RÓTULO/VALOR (preview e referências, VPLS Evento) ── */
+.resumo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding: 7px 0;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border);
+}
+
+.resumo-item:last-child {
+  border-bottom: none;
+}
+
+.resumo-label {
+  color: var(--text3);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.resumo-value {
+  color: var(--text);
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: 600;
+  text-align: right;
+  word-break: break-all;
+}
+
+.resumo-item.is-current {
+  background: var(--accent-bg);
+  border-radius: var(--radius-sm);
+  border-bottom-color: transparent;
+  padding-left: 10px;
+  padding-right: 10px;
+  margin: 0 -10px;
+}
+
+.resumo-item.is-current .resumo-label,
+.resumo-item.is-current .resumo-value {
+  color: var(--accent-light);
+}
+
+/* ── FORMULÁRIO EM ETAPAS (VPLS Evento) ── */
+.wizard-steps {
+  display: flex;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.wizard-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 2px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text3);
+  transition: color 0.15s;
+  white-space: nowrap;
+}
+
+.wizard-step:hover {
+  color: var(--text2);
+}
+
+.wizard-step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 11px;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  color: var(--text3);
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.wizard-step.active {
+  color: var(--text);
+}
+
+.wizard-step.active .wizard-step-num {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.wizard-step.done .wizard-step-num {
+  background: var(--green-bg);
+  border-color: var(--green);
+  color: var(--green-light);
+}
+
+.wizard-step-sep {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+  margin: 0 8px;
+  max-width: 48px;
+}
+
+.wizard-panel {
+  display: none;
+}
+
+.wizard-panel.active {
+  display: block;
+}
+
+.wizard-nav {
+  display: flex;
+  justify-content: flex-start;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.wizard-nav.is-start {
+  justify-content: flex-end;
+}
+
+/* ── APOIO À CONFIGURAÇÃO DO WIFEED (Wifi Business) ──
+   Fica ao lado do template de VLANs, na altura da linha da VLAN 20 (Hotspot)
+   — visível só quando o Hotspot é Wifeed. Reúne num único card o aviso de
+   pendência e os campos já traduzidos para o painel do Wifeed, sem precisar
+   rolar a tela nem procurar em outro lugar. */
+.wifi-vlans-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 680px) minmax(260px, 340px);
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 1080px) {
+  .wifi-vlans-layout { grid-template-columns: 1fr; }
+}
+
+.apoio-wifeed {
+  padding: 16px 18px 18px;
+  background: var(--bg2);
+  border: 1px solid rgba(245, 158, 11, 0.34);
+  border-radius: var(--radius);
+  position: relative;
+  overflow: hidden;
+}
+
+/* barra lateral, como um LED de alarme no rack */
+.apoio-wifeed::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--amber);
+}
+
+.apoio-aviso {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.alerta-icone {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--amber);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.apoio-aviso strong {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--amber-light);
+}
+
+.apoio-aviso p {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text2);
+}
+
+.apoio-aviso code,
+.apoio-aviso b {
+  font-family: 'Courier New', monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--amber-bg);
+  color: var(--amber-light);
+}
+
+/* ── os campos, no arranjo da tela do Wifeed ── */
+.wf-grupos {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.wf-grupo h4 {
+  margin-bottom: 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text3);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wf-grupo h4::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.wf-campo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.wf-campo + .wf-campo { margin-top: 2px; }
+
+.wf-texto { min-width: 0; }
+
+.wf-campo:hover {
+  background: var(--bg);
+  border-color: var(--border);
+}
+
+.wf-rotulo {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: var(--text3);
+}
+
+.wf-valor {
+  display: block;
+  margin-top: 2px;
+  overflow-x: auto;
+  font-family: 'Courier New', monospace;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.wf-copia {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text3);
+  opacity: 0;
+  transition: opacity 0.15s, color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.wf-campo:hover .wf-copia,
+.wf-copia:focus-visible { opacity: 1; }
+
+/* sem mouse não existe hover: no toque o botão fica sempre à vista */
+@media (hover: none) {
+  .wf-copia { opacity: 1; }
+}
+
+.wf-copia svg { width: 14px; height: 14px; }
+
+.wf-copia:hover {
+  color: var(--accent-light);
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+
+/* confirmação da cópia: o ícone vira um visto, sem mexer no layout */
+.wf-copia.wf-copiado {
+  opacity: 1;
+  color: var(--green);
+  border-color: rgba(34, 197, 94, 0.4);
+  background: var(--green-bg);
+}
+
+.wf-copia.wf-copiado svg { display: none; }
+.wf-copia.wf-copiado::after { content: '✓'; font-size: 14px; font-weight: 700; }
+
+.wf-vazio,
+.wf-nota {
+  margin-top: 14px;
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.wf-vazio {
+  background: var(--bg);
+  border: 1px dashed var(--border2);
+  color: var(--text3);
+}
+
+.wf-nota {
+  background: var(--amber-bg);
+  border: 1px solid rgba(245, 158, 11, 0.28);
+  color: var(--amber-light);
+}

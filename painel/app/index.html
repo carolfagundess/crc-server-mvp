@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Ferramentas — CRC</title>
+    <link rel="stylesheet" href="src/shared/styles/style.css">
+</head>
+
+<body>
+
+    <div class="topbar">
+        <div class="topbar-logo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <path d="M8 21h8M12 17v4" />
+            </svg>
+            Painel de Ferramentas · CRC
+        </div>
+        <div class="topbar-sep"></div>
+        <div class="topbar-status">
+            <div class="dot"></div>
+            Ferramentas ativas
+        </div>
+    </div>
+
+    <div class="layout">
+
+        <nav class="sidebar">
+            <div class="sidebar-section">Início</div>
+
+            <button id="nav-home" class="nav-btn active">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+                    <polyline points="9,22 9,12 15,12 15,22" />
+                </svg>
+                Início
+            </button>
+
+            <button id="nav-novo" class="nav-btn">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                    <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                    <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                    <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                </svg>
+                Novo Acesso
+                <span class="nav-badge">2</span>
+            </button>
+
+            <div class="sidebar-section">Infraestrutura</div>
+
+            <button id="nav-ciasc" class="nav-btn">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="4 17 10 11 4 5"></polyline>
+                    <line x1="12" y1="19" x2="20" y2="19"></line>
+                </svg>
+                Ferramentas CIASC
+                <span class="nav-badge">2</span>
+            </button>
+
+            <button id="nav-wifi" class="nav-btn">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                    <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                    <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                    <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                </svg>
+                Wifi Business
+            </button>
+
+            <button id="nav-vpls-evento" class="nav-btn">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="6" cy="6" r="3"></circle>
+                    <circle cx="6" cy="18" r="3"></circle>
+                    <circle cx="18" cy="12" r="3"></circle>
+                    <path d="M6 9v6M8.5 7.5L15.5 10.5M8.5 16.5L15.5 13.5"></path>
+                </svg>
+                VPLS Evento
+            </button>
+
+            <button id="nav-ipv4" class="nav-btn">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                    <line x1="8" y1="6" x2="16" y2="6"></line>
+                    <line x1="8" y1="10" x2="8.01" y2="10"></line>
+                    <line x1="12" y1="10" x2="12.01" y2="10"></line>
+                    <line x1="16" y1="10" x2="16.01" y2="10"></line>
+                    <line x1="8" y1="14" x2="8.01" y2="14"></line>
+                    <line x1="12" y1="14" x2="12.01" y2="14"></line>
+                    <line x1="16" y1="14" x2="16.01" y2="14"></line>
+                    <line x1="8" y1="18" x2="16" y2="18"></line>
+                </svg>
+                Calculadora IPv4
+            </button>
+
+            <button id="nav-mac" class="nav-btn">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                    <path d="M6 10v4M10 10v4M14 10v4M18 10v4"></path>
+                </svg>
+                Gerador de MAC
+            </button>
+
+            <div class="sidebar-section">Demais Serviços</div>
+
+            <button id="nav-equip" class="nav-btn">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                    </path>
+                    <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                    <path d="M9 14l2 2 4-4"></path>
+                </svg>
+                Verificador Equip.
+            </button>
+        </nav>
+
+        <main class="main">
+
+            <div class="page active" id="page-home">
+                <div class="home-header">
+                    <h1>Ferramentas do Setor</h1>
+                    <p>Selecione uma ferramenta abaixo ou use o menu lateral para navegar.</p>
+                </div>
+
+                <div class="cards-grid">
+                    <!-- Card 1: Novo Acesso -->
+                    <div class="tool-card" onclick="showPage('novo')">
+                        <div class="tool-card-icon icon-blue">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                                <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                                <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                                <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                            </svg>
+                        </div>
+                        <h3>Novo Acesso</h3>
+                        <p>Ferramenta unificada para provisionar um equipamento novo: inclui Identity, RADIUS (incl. DNS
+                            e service) e NTP (opções v6/v7).</p>
+                        <span class="tool-card-tag tag-blue">Identity - Infraestrutura - Scripts</span>
+                    </div>
+
+                    <!-- Card 2: Ferramentas CIASC -->
+                    <div class="tool-card" onclick="showPage('ciasc')">
+                        <div class="tool-card-icon icon-amber">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="4 17 10 11 4 5"></polyline>
+                                <line x1="12" y1="19" x2="20" y2="19"></line>
+                            </svg>
+                        </div>
+                        <h3>Ferramentas CIASC</h3>
+                        <p>Gerador de scripts VPLS, sub-interfaces, QoS e observação de cadastro ZXR10.</p>
+                        <span class="tool-card-tag tag-amber">Infraestrutura · 2 scripts</span>
+                    </div>
+
+                    <!-- Card 3: Wifi Business -->
+                    <div class="tool-card" onclick="showPage('wifi')">
+                        <div class="tool-card-icon icon-blue">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                                <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                                <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                            </svg>
+                        </div>
+                        <h3>Wifi Business</h3>
+                        <p>Gerador modular de scripts MikroTik para TP-Link/UniFi, VLANs, Isolamento e Hotspot Mambo.
+                        </p>
+                        <span class="tool-card-tag tag-blue">Infraestrutura</span>
+                    </div>
+
+                    <!-- Card 3b: VPLS Evento -->
+                    <div class="tool-card" onclick="showPage('vpls-evento')">
+                        <div class="tool-card-icon icon-amber">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="6" cy="6" r="3"></circle>
+                                <circle cx="6" cy="18" r="3"></circle>
+                                <circle cx="18" cy="12" r="3"></circle>
+                                <path d="M6 9v6M8.5 7.5L15.5 10.5M8.5 16.5L15.5 13.5"></path>
+                            </svg>
+                        </div>
+                        <h3>VPLS Evento</h3>
+                        <p>Gera script MikroTik do concentrador VPLS/MPLS da Sede para eventos temporários, com VLANs
+                            e rede cabeada opcional.</p>
+                        <span class="tool-card-tag tag-amber">Infraestrutura · Eventos</span>
+                    </div>
+
+                    <!-- Card 4: Verificador de Equipamentos -->
+                    <div class="tool-card" onclick="showPage('equip')">
+                        <div class="tool-card-icon icon-green">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2">
+                                </path>
+                                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                <path d="M9 14l2 2 4-4"></path>
+                            </svg>
+                        </div>
+                        <h3>Verificador de Equipamentos</h3>
+                        <p>Guia de referência com os equipamentos recomendados por modalidade, viabilidade e plano contratado.</p>
+                        <span class="tool-card-tag tag-green">Análise de Viabilidade</span>
+                    </div>
+
+                    <!-- Card 5: Calculadora de Redes IPv4 -->
+                    <div class="tool-card" onclick="showPage('ipv4')">
+                        <div class="tool-card-icon icon-purple">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                                <line x1="8" y1="6" x2="16" y2="6"></line>
+                                <line x1="8" y1="10" x2="8.01" y2="10"></line>
+                                <line x1="12" y1="10" x2="12.01" y2="10"></line>
+                                <line x1="16" y1="10" x2="16.01" y2="10"></line>
+                                <line x1="8" y1="14" x2="8.01" y2="14"></line>
+                                <line x1="12" y1="14" x2="12.01" y2="14"></line>
+                                <line x1="16" y1="14" x2="16.01" y2="14"></line>
+                                <line x1="8" y1="18" x2="16" y2="18"></line>
+                            </svg>
+                        </div>
+                        <h3>Calculadora de Redes IPv4</h3>
+                        <p>Calcule rede, broadcast, máscara, wildcard e faixa de hosts a partir de um IP/CIDR.</p>
+                        <span class="tool-card-tag tag-purple">Cálculo · Sub-rede</span>
+                    </div>
+
+                    <!-- Card 6: Gerador de MAC -->
+                    <div class="tool-card" onclick="showPage('mac')">
+                        <div class="tool-card-icon icon-green">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                                <path d="M6 10v4M10 10v4M14 10v4M18 10v4"></path>
+                            </svg>
+                        </div>
+                        <h3>Gerador de MAC</h3>
+                        <p>A partir do MAC de uma porta conhecida, calcula o endereço MAC de todas as interfaces do
+                            equipamento MikroTik.</p>
+                        <span class="tool-card-tag tag-green">MikroTik · Interfaces</span>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="page" id="page-novo">
+                <button class="back-btn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M5 12l7 7M5 12l7-7" />
+                    </svg>
+                    Voltar ao início
+                </button>
+
+                <div class="tool-page-header">
+                    <div>
+                        <h2>Novo Acesso</h2>
+                        <p>Ferramenta unificada para provisionamento de equipamentos.</p>
+                    </div>
+                </div>
+
+                <div class="form-full">
+                    <div class="layout-duas-colunas">
+
+                        <!-- COLUNA ESQUERDA (Dados do Cliente) -->
+                        <div>
+                            <!-- Card: Configuração Inicial -->
+                            <div class="form-card">
+                                <div class="form-card-title">Configuração Básica</div>
+                                <div class="grid-2">
+                                    <div class="campo">
+                                        <label>Plano</label>
+                                        <select id="novo-modelo">
+                                            <option value="banda-larga">Banda Larga</option>
+                                            <option value="dedicado">Dedicado</option>
+                                            <option value="interconexao">Interconexão</option>
+                                        </select>
+                                    </div>
+                                    <div class="campo">
+                                        <label>Tipo de Acesso</label>
+                                        <select id="novo-tipo">
+                                            <option value="GPON">GPON</option>
+                                            <option value="PTP">PTP</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="campo hidden" id="novo-campoLocal" style="margin-top: 16px;">
+                                    <label>Local</label>
+                                    <select id="novo-local">
+                                        <option value="FL">Filial</option>
+                                        <option value="CONC">Concentrador</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Card: Identificador do Equipamento -->
+                            <div class="form-card">
+                                <div class="form-card-title">Identificador do equipamento</div>
+                                <div class="grid-3-7" style="margin-bottom: 16px;">
+                                    <div class="campo"><label>Sigla</label><input type="text" id="novo-cidade"
+                                            placeholder="Ex: BCU"></div>
+                                    <div class="campo"><label>Código Cliente</label><input type="text" id="novo-cliente"
+                                            placeholder="Ex: 309983"></div>
+                                </div>
+                                <div class="grid-2">
+                                    <div class="campo"><label>Circuito</label><input type="text" id="novo-circuito"
+                                            placeholder="Ex: 03581917001"></div>
+                                    <div class="campo"><label>Nome do Cliente</label><input type="text" id="novo-nome"
+                                            placeholder="Ex: INPLAC"></div>
+                                </div>
+                            </div>
+
+                            <!-- Card: Observação -->
+                            <div class="form-card">
+                                <div class="form-card-title">Observação do Novo Cadastro</div>
+
+                                <!-- SEMPRE MOSTRA -->
+                                <div class="campo" style="margin-bottom: 16px;">
+                                    <label>MAC Address</label>
+                                    <input type="text" id="novo-mac" placeholder="Ex: 78:9A:18:F4:93:F5">
+                                </div>
+
+                                <!-- CONDICIONAL: GPON -->
+                                <div id="bloco-gpon-sn" class="campo" style="margin-bottom: 16px;">
+                                    <label>SN ONU</label>
+                                    <input type="text" id="novo-sn" placeholder="Ex: ZTEGCCE7FF93">
+                                </div>
+
+                                <!-- CONDICIONAL: PTP -->
+                                <div id="bloco-ptp-sw" class="hidden" style="margin-bottom: 16px;">
+                                    <div class="campo"><label>Switch Local + Porta</label><input type="text"
+                                            id="novo-sw-local" placeholder="Ex: SW-BKB-GPR-C XGE0/0/41"></div>
+                                </div>
+
+                                <!-- CONDICIONAL: DEDICADO -->
+                                <div id="bloco-dedicado-ips" class="hidden" style="margin-bottom: 16px;">
+                                    <div class="grid-2">
+                                        <div class="campo"><label>IP PTP (/31)</label><input type="text"
+                                                id="novo-ptp-dedicado" placeholder="Ex: 172.30.150.72/31"></div>
+                                        <div class="campo"><label>IP da Rede (/30)</label><input type="text"
+                                                id="novo-rede-dedicado" placeholder="Ex: 189.90.50.12/30"></div>
+                                    </div>
+                                </div>
+
+                                <!-- CONDICIONAL: BANDA LARGA -->
+                                <div id="bloco-bandalarga-ip" class="campo" style="margin-bottom: 16px;">
+                                    <label>IP Fixado (Se houver)</label>
+                                    <input type="text" id="novo-ip-fixado" placeholder="Ex: 189.90.50.10">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- COLUNA DIREITA (Ações e Resultados) -->
+                        <div>
+                            <!-- Card: Ações de Provisionamento (Versão Compacta) -->
+                            <div class="form-card" style="padding: 16px; margin-bottom: 16px;">
+                                <div class="form-card-title" style="margin-bottom: 12px; padding-bottom: 8px;">
+                                    Opções de
+                                    Provisionamento</div>
+
+                                <!-- Checkboxes e Select na mesma linha -->
+                                <div
+                                    style="display: flex; gap: 24px; flex-wrap: wrap; align-items: center; margin-bottom: 16px;">
+                                    <label
+                                        style="display:flex;gap:8px;align-items:center; font-size: 11px; font-weight: 600; color: var(--text2); text-transform: uppercase;">
+                                        <input type="checkbox" id="novo-includeRadius" checked
+                                            style="width:auto;accent-color:var(--accent); margin:0;">
+                                        Incluir RADIUS / DNS
+                                    </label>
+
+                                    <div style="display:flex;gap:8px;align-items:center;">
+                                        <label
+                                            style="display:flex;gap:8px;align-items:center; font-size: 11px; font-weight: 600; color: var(--text2); text-transform: uppercase; margin-bottom: 0;">
+                                            <input type="checkbox" id="novo-includeNtp" checked
+                                                style="width:auto;accent-color:var(--accent); margin:0;">
+                                            Incluir NTP
+                                        </label>
+                                        <select id="novo-ntp-versao"
+                                            style="padding: 4px 8px; font-size: 12px; width: auto; min-width: 110px; background: var(--bg3); color: var(--text); border: 1px solid var(--border2); border-radius: var(--radius-sm); outline: none;">
+                                            <option value="v6">RouterOS v6</option>
+                                            <option value="v7">RouterOS v7</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Botões agrupados e menores -->
+                                <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+                                    <button class="btn btn-primary" style="padding: 6px 12px; font-size: 12px;">Gerar
+                                        Tudo</button>
+                                    <button class="btn btn-success" style="padding: 6px 12px; font-size: 12px;">Copiar
+                                        Tudo</button>
+                                    <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;">Só
+                                        RADIUS</button>
+                                    <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;">Só
+                                        NTP</button>
+
+                                    <!-- Botão Limpar deslocado para a direita -->
+                                    <button class="btn btn-danger"
+                                        style="padding: 6px 12px; font-size: 12px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: var(--red); margin-left: auto;">Limpar</button>
+                                </div>
+                            </div>
+
+                            <!-- Card: Resultados -->
+                            <div class="form-card">
+                                <div class="form-card-title">Resultados</div>
+                                <div class="resultado-box" id="novo-id-resultado" style="margin-top:0; display:none;">—
+                                </div>
+                                <div class="resultado-box" id="novo-obs-resultado"
+                                    style="display:none; min-height: 40px; font-weight: bold;">—</div>
+                                <div class="copiado-msg" id="novo-copiado">✓ Copiado para a área de transferência!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--Página das Ferrramentas do CIASC-->
+            <div class="page" id="page-ciasc">
+                <button class="back-btn" onclick="showPage('home', document.getElementById('nav-home'))">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M5 12l7 7M5 12l7-7" />
+                    </svg>
+                    Voltar ao início
+                </button>
+                <div class="tool-page-header">
+                    <div>
+                        <h2>Ferramentas CIASC</h2>
+                        <p>Scripts VPLS / QoS e observação de cadastro para ZXR10</p>
+                    </div>
+                </div>
+
+                <div class="form-full">
+                    <div class="layout-duas-colunas">
+
+                        <!-- COLUNA ESQUERDA (Inputs) -->
+                        <div>
+                            <div class="form-card">
+                                <div class="form-card-title">Configuração Inicial</div>
+                                <div class="campo" style="margin-bottom: 0;">
+                                    <label>Selecione a ferramenta</label>
+                                    <select id="ciasc-tipo" onchange="ciascTrocar()">
+                                        <option value="">Selecione</option>
+                                        <option value="vpls">Gerador de script sub-interfaces das VLANs + QoS
+                                        </option>
+                                        <option value="cadastro">Gerador de observação para cadastro CIASC — ZXR10
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- BLOCO VPLS -->
+                            <div id="ciasc-blocoVPLS" class="hidden">
+                                <div class="form-card">
+                                    <div class="form-card-title">Parâmetros VPLS e QoS</div>
+
+                                    <div class="campo">
+                                        <label>VLAN de Enlace InterLAN</label>
+                                        <select id="ciasc-vlanEnlace" style="max-width:200px;">
+                                            <option value="4042">4042</option>
+                                            <option value="3042">3042</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="campo" style="margin-top: 24px;">
+                                        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                                            <input type="checkbox" id="ciasc-novaVlan" onchange="ciascToggleNovaVlan()"
+                                                style="width:auto;accent-color:var(--accent);">
+                                            Precisa de VLAN nova?
+                                        </label>
+                                    </div>
+
+                                    <div id="ciasc-blocoNovaVlan" class="hidden">
+                                        <div class="porta-bloco">
+                                            <label>VLANs novas / Pseudo-Wires</label>
+                                            <div class="vlans-grid">
+                                                <label class="vlan-item"><input type="checkbox" value="650">650</label>
+                                                <label class="vlan-item"><input type="checkbox" value="690">690</label>
+                                                <label class="vlan-item"><input type="checkbox" value="903">903</label>
+                                                <label class="vlan-item"><input type="checkbox" value="601">601</label>
+                                                <label class="vlan-item"><input type="checkbox" value="602">602</label>
+                                                <label class="vlan-item"><input type="checkbox" value="603">603</label>
+                                                <label class="vlan-item"><input type="checkbox" value="604">604</label>
+                                                <label class="vlan-item"><input type="checkbox" value="605">605</label>
+                                                <label class="vlan-item"><input type="checkbox" value="606">606</label>
+                                                <label class="vlan-item"><input type="checkbox" value="999">999</label>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="section-divider">Portas TAGG e VLANs</div>
+
+                                    <div id="ciasc-portasContainer">
+                                        <div class="porta-bloco">
+                                            <label>Porta TAGG</label>
+                                            <select class="portaTagg" style="margin-bottom:10px;">
+                                                <option value="gei-0/1">gei-0/1 — PADRÃO</option>
+                                                <option value="gei-0/2">gei-0/2</option>
+                                                <option value="gei-0/3">gei-0/3</option>
+                                                <option value="gei-0/4">gei-0/4</option>
+                                            </select>
+                                            <label>VLANs</label>
+                                            <div class="vlans-grid">
+                                                <label class="vlan-item"><input type="checkbox" value="650">650</label>
+                                                <label class="vlan-item"><input type="checkbox" value="690">690</label>
+                                                <label class="vlan-item"><input type="checkbox" value="903">903</label>
+                                                <label class="vlan-item"><input type="checkbox" value="601">601</label>
+                                                <label class="vlan-item"><input type="checkbox" value="602">602</label>
+                                                <label class="vlan-item"><input type="checkbox" value="603">603</label>
+                                                <label class="vlan-item"><input type="checkbox" value="604">604</label>
+                                                <label class="vlan-item"><input type="checkbox" value="605">605</label>
+                                                <label class="vlan-item"><input type="checkbox" value="606">606</label>
+                                                <label class="vlan-item"><input type="checkbox" value="999">999</label>
+                                            </div>
+                                            <button class="btn btn-danger"
+                                                style="margin-top:12px;font-size:12px;padding:7px 14px;"
+                                                onclick="ciascRemoverPorta(this)">Remover Porta</button>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-secondary" style="margin-top:4px;"
+                                        onclick="ciascAdicionarPorta()">+ Adicionar Porta</button>
+                                </div>
+                            </div>
+
+                            <!-- BLOCO CADASTRO -->
+                            <div id="ciasc-blocoCadastro" class="hidden">
+                                <div class="form-card">
+                                    <div class="form-card-title">Dados de Cadastro</div>
+                                    <div class="campo"><label>SN ONU</label><input type="text" id="ciasc-snonu"
+                                            placeholder="Ex: ZTEGC4B3DC3F"></div>
+                                    <div class="campo"><label>IP de Gerência</label><input type="text"
+                                            id="ciasc-gerencia" placeholder="Ex: 10.29.5.66"></div>
+                                    <div class="campo"><label>IP Loopback</label><input type="text" id="ciasc-loopback"
+                                            placeholder="Ex: 198.18.0.11"></div>
+                                    <div class="campo" style="margin-bottom: 0;">
+                                        <label>VLANs</label>
+                                        <div class="vlans-grid">
+                                            <label class="vlan-item"><input type="checkbox" value="650">650</label>
+                                            <label class="vlan-item"><input type="checkbox" value="690">690</label>
+                                            <label class="vlan-item"><input type="checkbox" value="903">903</label>
+                                            <label class="vlan-item"><input type="checkbox" value="601">601</label>
+                                            <label class="vlan-item"><input type="checkbox" value="602">602</label>
+                                            <label class="vlan-item"><input type="checkbox" value="603">603</label>
+                                            <label class="vlan-item"><input type="checkbox" value="604">604</label>
+                                            <label class="vlan-item"><input type="checkbox" value="605">605</label>
+                                            <label class="vlan-item"><input type="checkbox" value="606">606</label>
+                                            <label class="vlan-item"><input type="checkbox" value="999">999</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- COLUNA DIREITA (Ações, Resultados e Disclaimer) -->
+                        <div>
+                            <!-- BLOCO DE DISCLAIMER -->
+                            <div class="form-card"
+                                style="border-color: rgba(245, 158, 11, 0.3); background: var(--amber-bg);">
+                                <div style="display:flex; gap:12px; align-items:flex-start;">
+                                    <svg style="color: var(--amber-light); flex-shrink: 0;" width="20" height="20"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path
+                                            d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z">
+                                        </path>
+                                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                                    </svg>
+                                    <div>
+                                        <h3
+                                            style="color: var(--amber-light); font-size: 14px; font-weight: 600; margin-bottom: 4px;">
+                                            Atenção!</h3>
+                                        <p style="color: var(--text); font-size: 13px; line-height: 1.5;">
+                                            Sempre verifique em Notepad++ antes de aplicar o script gerado em um
+                                            equipamento ZXR10 em produção.<br>
+                                            VLAN 4042 (198.18.0.254)<br>
+                                            VLAN 3042 ( 198.20.0.254)
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- BLOCO DE RESULTADO -->
+                            <div class="form-card">
+                                <div class="form-card-title">Ações e Resultado</div>
+
+                                <div class="btn-row" id="ciasc-btnRow"
+                                    style="display:none; margin-top: 0; margin-bottom: 16px;">
+                                    <button class="btn btn-primary" onclick="ciascGerar()">Gerar Script</button>
+                                    <button class="btn btn-success" onclick="ciascCopiar()">Copiar Tudo</button>
+                                    <button class="btn btn-danger" onclick="ciascLimpar()">Limpar</button>
+                                </div>
+
+                                <div class="resultado-box" id="ciasc-resultado" style="display:none; margin-top: 0;">—
+                                </div>
+                                <div class="copiado-msg" id="ciasc-copiado">✓ Copiado para a área de transferência!
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="page" id="page-wifi">
+                <button class="back-btn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M5 12l7 7M5 12l7-7" />
+                    </svg>
+                    Voltar ao início
+                </button>
+                <div class="tool-page-header">
+                    <div>
+                        <h2>Script Gerador — Wifi Business</h2>
+                        <p>Selecione os parâmetros da rede para montar o script MikroTik personalizado.</p>
+                        <!-- BOTÃO QUE CHAMA A DOC -->
+                        <button id="btn-show-doc-wifi" class="btn btn-secondary"
+                            style="margin-top: 14px; display: flex; align-items: center; gap: 8px;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                <polyline points="10 9 9 9 8 9"></polyline>
+                            </svg>
+                            Ver Documentação sobre Redes Wifi Business
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-full">
+                    <div class="equip-grid">
+                        <div class="equip-card">
+                            <label>1. Equipamento (Adoção)</label>
+                            <select id="wifi-ap">
+                                <option value="tplink">TP-Link (Omada)</option>
+                                <option value="unifi">Ubiquiti (UniFi)</option>
+                                <option value="nenhum">Sem adoção de AP</option>
+                            </select>
+                        </div>
+                        <div class="equip-card">
+                            <label>2. Hotspot</label>
+                            <select id="wifi-mambo">
+                                <option value="nao">Não</option>
+                                <option value="wifeed">Sim, com Wifeed</option>
+                                <option value="mambo">Sim, com Mambo</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="campo" id="wifi-identificador-wrap" style="max-width:300px; display:none;">
+                        <label>Identificador Mambo (Obrigatório)</label>
+                        <input type="text" id="wifi-identificador" placeholder="Ex: CLI_PADARIA">
+                    </div>
+
+                    <div class="section-divider">Portas da BRIDGE-LAN</div>
+                    <div class="porta-bloco" style="max-width: 680px;">
+                        <label style="margin-bottom:12px;">Portas que entram na BRIDGE-LAN (onde ficam os APs e as
+                            VLANs)</label>
+                        <div class="vlans-grid" id="wifi-portas">
+                            <label class="vlan-item"><input type="checkbox" value="2">ether2</label>
+                            <label class="vlan-item"><input type="checkbox" value="3">ether3</label>
+                            <label class="vlan-item"><input type="checkbox" value="4">ether4</label>
+                            <label class="vlan-item"><input type="checkbox" value="5" checked>ether5</label>
+                            <label class="vlan-item"><input type="checkbox" value="6">ether6</label>
+                            <label class="vlan-item"><input type="checkbox" value="7">ether7</label>
+                            <label class="vlan-item"><input type="checkbox" value="8">ether8</label>
+                            <label class="vlan-item"><input type="checkbox" value="9">ether9</label>
+                            <label class="vlan-item"><input type="checkbox" value="10">ether10</label>
+                        </div>
+                        <p class="vlan-dica">A <code>ether1</code> fica de fora por ser a WAN. Confira quantas portas o
+                            modelo tem antes de marcar (RB750G3 vai até a 5; RB3011 e RB4011 até a 10).</p>
+                    </div>
+
+                    <div class="section-divider">Redes a serem criadas (VLANs)</div>
+                    <div class="wifi-vlans-layout">
+                    <div class="porta-bloco" style="max-width: 680px;">
+                        <label style="margin-bottom:14px;">Marque as VLANs a provisionar na Bridge-LAN e ajuste o
+                            endereçamento</label>
+
+                        <div class="vlan-cabecalho">
+                            <span>VLAN</span>
+                            <span>Nome</span>
+                            <span>Rede (gateway/máscara)</span>
+                            <span></span>
+                        </div>
+
+                        <div class="vlan-list">
+                            <div class="vlan-row">
+                                <label class="vlan-check">
+                                    <input type="checkbox" id="vlan20" value="20">
+                                    <strong>VLAN 20</strong>
+                                </label>
+                                <span class="vlan-nome-fixo" title="Nome padrão do setor — não editável">HOTSPOT</span>
+                                <span class="vlan-rede-wrap"><input type="text" class="vlan-rede" id="vlan20-rede" value="10.20.0.1/20"
+                                    spellcheck="false" aria-label="Endereçamento da VLAN 20"><small class="vlan-hosts" id="vlan20-hosts"></small></span>
+                                <span></span>
+                            </div>
+
+                            <div class="vlan-row">
+                                <label class="vlan-check">
+                                    <input type="checkbox" id="vlan30" value="30" checked>
+                                    <strong>VLAN 30</strong>
+                                </label>
+                                <input type="text" class="vlan-nome" id="vlan30-nome" value="WIFI-CORP1"
+                                    spellcheck="false" aria-label="Nome da VLAN 30">
+                                <span class="vlan-rede-wrap"><input type="text" class="vlan-rede" id="vlan30-rede" value="10.30.0.1/20"
+                                    spellcheck="false" aria-label="Endereçamento da VLAN 30"><small class="vlan-hosts" id="vlan30-hosts"></small></span>
+                                <span></span>
+                            </div>
+
+                            <div class="vlan-row">
+                                <label class="vlan-check">
+                                    <input type="checkbox" id="vlan40" value="40" checked>
+                                    <strong>VLAN 40</strong>
+                                </label>
+                                <input type="text" class="vlan-nome" id="vlan40-nome" value="WIFI-CORP2"
+                                    spellcheck="false" aria-label="Nome da VLAN 40">
+                                <span class="vlan-rede-wrap"><input type="text" class="vlan-rede" id="vlan40-rede" value="10.40.0.1/20"
+                                    spellcheck="false" aria-label="Endereçamento da VLAN 40"><small class="vlan-hosts" id="vlan40-hosts"></small></span>
+                                <span></span>
+                            </div>
+
+                            <div class="vlan-row">
+                                <label class="vlan-check">
+                                    <input type="checkbox" id="vlan50" value="50" checked>
+                                    <strong>VLAN 50</strong>
+                                </label>
+                                <input type="text" class="vlan-nome" id="vlan50-nome" value="WIFI-CORP3"
+                                    spellcheck="false" aria-label="Nome da VLAN 50">
+                                <span class="vlan-rede-wrap"><input type="text" class="vlan-rede" id="vlan50-rede" value="10.50.0.1/20"
+                                    spellcheck="false" aria-label="Endereçamento da VLAN 50"><small class="vlan-hosts" id="vlan50-hosts"></small></span>
+                                <span></span>
+                            </div>
+
+                            <div class="vlan-row">
+                                <label class="vlan-check">
+                                    <input type="checkbox" id="vlan60" value="60" checked>
+                                    <strong>VLAN 60</strong>
+                                </label>
+                                <input type="text" class="vlan-nome" id="vlan60-nome" value="GERENCIA"
+                                    spellcheck="false" aria-label="Nome da VLAN 60">
+                                <span class="vlan-rede-wrap"><input type="text" class="vlan-rede" id="vlan60-rede" value="10.60.0.1/24"
+                                    spellcheck="false" aria-label="Endereçamento da VLAN 60"><small class="vlan-hosts" id="vlan60-hosts"></small></span>
+                                <span></span>
+                            </div>
+                        </div>
+
+                        <div id="wifi-vlans-extras" class="vlan-list" style="margin-top:8px;"></div>
+
+                        <button type="button" class="btn btn-secondary" id="wifi-add-vlan" style="margin-top:12px;">+ Adicionar VLAN</button>
+
+                        <p class="vlan-dica">Padrão do setor: <code>10.&lt;VLAN&gt;.0.1/20</code> — a VLAN 40 nasce em
+                            <code>10.40.0.1/20</code> e o nome padrão segue <code>WIFI-CORP&lt;N&gt;</code> (30 → CORP1,
+                            40 → CORP2, 50 → CORP3, e assim por diante nas VLANs adicionais). A 60 (Gerência) segue a
+                            mesma regra mas nasce <code>/24</code>, que já sobra para gerência. A <strong>VLAN
+                            20</strong> é a do Hotspot: colocar rede nela significa que o cliente vai ser integrado ao
+                            <strong>Wifeed</strong> — escolha o Hotspot acima para o painel montar os campos daquela
+                            configuração. Informe o IP do gateway com a máscara que o pool DHCP, a rede, o NAT e o
+                            isolamento saem calculados. VLANs adicionais recebem o mesmo bloco de configuração — muda
+                            só a rede — e o endereço acompanha o número da VLAN (VLAN 55 →
+                            <code>10.55.0.1/20</code>) até você editá-lo à mão.</p>
+                    </div>
+
+                    <div class="apoio-wifeed" id="wifi-wifeed-apoio" style="display:none;">
+                        <div class="apoio-aviso">
+                            <svg class="alerta-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 3l9 16H3l9-16z" />
+                                <line x1="12" y1="10" x2="12" y2="14" />
+                                <line x1="12" y1="17" x2="12.01" y2="17" />
+                            </svg>
+                            <div>
+                                <strong>Wifeed — integração pendente</strong>
+                                <p>A <code>VLAN_20_HOTSPOT</code> é criada sem endereço; o Wifeed configura a rede
+                                    <b id="wifi-alerta-rede">10.20.0.1/20</b> do lado dele. Copie os dados abaixo para
+                                    a solicitação antes de fechar o atendimento.</p>
+                            </div>
+                        </div>
+                        <div class="wf-grupos" id="wifi-wifeed-campos"></div>
+                        <p class="wf-nota" id="wifi-wifeed-nota" style="display:none;"></p>
+                        <button type="button" class="btn btn-secondary" id="wifi-copiar-wifeed" style="width:100%; margin-top:14px;">Copiar todos os dados</button>
+                    </div>
+                    </div>
+
+                    <div class="btn-row">
+                        <button class="btn btn-primary">Gerar Script</button>
+                        <button class="btn btn-success">Copiar</button>
+                        <button class="btn btn-secondary" id="wifi-baixar-rsc"
+                            title="Salva um arquivo .rsc para importar no MikroTik com /import">Baixar .rsc</button>
+                        <button class="btn btn-danger">Limpar</button>
+                    </div>
+
+                    <div class="resultado-box" id="wifi-resultado" data-rotulo="script · routeros" style="display:none;">—</div>
+                    <div class="copiado-msg" id="wifi-copiado">✓ Script copiado para a área de transferência!</div>
+                </div>
+            </div>
+            <div class="page" id="page-doc-wifi">
+                <button class="back-btn" id="btn-back-doc-wifi"
+                    onclick="showPage('wifi', document.getElementById('nav-wifi'))">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M5 12l7 7M5 12l7-7" />
+                    </svg>
+                    Voltar para o Script Gerador
+                </button>
+
+                <!-- Página documentação Script Wifi Business -->
+                <div class="tool-page-header">
+                    <div>
+                        <h2>Documentação da Topologia — Wifi Business</h2>
+                        <p>Estrutura padrão de provisionamento, VLANs, IPs e regras de rede.</p>
+                    </div>
+                </div>
+
+                <div class="section-divider" style="margin-top: 0;">Resumo Geral da Topologia</div>
+                <p style="color:var(--text2);font-size:13px;margin-bottom:14px;">A tabela abaixo mostra os valores
+                    <strong>padrão</strong> propostos pelo gerador. Nome e rede de todas as VLANs — inclusive a
+                    Gerência (60) — podem ser editados na tela antes de gerar o script. O Hotspot (20) é a exceção
+                    parcial: o nome (<code>HOTSPOT</code>) é sempre fixo, e a rede só é editável com Hotspot Mambo —
+                    com Wifeed ela trava no padrão do setor, porque quem configura esse endereçamento é o painel do
+                    Wifeed, não o MikroTik.</p>
+                <div class="table-responsive">
+                    <table class="doc-table">
+                        <thead>
+                            <tr>
+                                <th>VLAN ID</th>
+                                <th>Nome padrão</th>
+                                <th>Interface / Gateway padrão</th>
+                                <th>Editável?</th>
+                                <th>Firewall RAW</th>
+                                <th>Finalidade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>—</td>
+                                <td>Rede de Adoção</td>
+                                <td>BRIDGE-LAN<br>192.168.200.1/24</td>
+                                <td>Não</td>
+                                <td>Não isolada</td>
+                                <td>Provisionamento de APs UniFi e TP-Link</td>
+                            </tr>
+                            <tr>
+                                <td>20</td>
+                                <td>HOTSPOT</td>
+                                <td>VLAN_20_HOTSPOT<br>10.20.0.1/20</td>
+                                <td>Rede editável só com Mambo — trava no padrão com Wifeed; nome sempre fixo</td>
+                                <td>Isolada, exceto o gateway</td>
+                                <td>Rede para clientes Wi-Fi com Hotspot (Mambo ou Wifeed)</td>
+                            </tr>
+                            <tr>
+                                <td>30</td>
+                                <td>WIFI-CORP1</td>
+                                <td>VLAN_30_WIFI_CORP1<br>10.30.0.1/20</td>
+                                <td>Sim — nome e rede</td>
+                                <td>Isolada</td>
+                                <td>Rede corporativa / dispositivos internos</td>
+                            </tr>
+                            <tr>
+                                <td>40</td>
+                                <td>WIFI-CORP2</td>
+                                <td>VLAN_40_WIFI_CORP2<br>10.40.0.1/20</td>
+                                <td>Sim — nome e rede</td>
+                                <td>Isolada</td>
+                                <td>Rede corporativa / dispositivos internos</td>
+                            </tr>
+                            <tr>
+                                <td>50</td>
+                                <td>WIFI-CORP3</td>
+                                <td>VLAN_50_WIFI_CORP3<br>10.50.0.1/20</td>
+                                <td>Sim — nome e rede</td>
+                                <td>Isolada</td>
+                                <td>Rede corporativa / dispositivos internos</td>
+                            </tr>
+                            <tr>
+                                <td>60</td>
+                                <td>GERENCIA</td>
+                                <td>VLAN_60_GERENCIA<br>10.60.0.1/24</td>
+                                <td>Sim — nome e rede</td>
+                                <td>Sem bloqueio</td>
+                                <td>Administração da infraestrutura (equipamentos)</td>
+                            </tr>
+                            <tr>
+                                <td>Livre (2–4094)</td>
+                                <td>WIFI-CORP4, WIFI-CORP5…</td>
+                                <td>VLAN_&lt;ID&gt;_&lt;NOME&gt;<br>10.&lt;ID&gt;.0.1/20</td>
+                                <td>Sim — ID, nome e rede</td>
+                                <td>Isolada</td>
+                                <td>VLANs adicionais criadas via "+ Adicionar VLAN"</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+                    <div>
+                        <div class="section-divider">Estrutura da Bridge</div>
+                        <table class="doc-table">
+                            <tbody>
+                                <tr>
+                                    <th>Nome</th>
+                                    <td>BRIDGE-LAN</td>
+                                </tr>
+                                <tr>
+                                    <th>Portas físicas</th>
+                                    <td>Configuráveis (ether2 a ether10) — ether5 marcada por padrão. A
+                                        <code>ether1</code> nunca entra, por ser a WAN.</td>
+                                </tr>
+                                <tr>
+                                    <th>Protocolo</th>
+                                    <td>RSTP</td>
+                                </tr>
+                                <tr>
+                                    <th>IP da Bridge</th>
+                                    <td>192.168.200.1/24</td>
+                                </tr>
+                                <tr>
+                                    <th>VLANs possíveis</th>
+                                    <td>20, 30, 40, 50, 60 (marque as que quiser provisionar) + quantas VLANs
+                                        adicionais forem necessárias</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div>
+                        <div class="section-divider">Lease Time por Papel de VLAN</div>
+                        <table class="doc-table">
+                            <thead>
+                                <tr>
+                                    <th>DHCP (nome dinâmico)</th>
+                                    <th>Gateway</th>
+                                    <th>Lease Time</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>DHCP_ADOCAO</td>
+                                    <td>192.168.200.1</td>
+                                    <td>10 min</td>
+                                </tr>
+                                <tr>
+                                    <td>DHCP_HOTSPOT</td>
+                                    <td>gateway informado (padrão 10.20.0.1) — só quando Hotspot = Mambo</td>
+                                    <td>15 min</td>
+                                </tr>
+                                <tr>
+                                    <td>DHCP_&lt;NOME DA VLAN 30&gt;</td>
+                                    <td>gateway informado</td>
+                                    <td>30 min</td>
+                                </tr>
+                                <tr>
+                                    <td>DHCP_&lt;NOME DA VLAN 40&gt;</td>
+                                    <td>gateway informado</td>
+                                    <td>30 min</td>
+                                </tr>
+                                <tr>
+                                    <td>DHCP_&lt;NOME DA VLAN 50&gt;</td>
+                                    <td>gateway informado</td>
+                                    <td>15 min</td>
+                                </tr>
+                                <tr>
+                                    <td>DHCP_&lt;NOME DA VLAN ADICIONAL&gt;</td>
+                                    <td>gateway informado</td>
+                                    <td>30 min</td>
+                                </tr>
+                                <tr>
+                                    <td>DHCP_GERENCIA</td>
+                                    <td>gateway informado (padrão 10.60.0.1)</td>
+                                    <td>1h 59min</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p style="color:var(--text3);font-size:11.5px;margin-top:8px;">O nome do DHCP, do pool e do
+                            comentário da rede seguem o nome informado para a VLAN — ex.: uma VLAN 40 renomeada para
+                            "FILIAL" gera <code>DHCP_FILIAL</code>, <code>POOL_FILIAL</code> e
+                            <code>REDE_FILIAL</code>. Sem nome, cai para o número da VLAN (<code>DHCP_70</code>).</p>
+                    </div>
+                </div>
+
+                <div class="section-divider">Firewall e Isolamento (RAW)</div>
+                <ul class="doc-list">
+                    <li><strong>Address List <code>BLOCK_REDES</code>:</strong> Reúne as redes de todas as VLANs
+                        marcadas na tela — Hotspot (20), WIFI-CORP1/2/3 (30/40/50, apenas as marcadas) e qualquer
+                        VLAN adicional criada. A lista é montada dinamicamente a cada geração, então só entram as
+                        redes efetivamente provisionadas.</li>
+                    <li><strong>Isolamento entre VLANs:</strong> Regras no Firewall RAW (prerouting) impedem que
+                        dispositivos do Hotspot e das VLANs corporativas (fixas ou adicionais) acessem as demais
+                        redes listadas em <code>BLOCK_REDES</code>.
+                    </li>
+                    <li><strong>Exceção da VLAN 20 (Hotspot):</strong> Os clientes podem se comunicar com o gateway
+                        do Hotspot (rede informada, padrão 10.20.0.1), permitindo o funcionamento do DHCP, DNS (quando
+                        fornecido pelo MikroTik) e do Hotspot/Portal Captivo.</li>
+                    <li><strong>VLAN 60 (Gerência):</strong> Nunca entra na <code>BLOCK_REDES</code> e não possui
+                        regras de bloqueio em raw, podendo acessar as demais redes para fins de administração (salvo
+                        se existirem outras regras de firewall restringindo esse acesso). Assim como as demais VLANs,
+                        pode ser desmarcada, renomeada e ter o endereçamento alterado — mas o padrão do setor
+                        recomenda mantê-la sempre ativa para não perder o acesso de gerência ao equipamento.</li>
+                    <li><strong>Processamento em RAW:</strong> O bloqueio é realizado antes do Connection Tracking,
+                        reduzindo o consumo de CPU e melhorando o desempenho do roteador.</li>
+                    <li><strong>NAT (Masquerade):</strong> Configurado para cada rede provisionada e, por segurança,
+                        reforçado por uma regra de masquerade geral ao final do script, cobrindo qualquer rede que
+                        não tenha ganhado regra própria.</li>
+                </ul>
+                <div class="section-divider">Apoio à Configuração do Wifeed</div>
+                <p style="color:var(--text2);font-size:13px;margin-bottom:14px;">Quando o Hotspot é
+                    <strong>Wifeed</strong>, a <code>VLAN_20_HOTSPOT</code> é criada no MikroTik <strong>sem
+                    endereço local</strong> — a autenticação e o endereçamento dos clientes ficam por conta do
+                    painel do Wifeed, do outro lado. Para que ninguém precise converter máscara na mão nem descobrir
+                    a faixa por tentativa, a ferramenta traduz automaticamente a rede informada na VLAN 20 para os
+                    campos daquela tela.</p>
+                <ul class="doc-list">
+                    <li>Assim que o Hotspot é definido como Wifeed, o campo de rede da VLAN 20 <strong>trava no
+                        padrão do setor</strong> (<code>10.20.0.1/20</code>) e uma <strong>faixa de alerta</strong>
+                        aparece no topo da ferramenta lembrando que a integração precisa ser configurada manualmente
+                        no painel do Wifeed antes de fechar o atendimento.</li>
+                    <li>Um bloco <strong>"Dados para o painel do Wifeed"</strong> é exibido logo abaixo dos botões,
+                        com os campos já calculados a partir do gateway/máscara da VLAN 20: Endereço IP, Máscara de
+                        Rede (convertida para decimal, ex.: <code>/20</code> → <code>255.255.240.0</code>), Faixa de
+                        IP, Servidores DNS, Interface LAN (<code>VLAN_20_HOTSPOT</code>) e Virtual LAN
+                        (<code>20</code>).</li>
+                    <li>Cada campo tem um botão de cópia individual, e o botão <strong>"Copiar tudo"</strong> gera o
+                        texto completo, pronto para colar no chamado da integração.</li>
+                    <li>Se o gateway informado não for o primeiro host da faixa, o pool sai partido em duas
+                        sub-faixas — como o campo "Faixa de IP" do Wifeed aceita só uma, o painel avisa e recomenda
+                        usar a maior faixa ou ajustar o gateway para o primeiro endereço da rede.</li>
+                </ul>
+
+                <div class="section-divider">Observações e Padrões do Setor</div>
+                <ul class="doc-list">
+                    <li>Todas as VLANs provisionadas possuem <strong>DHCP próprio</strong> e <strong>Pool de IP
+                        dedicado</strong>, calculados automaticamente a partir do gateway/máscara informado.</li>
+                    <li>O servidor DNS entregue via DHCP para todas as VLANs é sempre <strong>8.8.8.8</strong> e
+                        <strong>8.8.4.4</strong>.
+                    </li>
+                    <li>A rede da Bridge <strong>192.168.200.0/24</strong> destina-se exclusivamente ao
+                        provisionamento/adoção de Access Points, isolando este tráfego das demais redes.</li>
+                    <li>A VLAN 60 (Gerência) nasce marcada, com nome <code>GERENCIA</code> e rede
+                        <code>10.60.0.1/24</code> como padrão — mas, como as demais, pode ser desmarcada e ter nome
+                        e rede editados.</li>
+                    <li>A VLAN 20 (Hotspot) nasce com a rede <code>10.20.0.1/20</code> como padrão. O nome permanece
+                        sempre fixo em <code>HOTSPOT</code>; a rede só é editável com Hotspot Mambo — com Wifeed ela
+                        trava no padrão, pois o endereçamento real é configurado no painel do Wifeed.</li>
+                    <li>As VLANs 30, 40 e 50 nascem com o nome padrão <code>WIFI-CORP1</code>, <code>WIFI-CORP2</code>
+                        e <code>WIFI-CORP3</code>; VLANs adicionais seguem a mesma sequência
+                        (<code>WIFI-CORP4</code>, <code>WIFI-CORP5</code>...), mas todos os nomes podem ser
+                        editados livremente.</li>
+                    <li>O Hotspot pode ser configurado com <strong>Mambo</strong> (exige Identificador e provisiona o
+                        RADIUS/Walled Garden) ou <strong>Wifeed</strong> (a VLAN 20 é criada sem endereço local, pois
+                        a autenticação é gerenciada externamente — veja o apoio à configuração acima).</li>
+                    <li>O script gerado pode ser copiado ou baixado como arquivo <strong>.rsc</strong>, pronto para
+                        importar no MikroTik com <code>/import file-name=&lt;arquivo&gt;.rsc</code>.</li>
+                </ul>
+            </div>
+
+            <!--Página VPLS Evento (Concentrador da Sede)-->
+            <div class="page" id="page-vpls-evento">
+                <button class="back-btn" onclick="showPage('home', document.getElementById('nav-home'))">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M5 12l7 7M5 12l7-7" />
+                    </svg>
+                    Voltar ao início
+                </button>
+                <div class="tool-page-header">
+                    <div>
+                        <h2>VPLS Evento — Concentrador da Sede</h2>
+                        <p>Selecione o evento e informe os parâmetros para gerar automaticamente a configuração VPLS,
+                            VLANs e portas do MikroTik.</p>
+                    </div>
+                </div>
+
+                <div class="form-full">
+
+                    <details class="ipv4-ajuda" style="border-color: rgba(56, 189, 248, 0.3);">
+                        <summary>Referência — Concentrador e Sites Omada</summary>
+                        <div class="grid-2">
+                            <div class="resumo-item">
+                                <span class="resumo-label">IP Concentrador</span>
+                                <span class="resumo-value">177.200.218.17</span>
+                            </div>
+                            <div class="resumo-item">
+                                <span class="resumo-label">Site Evento 01</span>
+                                <span class="resumo-value">CRC-PADRÃO-CONTROLADORA_SEDE-EVENTO-01</span>
+                            </div>
+                            <div class="resumo-item">
+                                <span class="resumo-label">Site Evento 02</span>
+                                <span class="resumo-value">CRC-PADRÃO-CONTROLADORA_SEDE-EVENTO-02</span>
+                            </div>
+                            <div class="resumo-item">
+                                <span class="resumo-label">Site Evento 03</span>
+                                <span class="resumo-value">CRC-PADRÃO-CONTROLADORA_SEDE-EVENTO-03</span>
+                            </div>
+                        </div>
+                    </details>
+
+                    <div class="wizard-steps">
+                        <button type="button" class="wizard-step active" data-step="1">
+                            <span class="wizard-step-num">1</span> Configuração
+                        </button>
+                        <span class="wizard-step-sep"></span>
+                        <button type="button" class="wizard-step" data-step="2">
+                            <span class="wizard-step-num">2</span> Rede Cabeada
+                        </button>
+                        <span class="wizard-step-sep"></span>
+                        <button type="button" class="wizard-step" data-step="3">
+                            <span class="wizard-step-num">3</span> Revisão
+                        </button>
+                        <span class="wizard-step-sep"></span>
+                        <button type="button" class="wizard-step" data-step="4">
+                            <span class="wizard-step-num">4</span> Resultado
+                        </button>
+                    </div>
+
+                    <!-- PASSO 1: CONFIGURAÇÃO PRINCIPAL -->
+                    <div class="wizard-panel active" id="vpls-step-1">
+                        <div class="layout-duas-colunas">
+                            <div class="form-card">
+                                <div class="form-card-title">Configuração Principal</div>
+                                <div class="grid-2">
+                                    <div class="campo">
+                                        <label>Evento</label>
+                                        <select id="vpls-evento">
+                                            <option value="01">EVENTO 01</option>
+                                            <option value="02">EVENTO 02</option>
+                                            <option value="03">EVENTO 03</option>
+                                        </select>
+                                    </div>
+                                    <div class="campo">
+                                        <label>VPLS livre no concentrador</label>
+                                        <input type="number" id="vpls-vpls" min="1" max="254" value="1" placeholder="Ex.: 1">
+                                    </div>
+                                </div>
+
+                                <div class="campo" style="margin-top:16px;margin-bottom:0;">
+                                    <label>Interface para VLAN 3025 (enlace)</label>
+                                    <input type="text" id="vpls-interface3025" value="ether1" placeholder="Ex.: sfp-sfpplus1">
+                                </div>
+                            </div>
+
+                            <div class="form-card">
+                                <div class="form-card-title">Preview — o que este evento gera</div>
+                                <div class="resumo-item">
+                                    <span class="resumo-label">VPLS-ID</span>
+                                    <span class="resumo-value" id="vpls-p1-vplsid">1:0</span>
+                                </div>
+                                <div class="resumo-item">
+                                    <span class="resumo-label">IP do túnel</span>
+                                    <span class="resumo-value" id="vpls-p1-ip">172.20.0.1/24</span>
+                                </div>
+                                <div class="resumo-item">
+                                    <span class="resumo-label">Peer</span>
+                                    <span class="resumo-value">172.20.0.254</span>
+                                </div>
+                                <div class="resumo-item">
+                                    <span class="resumo-label">VLAN de enlace</span>
+                                    <span class="resumo-value">3025</span>
+                                </div>
+                                <div class="resumo-item">
+                                    <span class="resumo-label">VLAN principal (untagged)</span>
+                                    <span class="resumo-value" id="vpls-p1-vlanprincipal">70</span>
+                                </div>
+                                <div class="resumo-item">
+                                    <span class="resumo-label">VLANs tagged</span>
+                                    <span class="resumo-value" id="vpls-p1-vlanstagged">20, 30, 40, 50, 60</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-card">
+                            <div class="form-card-title">VLANs por Evento</div>
+                            <div class="resumo-item" data-evento-ref="01">
+                                <span class="resumo-label">Evento 01</span>
+                                <span class="resumo-value">20, 30, 40, 50, 60, 70, 80</span>
+                            </div>
+                            <div class="resumo-item" data-evento-ref="02">
+                                <span class="resumo-label">Evento 02</span>
+                                <span class="resumo-value">22, 32, 42, 52, 62, 72, 82</span>
+                            </div>
+                            <div class="resumo-item" data-evento-ref="03">
+                                <span class="resumo-label">Evento 03</span>
+                                <span class="resumo-value">23, 33, 43, 53, 63, 73, 83</span>
+                            </div>
+                        </div>
+
+                        <div class="wizard-nav is-start">
+                            <button type="button" class="btn btn-primary" id="vpls-btn-to-2">Próximo: Rede Cabeada →</button>
+                        </div>
+                    </div>
+
+                    <!-- PASSO 2: REDE CABEADA -->
+                    <div class="wizard-panel" id="vpls-step-2">
+                        <div class="layout-duas-colunas">
+                            <div class="form-card">
+                                <div class="form-card-title">Rede Cabeada (opcional)</div>
+                                <div class="campo">
+                                    <label>Será usada rede interna cabeada?</label>
+                                    <select id="vpls-redeCabeada">
+                                        <option value="nao">NÃO</option>
+                                        <option value="sim">SIM</option>
+                                    </select>
+                                </div>
+
+                                <div id="vpls-tipoRedeCabeadaBox" class="hidden">
+                                    <div class="campo" style="margin-bottom:8px;">
+                                        <label>Onde será usada a rede cabeada?</label>
+                                        <select id="vpls-tipoRedeCabeada">
+                                            <option value="mikrotik">DIRETO NO MIKROTIK</option>
+                                            <option value="switch">DEPOIS DO SWITCH</option>
+                                        </select>
+                                    </div>
+                                    <p class="vlan-dica" style="margin-top:0;">
+                                        <strong>Direto no Mikrotik:</strong> a VLAN cabeada fica em access na porta
+                                        selecionada abaixo. <strong>Depois do switch:</strong> a VLAN cabeada vai
+                                        tagged junto às demais — coloque-a em access na porta usada no switch.
+                                    </p>
+                                </div>
+
+                                <div id="vpls-cabledConfig" class="hidden" style="margin-top:16px;">
+                                    <div class="porta-bloco">
+                                        <label>Portas LAN da rede cabeada</label>
+                                        <p class="vlan-dica" style="margin-top:0;margin-bottom:12px;">
+                                            Essas portas saem das VLANs tagged principais e passam a receber
+                                            <strong id="vpls-textoVlanCabeada" style="color:var(--text);">VLAN 80</strong>
+                                            em access (PVID + untagged).
+                                        </p>
+
+                                        <div id="vpls-portsContainer">
+                                            <div class="porta-linha">
+                                                <select class="lan-port">
+                                                    <option value="">SELECIONE A PORTA</option>
+                                                    <option value="ether2">ether2</option>
+                                                    <option value="ether3">ether3</option>
+                                                    <option value="ether4">ether4</option>
+                                                    <option value="ether5">ether5</option>
+                                                    <option value="ether6">ether6</option>
+                                                    <option value="ether7">ether7</option>
+                                                    <option value="ether8">ether8</option>
+                                                    <option value="ether9">ether9</option>
+                                                    <option value="ether10">ether10</option>
+                                                </select>
+                                                <button type="button" class="btn btn-danger btn-remove-porta">Remover</button>
+                                            </div>
+                                        </div>
+
+                                        <button type="button" class="btn btn-secondary" id="vpls-add-porta">+ Adicionar Porta</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-card">
+                                <div class="form-card-title">Preview — como fica o cabeamento</div>
+
+                                <p class="vlan-dica" id="vpls-p2-sem-cabeamento" style="margin-top:0;">
+                                    Sem rede cabeada: todas as portas padrão (<code>ether2</code> a <code>ether5</code>)
+                                    ficam untagged na VLAN principal e recebem todas as VLANs tagged do evento.
+                                </p>
+
+                                <div id="vpls-p2-com-cabeamento" class="hidden">
+                                    <div class="resumo-item">
+                                        <span class="resumo-label">Untagged (VLAN <span id="vpls-p2-vlanprincipal">70</span>)</span>
+                                        <span class="resumo-value" id="vpls-p2-portas-principais">ether2, ether3, ether4, ether5</span>
+                                    </div>
+                                    <div class="resumo-item" id="vpls-p2-linha-access">
+                                        <span class="resumo-label">Access (VLAN <span id="vpls-p2-vlancabeada">80</span>)</span>
+                                        <span class="resumo-value" id="vpls-p2-portas-access">—</span>
+                                    </div>
+                                    <p class="vlan-dica hidden" id="vpls-p2-nota-switch" style="margin-top:10px;">
+                                        VLAN <span id="vpls-p2-vlancabeada-switch">80</span> entra tagged junto com as
+                                        demais nas mesmas portas — coloque-a em access na porta usada no switch.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="wizard-nav">
+                            <button type="button" class="btn btn-secondary" id="vpls-btn-to-1">← Voltar</button>
+                            <button type="button" class="btn btn-primary" id="vpls-btn-to-3">Revisar →</button>
+                        </div>
+                    </div>
+
+                    <!-- PASSO 3: REVISÃO -->
+                    <div class="wizard-panel" id="vpls-step-3">
+                        <div class="layout-duas-colunas">
+                            <div class="form-card">
+                                <div class="form-card-title">Configuração</div>
+                                <div class="resumo-item">
+                                    <span class="resumo-label">Evento</span>
+                                    <span class="resumo-value" id="vpls-rev-evento">01</span>
+                                </div>
+                                <div class="resumo-item">
+                                    <span class="resumo-label">VPLS-ID</span>
+                                    <span class="resumo-value" id="vpls-rev-vplsid">1:0</span>
+                                </div>
+                                <div class="resumo-item">
+                                    <span class="resumo-label">IP do túnel</span>
+                                    <span class="resumo-value" id="vpls-rev-ip">172.20.0.1/24</span>
+                                </div>
+                                <div class="resumo-item">
+                                    <span class="resumo-label">Interface (enlace 3025)</span>
+                                    <span class="resumo-value" id="vpls-rev-interface">ether1</span>
+                                </div>
+                            </div>
+
+                            <div class="form-card">
+                                <div class="form-card-title">Rede Cabeada</div>
+                                <div class="resumo-item">
+                                    <span class="resumo-label">Status</span>
+                                    <span class="resumo-value" id="vpls-rev-cabeada">NÃO</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="vlan-dica">
+                            Algo errado? Volte e ajuste antes de gerar — o script só é criado ao avançar para o
+                            próximo passo.
+                        </p>
+
+                        <div class="wizard-nav">
+                            <button type="button" class="btn btn-secondary" id="vpls-btn-to-2-b">← Voltar e ajustar</button>
+                            <button type="button" class="btn btn-primary" id="vpls-btn-to-4">Gerar Script →</button>
+                        </div>
+                    </div>
+
+                    <!-- PASSO 4: RESULTADO -->
+                    <div class="wizard-panel" id="vpls-step-4">
+                        <div class="form-card">
+                            <div class="form-card-title">Resultado</div>
+                            <div class="btn-row" style="margin-top:0;">
+                                <button class="btn btn-success" id="vpls-btn-copiar">Copiar</button>
+                                <button class="btn btn-danger" id="vpls-btn-limpar">Limpar</button>
+                            </div>
+
+                            <div class="resultado-box" id="vpls-resultado" style="display:none;">—</div>
+                            <div class="copiado-msg" id="vpls-copiado">✓ Script copiado para a área de transferência!</div>
+                            <p id="vpls-status" style="color:var(--green);font-size:13px;margin-top:10px;"></p>
+                        </div>
+
+                        <div class="wizard-nav is-start">
+                            <button type="button" class="btn btn-secondary" id="vpls-btn-to-3-b">← Voltar e ajustar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--Página de viabilidade de equipamento-->
+            <div class="page" id="page-equip">
+                <button class="back-btn" onclick="showPage('home', document.getElementById('nav-home'))">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M5 12l7 7M5 12l7-7" />
+                    </svg>
+                    Voltar ao início
+                </button>
+                <div class="tool-page-header">
+                    <div>
+                        <h2>Verificador de Equipamentos</h2>
+                        <p>Selecione a modalidade para ver o equipamento recomendado por viabilidade e faixa de plano.</p>
+                    </div>
+                </div>
+
+                <div class="form-full">
+
+                    <div class="form-card" style="margin-bottom: 24px;">
+                        <div class="campo" style="max-width: 320px; margin-bottom: 0;">
+                            <label>Modalidade</label>
+                            <select id="eq-modalidade">
+                                <option value="dedicado">Dedicado</option>
+                                <option value="interconexao">Interconexão</option>
+                                <option value="wifibusiness">Wifi-Business</option>
+                                <option value="bandalarga">Banda Larga PF/PJ</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- DEDICADO -->
+                    <div class="equip-view active" id="eq-view-dedicado">
+                        <div class="section-divider">GPON ZTE — Corporativo</div>
+                        <div class="table-responsive">
+                            <table class="doc-table">
+                                <thead><tr><th>Faixa</th><th>Viabilidade</th><th>Equipamento</th></tr></thead>
+                                <tbody>
+                                    <tr><td>100 a 300 Mbps</td><td><span class="status-badge tag-green">Positivo</span></td><td>F601 + RB750Gr3</td></tr>
+                                    <tr><td>400 a 700 Mbps</td><td><span class="status-badge tag-green">Positivo</span></td><td>F601 + RB3011/RB4011</td></tr>
+                                    <tr><td>Soma total dos serviços: até 700 Mbps</td><td><span class="status-badge tag-green">Positivo</span></td><td>F601 + RB4011</td></tr>
+                                    <tr><td>Soma total dos serviços: acima de 700 Mbps</td><td><span class="status-badge tag-red">Negativo · PTP</span></td><td>N/A PTP</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="section-divider">PTP — Dedicado</div>
+                        <div class="table-responsive">
+                            <table class="doc-table">
+                                <thead><tr><th>Soma total dos serviços entregues</th><th>Equipamento</th></tr></thead>
+                                <tbody>
+                                    <tr><td>0 a 200 Mbps</td><td>RB750Gr3</td></tr>
+                                    <tr><td>200 a 500 Mbps</td><td>RB4011</td></tr>
+                                    <tr><td>500 a 1000 Mbps</td><td>RB4011</td></tr>
+                                    <tr><td>1000 a 5000 Mbps</td><td>CCR2004</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <details class="ipv4-ajuda">
+                            <summary>Módulos de Fibra — PTP</summary>
+
+                            <p style="text-align:center;color:var(--accent-light);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;">Enlace com o cliente (curta distância)</p>
+                            <div class="table-responsive">
+                                <table class="doc-table">
+                                    <thead><tr><th>Módulo</th><th>Código</th></tr></thead>
+                                    <tbody>
+                                        <tr><td>MÓDULO SFP+ 10G BASE 300M SR 850NM</td><td>502000196</td></tr>
+                                        <tr><td>CORDÃO ÓPTICO DUPLEX MM LC/LC 62,5/125LA 2,5MT</td><td>110000037</td></tr>
+                                        <tr><td>CORDÃO ÓPTICO DUPLEX MM LC/LC 62,5/125LA 5MT</td><td>103000115</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <p style="text-align:center;color:var(--accent-light);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin:20px 0 12px;">Enlace com o POP (par BIDI, TX invertido em cada ponta)</p>
+                            <div class="table-responsive">
+                                <table class="doc-table">
+                                    <thead><tr><th>Módulo</th><th>Código</th></tr></thead>
+                                    <tbody>
+                                        <tr><td>MÓDULO SFP 1.25G 20KM BIDI LC DDM TX1310/RX1550NM B3524L-R20D</td><td>502000193</td></tr>
+                                        <tr><td>MÓDULO SFP 1.25G 20KM BIDI LC DDM TX1550/RX1310NM B5324L-R20D</td><td>502000214</td></tr>
+                                        <tr><td>MÓDULO SFP+ 10G BIDI LC 20KM 1270/1330</td><td>502000219</td></tr>
+                                        <tr><td>MÓDULO SFP+ 10G BIDI LC 20KM 1330/1270</td><td>502000220</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p style="color:var(--text3);font-size:12px;">Usar sempre um módulo de cada comprimento de onda (ex.: TX1310/RX1550 numa ponta e TX1550/RX1310 na outra) — nunca o mesmo par nas duas extremidades.</p>
+                        </details>
+                    </div>
+
+                    <!-- INTERCONEXÃO -->
+                    <div class="equip-view" id="eq-view-interconexao">
+                        <div class="section-divider">GPON ZTE — Corporativo</div>
+                        <div class="table-responsive">
+                            <table class="doc-table">
+                                <thead><tr><th>Faixa</th><th>Viabilidade</th><th>Equipamento</th></tr></thead>
+                                <tbody>
+                                    <tr><td>100 a 300 Mbps</td><td><span class="status-badge tag-green">Positivo</span></td><td>F601 + RB750Gr3</td></tr>
+                                    <tr><td>400 a 700 Mbps</td><td><span class="status-badge tag-green">Positivo</span></td><td>F601 + RB3011/RB4011</td></tr>
+                                    <tr><td>Soma total dos serviços: até 700 Mbps</td><td><span class="status-badge tag-green">Positivo</span></td><td>F601 + RB4011</td></tr>
+                                    <tr><td>Soma total dos serviços: acima de 700 Mbps</td><td><span class="status-badge tag-red">Negativo · PTP</span></td><td>N/A PTP</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="section-divider">PTP — Interconexão</div>
+                        <div class="table-responsive">
+                            <table class="doc-table">
+                                <thead><tr><th>Soma total dos serviços entregues</th><th>Equipamento</th></tr></thead>
+                                <tbody>
+                                    <tr><td>0 a 300 Mbps</td><td>RB3011</td></tr>
+                                    <tr><td>300 a 500 Mbps</td><td>RB4011</td></tr>
+                                    <tr><td>500 a 900 Mbps</td><td>DM4360</td></tr>
+                                    <tr><td>Acima de 900 até 10000 Mbps</td><td>DM4370</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <details class="ipv4-ajuda">
+                            <summary>Módulos de Fibra — PTP</summary>
+
+                            <p style="text-align:center;color:var(--accent-light);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;">Enlace com o cliente (curta distância)</p>
+                            <div class="table-responsive">
+                                <table class="doc-table">
+                                    <thead><tr><th>Módulo</th><th>Código</th></tr></thead>
+                                    <tbody>
+                                        <tr><td>MÓDULO SFP+ 10G BASE 300M SR 850NM</td><td>502000196</td></tr>
+                                        <tr><td>CORDÃO ÓPTICO DUPLEX MM LC/LC 62,5/125LA 2,5MT</td><td>110000037</td></tr>
+                                        <tr><td>CORDÃO ÓPTICO DUPLEX MM LC/LC 62,5/125LA 5MT</td><td>103000115</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <p style="text-align:center;color:var(--accent-light);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin:20px 0 12px;">Enlace com o POP (par BIDI, TX invertido em cada ponta)</p>
+                            <div class="table-responsive">
+                                <table class="doc-table">
+                                    <thead><tr><th>Módulo</th><th>Código</th></tr></thead>
+                                    <tbody>
+                                        <tr><td>MÓDULO SFP 1.25G 20KM BIDI LC DDM TX1310/RX1550NM B3524L-R20D</td><td>502000193</td></tr>
+                                        <tr><td>MÓDULO SFP 1.25G 20KM BIDI LC DDM TX1550/RX1310NM B5324L-R20D</td><td>502000214</td></tr>
+                                        <tr><td>MÓDULO SFP+ 10G BIDI LC 20KM 1270/1330</td><td>502000219</td></tr>
+                                        <tr><td>MÓDULO SFP+ 10G BIDI LC 20KM 1330/1270</td><td>502000220</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p style="color:var(--text3);font-size:12px;">Usar sempre um módulo de cada comprimento de onda (ex.: TX1310/RX1550 numa ponta e TX1550/RX1310 na outra) — nunca o mesmo par nas duas extremidades.</p>
+                        </details>
+                    </div>
+
+                    <!-- WIFI BUSINESS -->
+                    <div class="equip-view" id="eq-view-wifibusiness">
+                        <div class="section-divider">Caixa de Atendimento (GPON)</div>
+                        <div class="table-responsive">
+                            <table class="doc-table">
+                                <thead><tr><th>Plano</th><th>Equipamento</th></tr></thead>
+                                <tbody>
+                                    <tr><td>100–500 Mega</td><td>F601 + RB750G3 + AP(s) OMADA TPLINK<span class="obs-note">Máximo de 3 APs; se precisar de mais, abrir tarefa com TI</span></td></tr>
+                                    <tr><td>500–700 Mega</td><td>F601 + RB3011 + AP(s) OMADA TPLINK<span class="obs-note">Máximo de 3 APs; se precisar de mais, abrir tarefa com TI</span></td></tr>
+                                    <tr><td>1000 Mega</td><td>F601 + RB4011 + AP(s) OMADA TPLINK<span class="obs-note">Máximo de 3 APs; se precisar de mais, abrir tarefa com TI</span></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="form-card" style="border-color: rgba(245, 158, 11, 0.3); background: var(--amber-bg); margin-bottom: 0;">
+                            <p class="equip-alert">⚠ Ponto-a-Ponto (PTP): dependem de projeto da engenharia — consulte o protocolo e veja o projeto.</p>
+                            <p style="color:var(--text2);font-size:13px;margin-top:8px;">ⓘ Pode ser necessário conversor de mídia: <strong style="color:var(--text);">Conversor de Mídia MC220L Gigabit SFP — TP-Link</strong></p>
+                        </div>
+                    </div>
+
+                    <!-- BANDA LARGA -->
+                    <div class="equip-view" id="eq-view-bandalarga">
+                        <div class="section-divider">Caixa de Atendimento (GPON)</div>
+                        <div class="table-responsive">
+                            <table class="doc-table">
+                                <thead><tr><th>Plano</th><th>Equipamento</th><th>Mesh</th></tr></thead>
+                                <tbody>
+                                    <tr>
+                                        <td>100–600 Mega</td>
+                                        <td>Tplink XC220-G3</td>
+                                        <td>Tplink HC 220 – Wi-fi5</td>
+                                    </tr>
+                                    <tr>
+                                        <td>100–600 Mega + adicional Wifi 6</td>
+                                        <td>ZTE ONT F6600<span class="obs-note">Quatro portas GE LAN</span></td>
+                                        <td>ZTE H3601</td>
+                                    </tr>
+                                    <tr>
+                                        <td>600 Mega + telefonia</td>
+                                        <td>Tplink XC220-G3 + ATA Khomp<span class="obs-note">Para linha(s) fixa(s) Unifique</span></td>
+                                        <td>Tplink HC 220 – Wi-fi5</td>
+                                    </tr>
+                                    <tr>
+                                        <td>600 Mega + 2 serviços Unifique</td>
+                                        <td>ZTE ONT F670L<span class="obs-note">Necessário para uso de portas LAN</span></td>
+                                        <td>ZTE H119A</td>
+                                    </tr>
+                                    <tr>
+                                        <td>660–1000 Mega</td>
+                                        <td>ZTE ONT F6600<span class="obs-note">Quatro portas GE LAN</span></td>
+                                        <td>ZTE H3601</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2000–5000 Mega</td>
+                                        <td>ZTE ONT F8648P<span class="obs-note">Uma porta 10GE</span></td>
+                                        <td>ZTE H3601</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="form-card" style="border-color: rgba(245, 158, 11, 0.3); background: var(--amber-bg); margin-bottom: 0;">
+                            <p class="equip-alert">⚠ Ponto-a-Ponto (PTP): dependem de projeto da engenharia — consulte o protocolo e veja o projeto.</p>
+                            <p style="color:var(--text2);font-size:13px;margin-top:8px;">ⓘ Pode ser necessário conversor de mídia: <strong style="color:var(--text);">Conversor de Mídia MC220L Gigabit SFP — TP-Link</strong></p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!--Página da Calculadora de Redes IPv4-->
+            <div class="page" id="page-ipv4">
+                <button class="back-btn" onclick="showPage('home', document.getElementById('nav-home'))">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M5 12l7 7M5 12l7-7" />
+                    </svg>
+                    Voltar ao início
+                </button>
+                <div class="tool-page-header">
+                    <div>
+                        <h2>Calculadora de Redes IPv4</h2>
+                        <p>Informe a rede e a máscara para calcular os dados da sub-rede — divida em múltiplas
+                            sub-redes se necessário.</p>
+                    </div>
+                </div>
+
+                <div class="form-full ipv4-form-full">
+
+                    <details class="ipv4-ajuda">
+                        <summary>Como usar esta calculadora</summary>
+                        <ul class="doc-list">
+                            <li>Informe o <code>Endereço de Rede</code> (ex: <code>10.0.0.0</code>) e escolha a
+                                <code>Máscara de Sub-rede</code> correspondente na lista.</li>
+                            <li>Para dividir a rede em sub-redes menores, preencha <strong>apenas um</strong> dos
+                                campos: <code>Nº de Sub-redes Desejado</code> ou
+                                <code>Hosts Necessários por Sub-rede</code>. Deixe os dois em branco se não quiser
+                                dividir a rede.</li>
+                            <li>Clique em <strong>Calcular</strong> para ver o resumo da rede e a tabela
+                                <code>Detalhes da Sub-rede</code> com cada sub-rede gerada.</li>
+                            <li>Use <strong>Copiar</strong> para copiar o resultado como texto, ou
+                                <strong>Limpar</strong> para reiniciar os campos.</li>
+                        </ul>
+                    </details>
+
+                    <div class="form-card">
+                        <div class="form-card-title">Parâmetros da Rede</div>
+
+                        <div class="ipv4-fields-grid">
+                            <div class="campo">
+                                <label>Endereço de Rede</label>
+                                <input type="text" id="ipv4-ip" placeholder="Ex: 10.0.0.0">
+                            </div>
+                            <div class="campo">
+                                <label>Máscara de Sub-rede</label>
+                                <select id="ipv4-mascara"></select>
+                            </div>
+                            <div class="campo">
+                                <label>Nº de Sub-redes Desejado</label>
+                                <input type="number" id="ipv4-num-subredes" min="1" placeholder="Ex: 4">
+                            </div>
+                            <div class="campo">
+                                <label>Hosts por Sub-rede</label>
+                                <input type="number" id="ipv4-num-hosts" min="1" placeholder="Ex: 50">
+                            </div>
+                        </div>
+                        <p class="ipv4-hint">Preencha apenas um dos campos "Nº de Sub-redes" ou "Hosts por Sub-rede".
+                            Se ambos forem preenchidos, o de hosts tem prioridade.</p>
+
+                        <div class="btn-row">
+                            <button class="btn btn-primary">Calcular</button>
+                            <button class="btn btn-success">Copiar</button>
+                            <button class="btn btn-danger">Limpar</button>
+                        </div>
+                    </div>
+
+                    <div class="form-card hidden" id="ipv4-erro-wrap">
+                        <p class="equip-alert" id="ipv4-erro-msg"></p>
+                    </div>
+
+                    <div class="form-card hidden" id="ipv4-resultado-wrap">
+                        <div class="form-card-title">Resultado</div>
+
+                        <div class="ipv4-fields-grid">
+                            <div class="campo">
+                                <label>Intervalo de Endereço de Host</label>
+                                <input type="text" id="ipv4-out-hostrange" readonly>
+                            </div>
+                            <div class="campo">
+                                <label>Endereço de Difusão</label>
+                                <input type="text" id="ipv4-out-broadcast" readonly>
+                            </div>
+                            <div class="campo">
+                                <label>Máscara Curinga</label>
+                                <input type="text" id="ipv4-out-wildcard" readonly>
+                            </div>
+                            <div class="campo">
+                                <label>Notação CIDR</label>
+                                <input type="text" id="ipv4-out-cidr" readonly>
+                            </div>
+                        </div>
+                        <p id="ipv4-out-extra" class="ipv4-hint"></p>
+
+                        <div class="section-divider">Detalhes da Sub-rede</div>
+
+                        <p class="equip-alert hidden" id="ipv4-tabela-aviso" style="margin-bottom:12px;"></p>
+                        <div class="table-responsive">
+                            <table class="doc-table">
+                                <thead>
+                                    <tr>
+                                        <th>Subnet ID</th>
+                                        <th>Endereço da Sub-rede</th>
+                                        <th>Faixa de Host</th>
+                                        <th>Broadcast</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ipv4-tabela-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="copiado-msg" id="ipv4-copiado">✓ Copiado para a área de transferência!</div>
+                </div>
+            </div>
+
+            <!--Página do Gerador de MAC-->
+            <div class="page" id="page-mac">
+                <button class="back-btn" onclick="showPage('home', document.getElementById('nav-home'))">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M19 12H5M5 12l7 7M5 12l7-7" />
+                    </svg>
+                    Voltar ao início
+                </button>
+                <div class="tool-page-header">
+                    <div>
+                        <h2>Gerador de MAC</h2>
+                        <p>Informe um endereço MAC conhecido e a porta correspondente — o gerador calcula os endereços
+                            das demais portas do equipamento, mantendo a sequência numérica.</p>
+                    </div>
+                </div>
+
+                <div class="form-full">
+
+                    <details class="ipv4-ajuda">
+                        <summary>Como funciona</summary>
+                        <ul class="doc-list">
+                            <li>Escolha o <code>Modelo do Equipamento</code> e informe o <code>MAC Conhecido</code>
+                                de qualquer porta (aceita <code>:</code>, <code>-</code>, <code>.</code> ou sem
+                                separador).</li>
+                            <li>Selecione em <code>Porta do MAC Informado</code> a porta a que esse MAC pertence.</li>
+                            <li>O MAC informado é a referência: o valor hexadecimal é incrementado ou decrementado
+                                conforme a distância entre a porta de referência e cada porta.</li>
+                            <li>No <strong>CCR2004-16G-2S+</strong>, sfp1 e sfp2 têm a ordem de MAC invertida — o
+                                gerador já considera isso.</li>
+                        </ul>
+                    </details>
+
+                    <div class="mac-layout">
+
+                        <!-- COLUNA ESQUERDA (Inputs) -->
+                        <div class="form-card">
+                            <div class="form-card-title">Configuração</div>
+
+                            <div class="campo">
+                                <label>Modelo do Equipamento</label>
+                                <select id="mac-modelo"></select>
+                            </div>
+                            <p class="ipv4-hint" id="mac-modelo-hint"></p>
+                            <div class="campo">
+                                <label>MAC Conhecido</label>
+                                <input type="text" id="mac-endereco" placeholder="Ex: AA:BB:CC:DD:EE:FF"
+                                    autocomplete="off" spellcheck="false">
+                            </div>
+                            <div class="grid-2">
+                                <div class="campo">
+                                    <label>Porta do MAC Informado</label>
+                                    <select id="mac-porta"></select>
+                                </div>
+                                <div class="campo">
+                                    <label>Formato de Saída</label>
+                                    <select id="mac-formato">
+                                        <option value="colon">AA:BB:CC:DD:EE:FF</option>
+                                        <option value="dash">AA-BB-CC-DD-EE-FF</option>
+                                        <option value="dot">AABB.CCDD.EEFF</option>
+                                        <option value="plain">AABBCCDDEEFF</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="btn-row">
+                                <button class="btn btn-primary">Gerar MACs</button>
+                                <button class="btn btn-danger">Limpar</button>
+                            </div>
+                        </div>
+
+                        <!-- COLUNA DIREITA (Output) -->
+                        <div class="form-card">
+                            <div class="form-card-title">Resultado</div>
+
+                            <div class="mac-resumo">
+                                <div class="campo">
+                                    <label>Modelo</label>
+                                    <input type="text" id="mac-out-modelo" readonly>
+                                </div>
+                                <div class="campo">
+                                    <label>Total de Portas</label>
+                                    <input type="text" id="mac-out-portas" readonly>
+                                </div>
+                                <div class="campo">
+                                    <label>MACs Gerados</label>
+                                    <input type="text" id="mac-out-gerados" value="—" readonly>
+                                </div>
+                            </div>
+
+                            <div class="section-divider">Lista de Interfaces</div>
+
+                            <div class="mac-vazio" id="mac-vazio">
+                                <strong>Nenhum MAC gerado ainda</strong>
+                                Preencha o MAC de referência e clique em "Gerar MACs".
+                            </div>
+
+                            <p class="equip-alert hidden" id="mac-erro-msg"></p>
+
+                            <div class="hidden" id="mac-resultado-wrap">
+                                <div class="table-responsive mac-tabela-wrap">
+                                    <table class="doc-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Porta</th>
+                                                <th>Interface</th>
+                                                <th>Tipo</th>
+                                                <th>Endereço MAC</th>
+                                                <th></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="mac-tabela-body"></tbody>
+                                    </table>
+                                </div>
+
+                                <div class="btn-row">
+                                    <button class="btn btn-success">Copiar Lista</button>
+                                    <button class="btn btn-secondary" id="mac-exportar">Exportar CSV</button>
+                                </div>
+                                <div class="copiado-msg" id="mac-copiado">✓ Copiado para a área de transferência!</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="src/core/main.js"></script>
+</body>
+
+</html>
