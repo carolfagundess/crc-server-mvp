@@ -22,12 +22,11 @@ main{padding:72px 16px}
 main>div{width:min(100%,400px)}
 .box{width:100%;padding:32px}
 .err{min-height:0;margin:0}.err:not(:empty){margin-top:12px}
-.crc-nav{display:flex;gap:4px;margin:0 auto 0 24px}
-.crc-nav a{color:#a9b6d3;text-decoration:none;font-size:.88rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid transparent}
+/* Navegação entre páginas (Início · Painel CRC · Escalas): bloco IDÊNTICO em portal, painel e escalas */
+.topbar,.bar{position:relative}.topbar-in{position:static}
+.crc-nav{display:flex;gap:4px;position:absolute!important;left:50%;top:50%;transform:translate(-50%,-50%);margin:0!important}
+.crc-nav a{display:inline-flex;align-items:center;gap:6px;box-sizing:border-box;color:#a9b6d3;text-decoration:none;white-space:nowrap;font:600 13px/1.2 Inter,"Segoe UI",system-ui,Arial,sans-serif;letter-spacing:normal;padding:6px 12px;border-radius:999px;border:1px solid transparent}
 .crc-nav a:hover{color:#fff;border-color:#2b4c8a}
 .crc-nav a[aria-current=page]{color:#fff;background:#1d4ed8}
-/* Navegação sempre no centro da barra do topo, igual em todas as páginas */
-.topbar,.bar{position:relative}.topbar-in{position:static}
-.crc-nav{position:absolute!important;left:50%;top:50%;transform:translate(-50%,-50%);margin:0!important}
-.crc-nav a{font-size:13px;padding:6px 12px;line-height:1.2;font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif}
-.crc-nav a{display:inline-flex;align-items:center;gap:6px}.crc-nav svg{flex:none;display:block}
+.crc-nav svg{flex:none;display:block}
+@media(max-width:620px){.crc-nav a{padding:5px 8px;font-size:12px}}
