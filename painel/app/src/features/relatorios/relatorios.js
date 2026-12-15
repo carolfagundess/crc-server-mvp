@@ -71,7 +71,7 @@ const MODELOS = {
     nome: "Ailos",
     secoes: [
       {
-        titulo: "Posto de atendimento",
+        titulo: "Dados do cliente",
         campos: [
           novoCampo("protocolo", "Protocolo"),
           novoCampo("pac", "PAC"),
@@ -340,58 +340,77 @@ function montarFormulario() {
     atualizarVisibilidade();
     return;
   }
-  $("rel-campos").replaceChildren(
-    ...modelo.secoes.map(secao => {
-      const grade = el(
-        "div",
-        { className: "grid-2" },
-        ...secao.campos.map(campo => {
-          const input = el("input", {
-            type: campo.tipo || "text",
-            id: "rel-f-" + campo.id,
-            value: campo.valor || "",
-            placeholder: campo.ex || "",
-            autocomplete: "off",
-          });
-          input.dataset.campo = campo.id;
-          const caixaCampo = el(
-            "div",
-            { className: "campo" },
-            el("label", { textContent: campo.rotulo, htmlFor: input.id }),
-            input,
-          );
-          if (campo.largo) caixaCampo.style.gridColumn = "1 / -1";
-          return caixaCampo;
-        }),
-      );
-      const card = el(
-        "div",
-        { className: "form-card" },
-        el("div", { className: "form-card-title", textContent: secao.titulo }),
-      );
-      if (secao.opcional) {
-        const marca = el("input", { type: "checkbox", checked: true });
-        marca.dataset.incluir = secao.opcional;
-        marca.addEventListener("change", () => {
-          grade.hidden = !marca.checked;
+  // Cards das seções opcionais (links), para o seletor do topo mostrar/esconder cada um
+  const cartoesOpcionais = {};
+  const cartoes = modelo.secoes.map(secao => {
+    const grade = el(
+      "div",
+      { className: "grid-2" },
+      ...secao.campos.map(campo => {
+        const input = el("input", {
+          type: campo.tipo || "text",
+          id: "rel-f-" + campo.id,
+          value: campo.valor || "",
+          placeholder: campo.ex || "",
+          autocomplete: "off",
         });
-        const titulo = el("input", { type: "text", value: secao.titulo });
-        titulo.dataset.titulo = secao.opcional;
-        card.append(
-          el("label", { className: "rel-incluir" }, marca, " Incluir este link"),
-          el(
-            "div",
-            { className: "campo" },
-            el("label", { textContent: "Nome do link no relatório" }),
-            titulo,
-          ),
+        input.dataset.campo = campo.id;
+        const caixaCampo = el(
+          "div",
+          { className: "campo" },
+          el("label", { textContent: campo.rotulo, htmlFor: input.id }),
+          input,
         );
-      }
-      card.append(grade);
-      return card;
-    }),
+        if (campo.largo) caixaCampo.style.gridColumn = "1 / -1";
+        return caixaCampo;
+      }),
+    );
+    const card = el(
+      "div",
+      { className: "form-card" },
+      el("div", { className: "form-card-title", textContent: secao.titulo }),
+    );
+    if (secao.opcional) {
+      cartoesOpcionais[secao.opcional] = card;
+      const titulo = el("input", { type: "text", value: secao.titulo });
+      titulo.dataset.titulo = secao.opcional;
+      card.append(
+        el(
+          "div",
+          { className: "campo" },
+          el("label", { textContent: "Nome do link no relatório" }),
+          titulo,
+        ),
+      );
+    }
+    card.append(grade);
+    return card;
+  });
+  const links = modelo.secoes.filter(secao => secao.opcional);
+  $("rel-campos").replaceChildren(
+    ...(links.length ? [montarSelecaoDeLinks(links, cartoesOpcionais)] : []),
+    ...cartoes,
   );
   atualizarVisibilidade();
+}
+
+// Card do topo: o usuário marca quais links entram no relatório (todos marcados por padrão).
+// Desmarcar esconde o card do link; o gerar() só inclui os links marcados.
+function montarSelecaoDeLinks(links, cartoes) {
+  return el(
+    "div",
+    { className: "form-card" },
+    el("div", { className: "form-card-title", textContent: "Links do relatório" }),
+    el("p", { className: "rel-ajuda", textContent: "Marque os links que vão entrar no relatório." }),
+    ...links.map(secao => {
+      const marca = el("input", { type: "checkbox", checked: true });
+      marca.dataset.incluir = secao.opcional;
+      marca.addEventListener("change", () => {
+        cartoes[secao.opcional].hidden = !marca.checked;
+      });
+      return el("label", { className: "rel-incluir" }, marca, " " + secao.titulo);
+    }),
+  );
 }
 
 // Lê o formulário, gera o relatório e mostra a pré-visualização.
