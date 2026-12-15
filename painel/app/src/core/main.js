@@ -6,6 +6,7 @@ import { ciascTrocar, ciascToggleNovaVlan, ciascAdicionarPorta, ciascRemoverPort
 import { initIpv4, ipv4Calcular, ipv4Copiar, ipv4Limpar } from '../features/ipv4/ipv4.js';
 import { initVplsEvento } from '../features/vpls-evento/vpls-evento.js';
 import { initMac, macGerar, macCopiar, macExportarCsv, macLimpar } from '../features/mac/mac.js';
+import { initRelatorios } from '../features/relatorios/relatorios.js';
 
 // --- SISTEMA DE NAVEGAÇÃO ---
 function showPage(id, navEl) {
@@ -48,6 +49,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // 1e. Inicializa o módulo do Gerador de MAC (popula modelos e portas)
     initMac();
 
+    // 1f. Inicializa o módulo de Relatórios de Entrega (modelos, importação do Assyst)
+    initRelatorios();
+
     // 2. Eventos de Navegação (Sidebar e Cards da Home)
     const navLinks = {
         'nav-home': 'home',
@@ -57,7 +61,8 @@ document.addEventListener('DOMContentLoaded', () => {
         'nav-vpls-evento': 'vpls-evento',
         'nav-equip': 'equip',
         'nav-ipv4': 'ipv4',
-        'nav-mac': 'mac'
+        'nav-mac': 'mac',
+        'nav-relatorios': 'relatorios'
     };
 
     // Vincula os botões da Sidebar
@@ -83,6 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (title.includes('verificador')) showPage('equip', document.getElementById('nav-equip'));
             if (title.includes('ipv4')) showPage('ipv4', document.getElementById('nav-ipv4'));
             if (title.includes('gerador de mac')) showPage('mac', document.getElementById('nav-mac'));
+            if (title.includes('relatórios')) showPage('relatorios', document.getElementById('nav-relatorios'));
         });
     });
 
