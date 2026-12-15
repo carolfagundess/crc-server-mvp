@@ -5,7 +5,6 @@ services:
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ./portal:/srv/portal:ro
-      - ./relatorios:/srv/relatorios:ro # ← linha nova
     depends_on: [ painel, calendario ]
   painel:
     build: ./painel

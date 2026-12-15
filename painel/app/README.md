@@ -21,7 +21,8 @@ mvp-painel-CRC/
 │   │   ├── ciasc/ciasc.js             # Lógica das Ferramentas CIASC
 │   │   ├── wifi/wifi.js               # Lógica do Wifi Business
 │   │   ├── equipamentos/equip.js      # Lógica do Verificador de Equipamentos
-│   │   └── ipv4/ipv4.js               # Lógica da Calculadora de Redes IPv4
+│   │   ├── ipv4/ipv4.js               # Lógica da Calculadora de Redes IPv4
+│   │   └── relatorios/relatorios.js   # Lógica dos Relatórios de Entrega (modelos, importação do Assyst)
 │   └── shared/
 │       ├── data/dados.js             # Dados estáticos (ex.: equipamentos por plano)
 │       └── styles/style.css          # Estilos (tema, layout, componentes)
@@ -75,11 +76,21 @@ Calculadora de sub-redes IPv4, inspirada na ferramenta do site24x7:
 - Divida a rede em múltiplas sub-redes informando **Nº de Sub-redes Desejado** ou **Hosts Necessários por Sub-rede** (apenas um dos dois) — o resultado exibe uma tabela com **Detalhes da Sub-rede** (Subnet ID, endereço, faixa de host e broadcast) para cada sub-rede gerada, com limite de 256 linhas exibidas por segurança/performance.
 - Traz um tutorial recolhível ("Como usar esta calculadora") explicando o preenchimento dos campos.
 
+### 📄 Relatórios de Entrega
+Gera o relatório de entrega de um circuito a partir de um **modelo**: Dedicado, Interconexão, Banda Larga e modelos específicos de clientes.
+- Primeiro escolha o modelo; só então os campos aparecem.
+- Dois modos de preenchimento: **à mão**, ou **colando do Assyst** ("Copiar Relatório Entrega"; também aceita arquivo `.txt`), que já sugere o modelo e preenche os campos.
+- A pré-visualização é editável, e um alerta lista os campos em branco ou inválidos (IPv4, MAC) antes do envio.
+- **Copiar relatório** (com formatação, para colar em e-mail ou Word) e **Salvar em .txt** (`relatorio-entrega-<protocolo>.txt`).
+- Para criar um modelo novo, acrescente um item em `MODELOS` no `relatorios.js`. Nada é salvo no navegador (há senha de PPPoE no formulário); use só dados fictícios nos exemplos.
+
 ## Todas as ferramentas oferecem
 
 - Botão **Gerar/Calcular** para montar o texto/script ou o resultado do cálculo
 - Botão **Copiar** para copiar o resultado para a área de transferência (com mensagem de confirmação)
 - Botão **Limpar/Novo** para reiniciar o formulário
+
+(Os Relatórios de Entrega seguem esse padrão e acrescentam o botão **Salvar em .txt**.)
 
 ## Tecnologias
 

@@ -11,7 +11,7 @@ Fluxo: altere e teste no local, faça o commit e envie ao repositório; depois a
 
 ## Páginas
 - `/` portal com os cards
-- `/app/` Painel CRC (baixado do GitHub, branch homolog, na hora do build)
+- `/app/` Painel CRC (código em `painel/app`), com as ferramentas do setor, inclusive **Relatórios de Entrega** (antes era a página `/relatorios/`, que foi removida)
 - `/calendario/` Escalas da equipe (público, só leitura): calendário mensal
 - `/calendario/horarios` Horários da equipe (aba ao lado de "Calendário")
 - `/calendario/login` login da equipe (JWT, 1h)
@@ -48,14 +48,16 @@ git log --oneline -1   # confere o commit no ar
 ## Comandos úteis
 - Ver logs: `docker compose logs -f`
 - Parar: `docker compose down` (os reforços ficam no volume `cal-data`)
-- Atualizar painel do GitHub: `docker compose build --no-cache painel; docker compose up -d`
+- Reconstruir só o painel depois de mudar o código: `docker compose up -d --build painel`
 
 ## Estrutura (MVC)
 ```
 srv-local/
 ├─ compose.yml · Caddyfile      infraestrutura (proxy + containers)
 ├─ portal/index.html            página inicial (/)
-├─ painel/Dockerfile            Painel CRC, baixado do GitHub no build (+ favicon.svg e tema-crc.css)
+├─ painel/                      Painel CRC (HTML + JS puro, sem build)
+│  ├─ Dockerfile                serve o painel com Caddy (+ favicon.svg e tema-crc.css)
+│  └─ app/                      código do painel (src/features/relatorios/ = Relatórios de Entrega)
 └─ calendario/                  app Escalas (Node, sem dependências)
    ├─ src/
    │  ├─ server.js              ponto de entrada
