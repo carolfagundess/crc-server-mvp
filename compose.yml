@@ -1,11 +1,12 @@
 services:
   caddy:
     image: caddy:2-alpine
-    ports: ["8080:80"]
+    ports: [ "8080:80" ]
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ./portal:/srv/portal:ro
-    depends_on: [painel, calendario]
+      - ./relatorios:/srv/relatorios:ro # ← linha nova
+    depends_on: [ painel, calendario ]
   painel:
     build: ./painel
   calendario:

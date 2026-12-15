@@ -1,6 +1,7 @@
 // Rotas: mapeia método + caminho para controllers.
 const auth = require('../controllers/authController');
 const reforco = require('../controllers/reforcoController');
+const ferias = require('../controllers/feriasController');
 const status = require('../controllers/statusController');
 const escala = require('../controllers/escalaController');
 const page = require('../controllers/pageController');
@@ -23,6 +24,10 @@ const routes = [
   ['POST', '/api/reforcos', requireAuth(reforco.store)],
   ['PUT', '/api/reforcos/:id', requireAuth(reforco.update)],
   ['DELETE', '/api/reforcos/:id', requireAuth(reforco.destroy)],
+  ['GET', '/api/ferias', ferias.index],
+  ['POST', '/api/ferias', requireAuth(ferias.store)],
+  ['PUT', '/api/ferias/:id', requireAuth(ferias.update)],
+  ['DELETE', '/api/ferias/:id', requireAuth(ferias.destroy)],
 ].map(([method, pattern, handler]) => ({ method, handler, re: new RegExp('^' + pattern.replace(/:(\w+)/g, '(?<$1>[^/]+)') + '$') }));
 
 module.exports = (req, res) => {

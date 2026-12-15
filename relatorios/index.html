@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relatórios de Entrega — CRC</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:Segoe UI,system-ui,sans-serif;background:#0b1530;color:#e8eefc;font-size:14px}
+header{background:linear-gradient(#1b3a7a,#0b1530);padding:20px 24px}
+header p{color:#a9b6d3}
+main{max-width:860px;margin:0 auto;padding:16px}
+.form-card{background:#12224a;border:1px solid #1e3a70;border-radius:12px;padding:20px;margin-bottom:16px}
+.form-card-title{color:#60a5fa;font-weight:600;margin-bottom:12px}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.campo label{display:block;color:#a9b6d3;margin-bottom:4px}
+textarea,input:not([type=checkbox]),select{width:100%;padding:9px 10px;border-radius:8px;border:1px solid #2b4c8a;background:#16295a;color:#e8eefc;font:inherit;color-scheme:dark}
+.rel-incluir{display:block;margin-bottom:12px;color:#a9b6d3}
+.campo+.grid-2{margin-top:12px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.btn{padding:10px 16px;border:0;border-radius:8px;color:#fff;font:inherit;font-weight:600;cursor:pointer;background:#1d4ed8}
+.btn-success{background:#16a34a}.btn-danger,.btn-secondary{background:#2b4c8a}
+#rel-documento{background:#fff;color:#111;padding:32px;border-radius:8px;line-height:1.6}
+#rel-documento h3{margin-bottom:16px}#rel-documento section{margin-bottom:16px}
+#rel-pendencias{color:#fbbf24;margin-bottom:12px}
+@media print{body{background:#fff}header,#form-area,#rel-saida>:not(#rel-documento){display:none!important}
+main{max-width:none;padding:0}.form-card{border:0;padding:0;background:#fff}#rel-documento{padding:0}}
+.modo[aria-pressed=false]{background:transparent;border:1px solid #2b4c8a;color:#a9b6d3}
+</style>
+</head>
+<body>
+<header><h1>Relatórios de Entrega</h1><p>Escolha o modelo, preencha os campos, revise o texto e copie ou imprima.</p></header>
+<main>
+<div id="form-area">
+<div class="btn-row" role="group" aria-label="Modo de preenchimento">
+<button type="button" class="btn modo" id="modo-manual" aria-pressed="true">Preencher à mão</button>
+<button type="button" class="btn modo" id="modo-arquivo" aria-pressed="false">Colar do Assyst</button></div>
+<div class="form-card" id="imp-card" hidden><div class="form-card-title">Importar do Assyst</div>
+<p style="color:#a9b6d3;margin-bottom:8px">No Assyst, clique em "Copiar Relatório Entrega" e depois em Colar e formatar (ou use Ctrl+V na caixa). Também aceita o arquivo .txt.</p>
+<textarea id="imp-texto" rows="4" placeholder="Protocolo: ..."></textarea>
+<div class="btn-row"><button type="button" class="btn btn-success" id="imp-colar">Colar e formatar</button></div>
+<div class="btn-row"><input type="file" id="imp-arquivo" accept=".txt,text/plain" style="width:auto;flex:1"><button class="btn" id="imp-preencher">Formatar texto</button></div>
+<p id="imp-aviso"></p></div>
+<div class="form-card" id="modelo-card"><div class="campo"><label for="rel-modelo">Modelo</label><select id="rel-modelo"></select></div></div>
+<div id="rel-campos"></div>
+<div class="btn-row" id="acoes"><button class="btn" id="rel-gerar">Gerar pré-visualização</button><button class="btn btn-danger" id="rel-limpar">Limpar</button></div>
+</div>
+<div id="rel-saida" class="form-card" hidden>
+<div class="form-card-title">Pré-visualização (clique no texto para editar)</div>
+<p id="rel-pendencias" hidden></p>
+<div id="rel-documento" contenteditable="true"></div>
+<div class="btn-row"><button class="btn btn-success" id="rel-copiar">Copiar relatório</button><button class="btn btn-secondary" id="rel-imprimir">Imprimir / Salvar PDF</button></div>
+<p id="rel-copiado"></p>
+</div>
+</main>
+<script>
+// Modelos de Relatório de Entrega: cada modelo é só uma lista de seções e campos.
+// Para criar um modelo novo, acrescente um item em MODELOS. Funções puras (sem DOM).
+// Os exemplos são fictícios de propósito: não coloque dados reais de clientes aqui.
+
+const c = (id, rotulo, extra = {}) => ({ id, rotulo, ...extra });
+const DNS = '189.45.192.3, 177.200.200.20';
+
+const cabecalho = ({ nome = '', tipoAcesso }) => ({
+    titulo: 'Dados do cliente',
+    campos: [
+        c('protocolo', 'Protocolo'),
+        c('nome', 'Nome do cliente', { valor: nome }),
+        c('circuito', 'Designação/Código do Circuito'),
+        c('ativacao', 'Data de ativação', { tipo: 'date' }),
+        c('plano', 'Plano', { ex: 'Uni Dedicado 100 Mega' }),
+        c('tecnologia', 'Tecnologia', { valor: 'GPON' }),
+        c('tipoAcesso', 'Tipo de acesso', { valor: tipoAcesso }),
+    ],
+});
+
+const local = ({ mac = true, rotulo = 'Endereço' } = {}) => ({
+    titulo: 'Local e equipamento',
+    campos: [
+        c('endereco', rotulo, { largo: true, ex: 'Cidade, UF, Rua, número, bairro, CEP' }),
+        c('equipamento', 'Equipamento', { ex: 'Routerboard Mikrotik 750GR3' }),
+        c('sn', 'SN', { maiusculo: true }),
+        ...(mac ? [c('mac', 'MAC', { mac: true, ex: 'AA:BB:CC:DD:EE:FF' })] : []),
+    ],
+});
+
+const linkAilos = (prefixo, titulo, rede, rotuloIp) => ({
+    titulo,
+    opcional: prefixo,
+    tituloEditavel: true,
+    campos: [
+        c(prefixo + 'ip', 'IP', { ex: rotuloIp }),
+        c(prefixo + 'gw', 'Gw', { valor: `192.168.${rede}.1/24` }),
+        c(prefixo + 'dmz', 'DMZ', { valor: `192.168.${rede}.2` }),
+        c(prefixo + 'dns', 'DNS', { valor: DNS }),
+        c(prefixo + 'if', 'Interface', { ex: 'ether3' }),
+        c(prefixo + 'circ', 'Código do Circuito'),
+    ],
+});
+
+const MODELOS = {
+    interconexao: {
+        nome: 'Interconexão',
+        secoes: [
+            cabecalho({ tipoAcesso: 'Interconexão' }),
+            {
+                titulo: 'Concentrador',
+                campos: [
+                    c('concentrador', 'Concentrador'),
+                    c('ifUnifique', 'Interface Unifique', { ex: 'Ether6' }),
+                    c('vlanConc', 'Vlan', { valor: 'N/A' }),
+                ],
+            },
+            {
+                titulo: 'Filial',
+                campos: [
+                    ...local({ rotulo: 'Endereço da Filial' }).campos,
+                    c('interface', 'Interface', { ex: 'Ether5' }),
+                    c('vlan', 'Vlan', { valor: 'N/A' }),
+                ],
+            },
+        ],
+    },
+    ailos: {
+        nome: 'Ailos',
+        secoes: [
+            {
+                titulo: 'Posto de atendimento',
+                campos: [c('protocolo', 'Protocolo'), c('pac', 'PAC'), c('endereco', 'Endereço', { largo: true })],
+            },
+            linkAilos('bl', 'Banda Larga 200M', 2, 'IP'),
+            linkAilos('sd', 'Dedicado 25M (SDWAN)', 3, 'IP usado na regra'),
+            linkAilos('cam', 'Dedicado 25M (Cameras)', 20, 'IP usado na regra'),
+        ],
+    },
+    claroBandaLarga: {
+        nome: 'Claro – Banda Larga (PPPoE)',
+        secoes: [
+            cabecalho({ nome: 'CLARO S.A.', tipoAcesso: 'Banda Larga' }),
+            {
+                titulo: 'Acesso PPPoE',
+                campos: [
+                    c('ipf', 'IPF', { ip: true }),
+                    c('pppoe', 'PPPoE'),
+                    c('senha', 'Senha'),
+                    c('vlan', 'Vlan'),
+                ],
+            },
+            local({ mac: false }),
+        ],
+    },
+    claroDedicado: {
+        nome: 'Claro – Dedicado (IPv4 + IPv6)',
+        secoes: [
+            cabecalho({ nome: 'CLARO S.A.', tipoAcesso: 'Dedicado' }),
+            {
+                titulo: 'IPv4',
+                campos: [
+                    c('ip', 'IP', { ip: true }),
+                    c('gw', 'GW', { ip: true }),
+                    c('mask', 'MASK', { valor: '255.255.255.252' }),
+                ],
+            },
+            {
+                titulo: 'IPv6',
+                campos: [c('ptp', 'PTP', { ex: '2001:db8::2/112' }), c('bloco', 'Bloco', { ex: '2001:db8:100::/48' })],
+            },
+            {
+                titulo: 'Liberação',
+                campos: [c('porta', 'Porta liberada no equipamento', { valor: 'ether5', frase: v => `Liberado na ${v} de nosso equipamento` })],
+            },
+            local(),
+        ],
+    },
+    bandaLarga: {
+        nome: 'Banda Larga (padrão)',
+        secoes: [
+            cabecalho({ tipoAcesso: 'Banda Larga' }),
+            {
+                titulo: 'Rede local',
+                campos: [
+                    c('ips', 'IPs', { valor: '192.168.2.100-192.168.2.200' }),
+                    c('gw', 'GW', { valor: '192.168.2.1', ip: true }),
+                    c('mask', 'MASK', { valor: '255.255.255.0' }),
+                ],
+            },
+            local(),
+        ],
+    },
+    dedicado: {
+        nome: 'Dedicado (padrão)',
+        secoes: [
+            cabecalho({ tipoAcesso: 'Dedicado' }),
+            {
+                titulo: 'Endereçamento',
+                campos: [
+                    c('ip', 'IP', { ip: true }),
+                    c('gw', 'GW', { ip: true }),
+                    c('mask', 'Mask', { valor: '255.255.255.252' }),
+                    c('dns', 'DNS', { valor: '189.45.192.3 / 177.200.200.20' }),
+                    c('interface', 'Interface', { valor: 'Eth5' }),
+                ],
+            },
+            local(),
+        ],
+    },
+};
+
+const IPV4 = /^((25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(25[0-5]|2[0-4]\d|1?\d?\d)$/;
+
+function formatar(campo, bruto) {
+    let v = (bruto ?? '').trim();
+    if (!v) return '';
+    if (campo.tipo === 'date') return v.split('-').reverse().join('/');
+    if (campo.maiusculo) return v.toUpperCase();
+    if (campo.mac) {
+        const hex = v.replace(/[:\-.\s]/g, '');
+        if (/^[0-9a-f]{12}$/i.test(hex)) return hex.toUpperCase().match(/../g).join(':');
+    }
+    return v;
+}
+
+/**
+ * gerar(modelo, valores, opcoes) → { secoes: [{titulo, linhas:[{rotulo, valor}]}], pendencias: [] }
+ * valores: { idDoCampo: texto }; opcoes: { incluir: {prefixo: bool}, titulos: {prefixo: texto} }
+ */
+function gerar(modelo, valores, { incluir = {}, titulos = {} } = {}) {
+    const pendencias = [];
+    const secoes = modelo.secoes
+        .filter(s => !s.opcional || incluir[s.opcional] !== false)
+        .map(s => {
+            const titulo = (s.opcional && titulos[s.opcional]?.trim()) || s.titulo;
+            const linhas = s.campos.map(campo => {
+                const valor = formatar(campo, valores[campo.id]);
+                const onde = s.opcional ? `${titulo}: ${campo.rotulo}` : campo.rotulo;
+                if (!valor) pendencias.push(`${onde} em branco`);
+                else if (campo.ip && !IPV4.test(valor)) pendencias.push(`${onde} não parece um IPv4 válido`);
+                else if (campo.mac && !/^([0-9A-F]{2}:){5}[0-9A-F]{2}$/.test(valor)) pendencias.push(`${onde} incompleto ou inválido`);
+                const final = valor || 'XXX';
+                return campo.frase ? { rotulo: '', valor: campo.frase(final) } : { rotulo: campo.rotulo, valor: final };
+            });
+            return { titulo, mostrarTitulo: Boolean(s.opcional) || s.titulo === 'IPv4' || s.titulo === 'IPv6', linhas };
+        });
+    return { secoes, pendencias };
+}
+
+// Tela dos Relatórios de Entrega: monta o formulário a partir de MODELOS.
+// Nada é salvo no navegador (há senha de PPPoE no formulário).
+
+
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...filhos) => {
+    const e = Object.assign(document.createElement(tag), props);
+    e.append(...filhos);
+    return e;
+};
+
+function montarFormulario() {
+    const modelo = MODELOS[$('rel-modelo').value];
+    $('rel-campos').replaceChildren(...modelo.secoes.map(secao => {
+        const grade = el('div', { className: 'grid-2' }, ...secao.campos.map(campo => {
+            const input = el('input', {
+                type: campo.tipo || 'text', id: 'rel-f-' + campo.id, value: campo.valor || '',
+                placeholder: campo.ex || '', autocomplete: 'off',
+            });
+            input.dataset.campo = campo.id;
+            const caixa = el('div', { className: 'campo' }, el('label', { textContent: campo.rotulo, htmlFor: input.id }), input);
+            if (campo.largo) caixa.style.gridColumn = '1 / -1';
+            return caixa;
+        }));
+        const card = el('div', { className: 'form-card' }, el('div', { className: 'form-card-title', textContent: secao.titulo }));
+        if (secao.opcional) {
+            const marca = el('input', { type: 'checkbox', checked: true });
+            marca.dataset.incluir = secao.opcional;
+            marca.addEventListener('change', () => { grade.hidden = !marca.checked; });
+            const titulo = el('input', { type: 'text', value: secao.titulo });
+            titulo.dataset.titulo = secao.opcional;
+            card.append(
+                el('label', { className: 'rel-incluir' }, marca, ' Incluir este link'),
+                el('div', { className: 'campo' }, el('label', { textContent: 'Nome do link no relatório' }), titulo),
+            );
+        }
+        card.append(grade);
+        return card;
+    }));
+    $('rel-saida').hidden = true;
+}
+
+function gerarRelatorio() {
+    const form = $('rel-campos');
+    const coletar = (seletor, chave, prop) =>
+        Object.fromEntries([...form.querySelectorAll(seletor)].map(i => [i.dataset[chave], i[prop]]));
+    const modelo = MODELOS[$('rel-modelo').value];
+    const { secoes, pendencias } = gerar(modelo, coletar('[data-campo]', 'campo', 'value'), {
+        incluir: coletar('[data-incluir]', 'incluir', 'checked'),
+        titulos: coletar('[data-titulo]', 'titulo', 'value'),
+    });
+
+    const doc = $('rel-documento');
+    doc.replaceChildren(el('h3', { textContent: 'Relatório de Entrega' }), ...secoes.map(s => {
+        const bloco = el('section');
+        if (s.mostrarTitulo) bloco.append(el('p', {}, el('strong', { textContent: s.titulo })));
+        bloco.append(...s.linhas.map(l => el('div', {}, ...(l.rotulo ? [el('strong', { textContent: l.rotulo + ': ' })] : []), l.valor)));
+        return bloco;
+    }));
+
+    $('rel-pendencias').hidden = !pendencias.length;
+    $('rel-pendencias').textContent = pendencias.length ? 'Confira antes de enviar: ' + pendencias.join('; ') + '.' : '';
+    $('rel-copiado').textContent = '';
+    $('rel-saida').hidden = false;
+    $('rel-saida').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// Copia com formatação (Word, e-mail) e em texto puro, já com as edições feitas na pré-visualização.
+async function copiar() {
+    const doc = $('rel-documento');
+    const avisar = msg => { $('rel-copiado').textContent = msg; };
+    try {
+        await navigator.clipboard.write([new ClipboardItem({
+            'text/html': new Blob([doc.innerHTML], { type: 'text/html' }),
+            'text/plain': new Blob([doc.innerText], { type: 'text/plain' }),
+        })]);
+        avisar('✓ Relatório copiado');
+    } catch {
+        // Fora de HTTPS/localhost a API de área de transferência não existe: copia pela seleção.
+        const selecao = window.getSelection();
+        selecao.selectAllChildren(doc);
+        const ok = document.execCommand('copy');
+        selecao.removeAllRanges();
+        avisar(ok ? '✓ Relatório copiado' : 'Não foi possível copiar. Selecione o texto e use Ctrl+C.');
+    }
+}
+
+function initRelatorios() {
+    const select = $('rel-modelo');
+    if (!select) return;
+    select.replaceChildren(...Object.entries(MODELOS).map(([id, m]) => new Option(m.nome, id)));
+    select.addEventListener('change', montarFormulario);
+    $('rel-gerar').addEventListener('click', gerarRelatorio);
+    $('rel-copiar').addEventListener('click', copiar);
+    $('rel-imprimir').addEventListener('click', () => window.print());
+    $('rel-limpar').addEventListener('click', montarFormulario);
+    montarFormulario();
+}
+
+initRelatorios();
+
+// ---- Importação do TXT gerado pelo script do Assyst ----
+const ROTULOS = {
+    'protocolo': 'protocolo', 'nome do cliente': 'nome', 'designacao/codigo do circuito': 'circuito',
+    'data de ativacao': 'ativacao', 'plano': 'plano', 'tecnologia': 'tecnologia', 'tipo de acesso': 'tipoAcesso',
+    'ip': 'ip', 'gw': 'gw', 'mask': 'mask', 'dns': 'dns', 'interface': 'interface',
+    'endereco': 'endereco', 'equipamento': 'equipamento', 'sn': 'sn', 'mac': 'mac',
+};
+const semAcento = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+function lerTxt(texto) {
+    const dados = {};
+    for (const linha of texto.split(/\r?\n/)) {
+        const m = linha.match(/^([^:]+):(.*)$/);
+        const id = m && ROTULOS[semAcento(m[1])];
+        const valor = m ? m[2].trim() : '';
+        if (id && valor && !/^_+$/.test(valor)) dados[id] = valor;
+    }
+    return dados;
+}
+
+function sugerirModelo(d) {
+    const cliente = semAcento(d.nome || '');
+    const servico = semAcento((d.tipoAcesso || '') + ' ' + (d.plano || ''));
+    if (/\bailos\b/.test(cliente)) return 'ailos';
+    if (/\bclaro\b/.test(cliente)) return /dedicad/.test(servico) ? 'claroDedicado' : 'claroBandaLarga';
+    if (/interconex/.test(servico)) return 'interconexao';
+    if (/dedicad/.test(servico)) return 'dedicado';
+    if (/banda|fibra/.test(servico)) return 'bandaLarga';
+    return null;
+}
+
+function preencher() {
+    const aviso = document.getElementById('imp-aviso');
+    const dados = lerTxt(document.getElementById('imp-texto').value);
+    if (!Object.keys(dados).length) { aviso.textContent = 'Nenhum campo reconhecido no texto.'; return; }
+
+    const select = document.getElementById('rel-modelo');
+    const sugerido = sugerirModelo(dados);
+    if (sugerido) select.value = sugerido;
+    montarFormulario(); // começa limpo, para não misturar dados de dois protocolos
+    importado = true;
+    mostrarModo('arquivo');
+
+    if (select.value === 'claroBandaLarga' && dados.ip) dados.ipf = dados.ip;
+    if (select.value === 'bandaLarga' && dados.ip) dados.ips = dados.ip;
+    if (dados.ativacao) {
+        const br = dados.ativacao.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+        if (br) dados.ativacao = `${br[3]}-${br[2]}-${br[1]}`;
+    }
+    let total = 0;
+    for (const input of document.querySelectorAll('#rel-campos [data-campo]')) {
+        const valor = dados[input.dataset.campo];
+        if (valor) { input.value = valor; if (input.value) total++; }
+    }
+    aviso.textContent = `${total} campos preenchidos. ` + (sugerido
+        ? `Modelo escolhido: ${MODELOS[sugerido].nome}. Confira antes de gerar.`
+        : 'Não identifiquei o modelo, confira a seleção.');
+    gerarRelatorio(); // já mostra o relatório formatado
+}
+
+// ---- Dois modos: à mão ou a partir do arquivo ----
+let importado = false; // no modo arquivo, o formulário só aparece depois da importação
+function mostrarModo(modo) {
+    const arquivo = modo === 'arquivo';
+    document.getElementById('modo-manual').setAttribute('aria-pressed', String(!arquivo));
+    document.getElementById('modo-arquivo').setAttribute('aria-pressed', String(arquivo));
+    document.getElementById('imp-card').hidden = !arquivo;
+    for (const id of ['modelo-card', 'rel-campos', 'acoes']) document.getElementById(id).hidden = arquivo && !importado;
+}
+document.getElementById('modo-manual').addEventListener('click', () => mostrarModo('manual'));
+document.getElementById('modo-arquivo').addEventListener('click', () => mostrarModo('arquivo'));
+document.getElementById('rel-limpar').addEventListener('click', () => {
+    importado = false;
+    document.getElementById('imp-texto').value = '';
+    document.getElementById('imp-aviso').textContent = '';
+    mostrarModo(document.getElementById('imp-card').hidden ? 'manual' : 'arquivo');
+});
+
+const caixa = document.getElementById('imp-texto');
+// Ctrl+V na caixa já preenche e formata
+caixa.addEventListener('paste', () => setTimeout(preencher, 0));
+document.getElementById('imp-colar').addEventListener('click', async () => {
+    try {
+        caixa.value = await navigator.clipboard.readText();
+        preencher();
+    } catch {
+        caixa.focus();
+        document.getElementById('imp-aviso').textContent = 'O navegador não liberou a área de transferência. Use Ctrl+V na caixa.';
+    }
+});
+const carregar = async arquivo => { if (arquivo) { caixa.value = await arquivo.text(); preencher(); } };
+document.getElementById('imp-preencher').addEventListener('click', preencher);
+document.getElementById('imp-arquivo').addEventListener('change', e => { carregar(e.target.files[0]); e.target.value = ''; });
+caixa.addEventListener('dragover', e => e.preventDefault());
+caixa.addEventListener('drop', e => { if (e.dataTransfer.files.length) { e.preventDefault(); carregar(e.dataTransfer.files[0]); } });
+
+</script>
+</body>
+</html>
