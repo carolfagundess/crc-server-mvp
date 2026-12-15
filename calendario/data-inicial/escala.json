@@ -203,10 +203,10 @@
     },
     {
       "codigo": "INS",
-      "entrada": "08:24",
+      "entrada": "08:22",
       "inicioIntervalo": "12:00",
       "fimIntervalo": "13:12",
-      "saida": "18:00",
+      "saida": "17:58",
       "rotulo": "Karolina C. e Gustavo C."
     },
     {
@@ -228,8 +228,8 @@
     {
       "codigo": "MAN",
       "entrada": "08:00",
-      "inicioIntervalo": "11:38",
-      "fimIntervalo": "13:14",
+      "inicioIntervalo": "11:57",
+      "fimIntervalo": "13:33",
       "saida": "18:00",
       "rotulo": "Carolina F."
     },
@@ -251,10 +251,10 @@
     },
     {
       "codigo": "",
-      "entrada": "08:00",
+      "entrada": "08:22",
       "inicioIntervalo": "12:00",
       "fimIntervalo": "13:12",
-      "saida": "18:00",
+      "saida": "17:58",
       "rotulo": "Thomaz P."
     }
   ]
