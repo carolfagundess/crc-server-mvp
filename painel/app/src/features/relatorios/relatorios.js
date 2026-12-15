@@ -177,7 +177,14 @@ let importado = false;
 // 2. FUNÇÕES DOS MODELOS
 // ---------------------------------------------------------------------
 
-// Cria um campo do formulário. `extra` pode ter: valor, ex, tipo, largo, ip, mac, maiusculo, frase.
+// Data de hoje no formato do campo de data (AAAA-MM-DD), pelo relógio local do computador.
+function hojeISO() {
+  const d = new Date();
+  const dois = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${dois(d.getMonth() + 1)}-${dois(d.getDate())}`;
+}
+
+// Cria um campo do formulário. `extra` pode ter: valor, ex, tipo, largo, ip, mac, maiusculo, frase, hoje (data de hoje como valor inicial).
 function novoCampo(id, rotulo, extra = {}) {
   return { id, rotulo, ...extra };
 }
@@ -190,7 +197,7 @@ function cabecalho({ nome = "", tipoAcesso }) {
       novoCampo("protocolo", "Protocolo"),
       novoCampo("nome", "Nome do cliente", { valor: nome }),
       novoCampo("circuito", "Designação/Código do Circuito"),
-      novoCampo("ativacao", "Data de ativação", { tipo: "date" }),
+      novoCampo("ativacao", "Data de ativação", { tipo: "date", hoje: true }),
       novoCampo("plano", "Plano", { ex: "Uni Dedicado 100 Mega" }),
       novoCampo("tecnologia", "Tecnologia", { valor: "GPON" }),
       novoCampo("tipoAcesso", "Tipo de acesso", { valor: tipoAcesso }),
@@ -350,7 +357,7 @@ function montarFormulario() {
         const input = el("input", {
           type: campo.tipo || "text",
           id: "rel-f-" + campo.id,
-          value: campo.valor || "",
+          value: campo.hoje ? hojeISO() : campo.valor || "",
           placeholder: campo.ex || "",
           autocomplete: "off",
         });

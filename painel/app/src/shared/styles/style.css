@@ -1648,3 +1648,21 @@ body {
   font-size: 14px;
   cursor: pointer;
 }
+
+/* Campo de data: tema escuro e ícone do calendário visível */
+#page-relatorios input[type="date"] {
+  color-scheme: dark;
+  cursor: pointer;
+}
+
+#page-relatorios input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.85;
+  padding: 4px;
+  border-radius: 6px;
+}
+
+#page-relatorios input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+  background: var(--accent-bg);
+}
