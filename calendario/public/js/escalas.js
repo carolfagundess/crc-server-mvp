@@ -177,7 +177,7 @@ function renderReinforcement(n) {
   renderPreview();
   if (late && !editing) { $('start').value = '18:00'; $('end').value = '19:00'; }
 }
-const hours = a => (a.code ? a.code + ' ' : '') + a.start + (a.from ? '–' + a.from + ' / ' + a.to : '') + '–' + a.end;
+const hours = a => a.start + (a.from ? '–' + a.from + ' / ' + a.to : '') + '–' + a.end;
 function renderAdminList() {
   const list = $('reinforce-list'); list.replaceChildren();
   const rows = [...all].sort((x, y) => (x.date + x.start).localeCompare(y.date + y.start));
