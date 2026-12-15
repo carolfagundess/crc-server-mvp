@@ -24,7 +24,6 @@ mvp-painel-CRC/
 │   │   ├── ipv4/ipv4.js               # Lógica da Calculadora de Redes IPv4
 │   │   └── relatorios/relatorios.js   # Lógica dos Relatórios de Entrega (modelos, importação do Assyst)
 │   └── shared/
-│       ├── data/dados.js             # Dados estáticos (ex.: equipamentos por plano)
 │       └── styles/style.css          # Estilos (tema, layout, componentes)
 └── README.md                          # Este arquivo
 ```
@@ -68,7 +67,7 @@ Gerador modular de scripts MikroTik, com:
 ### 📋 Verificador de Equipamentos
 Consulta em cascata (Modalidade → Viabilidade → Plano) que retorna o equipamento recomendado, com observações e, quando aplicável, alerta de regra especial (ex.: acessos PTP que dependem de projeto de engenharia).
 
-As regras desta ferramenta ficam no objeto `eqDados`, dentro de `src/shared/data/dados.js`, e podem ser atualizadas ali conforme o portfólio de equipamentos mudar.
+As regras desta ferramenta ficam direto no `index.html`, nas áreas `eq-view-*` (uma por modalidade), e devem ser atualizadas ali conforme o portfólio de equipamentos mudar. O `equip.js` só alterna qual área é exibida.
 
 ### 🧮 Calculadora de Redes IPv4
 Calculadora de sub-redes IPv4, inspirada na ferramenta do site24x7:

@@ -422,6 +422,7 @@ function montarSelecaoDeLinks(links, cartoes) {
 
 // Lê o formulário, gera o relatório e mostra a pré-visualização.
 function gerarRelatorio() {
+  if (!MODELOS[$("rel-modelo").value]) return; // nenhum modelo escolhido
   const form = $("rel-campos");
   const coletar = (seletor, chave, prop) =>
     Object.fromEntries(
@@ -590,7 +591,7 @@ function atualizarVisibilidade() {
 // 5. EVENTOS
 // ---------------------------------------------------------------------
 
-// Lista de modelos, botões de gerar, copiar, imprimir e limpar.
+// Lista de modelos, botões de gerar, copiar, salvar em .txt e limpar.
 function configurarRelatorio() {
   const select = $("rel-modelo");
   if (!select) return;
