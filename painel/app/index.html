@@ -211,7 +211,8 @@
                             </svg>
                         </div>
                         <h3>Verificador de Equipamentos</h3>
-                        <p>Guia de referência com os equipamentos recomendados por modalidade, viabilidade e plano contratado.</p>
+                        <p>Guia de referência com os equipamentos recomendados por modalidade, viabilidade e plano
+                            contratado.</p>
                         <span class="tool-card-tag tag-green">Análise de Viabilidade</span>
                     </div>
 
@@ -698,112 +699,134 @@
 
                     <div class="section-divider">Redes a serem criadas (VLANs)</div>
                     <div class="wifi-vlans-layout">
-                    <div class="porta-bloco" style="max-width: 680px;">
-                        <label style="margin-bottom:14px;">Marque as VLANs a provisionar na Bridge-LAN e ajuste o
-                            endereçamento</label>
+                        <div class="porta-bloco" style="max-width: 680px;">
+                            <label style="margin-bottom:14px;">Marque as VLANs a provisionar na Bridge-LAN e ajuste o
+                                endereçamento</label>
 
-                        <div class="vlan-cabecalho">
-                            <span>VLAN</span>
-                            <span>Nome</span>
-                            <span>Rede (gateway/máscara)</span>
-                            <span></span>
+                            <div class="vlan-cabecalho">
+                                <span>VLAN</span>
+                                <span>Nome</span>
+                                <span>Rede (gateway/máscara)</span>
+                                <span></span>
+                            </div>
+
+                            <div class="vlan-list">
+                                <div class="vlan-row">
+                                    <label class="vlan-check">
+                                        <input type="checkbox" id="vlan20" value="20">
+                                        <strong>VLAN 20</strong>
+                                    </label>
+                                    <span class="vlan-nome-fixo"
+                                        title="Nome padrão do setor — não editável">HOTSPOT</span>
+                                    <span class="vlan-rede-wrap"><input type="text" class="vlan-rede" id="vlan20-rede"
+                                            value="10.20.0.1/20" spellcheck="false"
+                                            aria-label="Endereçamento da VLAN 20"><small class="vlan-hosts"
+                                            id="vlan20-hosts"></small></span>
+                                    <span></span>
+                                </div>
+
+                                <div class="vlan-row">
+                                    <label class="vlan-check">
+                                        <input type="checkbox" id="vlan30" value="30" checked>
+                                        <strong>VLAN 30</strong>
+                                    </label>
+                                    <input type="text" class="vlan-nome" id="vlan30-nome" value="WIFI-CORP1"
+                                        spellcheck="false" aria-label="Nome da VLAN 30">
+                                    <span class="vlan-rede-wrap"><input type="text" class="vlan-rede" id="vlan30-rede"
+                                            value="10.30.0.1/20" spellcheck="false"
+                                            aria-label="Endereçamento da VLAN 30"><small class="vlan-hosts"
+                                            id="vlan30-hosts"></small></span>
+                                    <span></span>
+                                </div>
+
+                                <div class="vlan-row">
+                                    <label class="vlan-check">
+                                        <input type="checkbox" id="vlan40" value="40" checked>
+                                        <strong>VLAN 40</strong>
+                                    </label>
+                                    <input type="text" class="vlan-nome" id="vlan40-nome" value="WIFI-CORP2"
+                                        spellcheck="false" aria-label="Nome da VLAN 40">
+                                    <span class="vlan-rede-wrap"><input type="text" class="vlan-rede" id="vlan40-rede"
+                                            value="10.40.0.1/20" spellcheck="false"
+                                            aria-label="Endereçamento da VLAN 40"><small class="vlan-hosts"
+                                            id="vlan40-hosts"></small></span>
+                                    <span></span>
+                                </div>
+
+                                <div class="vlan-row">
+                                    <label class="vlan-check">
+                                        <input type="checkbox" id="vlan50" value="50" checked>
+                                        <strong>VLAN 50</strong>
+                                    </label>
+                                    <input type="text" class="vlan-nome" id="vlan50-nome" value="WIFI-CORP3"
+                                        spellcheck="false" aria-label="Nome da VLAN 50">
+                                    <span class="vlan-rede-wrap"><input type="text" class="vlan-rede" id="vlan50-rede"
+                                            value="10.50.0.1/20" spellcheck="false"
+                                            aria-label="Endereçamento da VLAN 50"><small class="vlan-hosts"
+                                            id="vlan50-hosts"></small></span>
+                                    <span></span>
+                                </div>
+
+                                <div class="vlan-row">
+                                    <label class="vlan-check">
+                                        <input type="checkbox" id="vlan60" value="60" checked>
+                                        <strong>VLAN 60</strong>
+                                    </label>
+                                    <input type="text" class="vlan-nome" id="vlan60-nome" value="GERENCIA"
+                                        spellcheck="false" aria-label="Nome da VLAN 60">
+                                    <span class="vlan-rede-wrap"><input type="text" class="vlan-rede" id="vlan60-rede"
+                                            value="10.60.0.1/24" spellcheck="false"
+                                            aria-label="Endereçamento da VLAN 60"><small class="vlan-hosts"
+                                            id="vlan60-hosts"></small></span>
+                                    <span></span>
+                                </div>
+                            </div>
+
+                            <div id="wifi-vlans-extras" class="vlan-list" style="margin-top:8px;"></div>
+
+                            <button type="button" class="btn btn-secondary" id="wifi-add-vlan"
+                                style="margin-top:12px;">+ Adicionar VLAN</button>
+
+                            <p class="vlan-dica">Padrão do setor: <code>10.&lt;VLAN&gt;.0.1/20</code> — a VLAN 40 nasce
+                                em
+                                <code>10.40.0.1/20</code> e o nome padrão segue <code>WIFI-CORP&lt;N&gt;</code> (30 →
+                                CORP1,
+                                40 → CORP2, 50 → CORP3, e assim por diante nas VLANs adicionais). A 60 (Gerência) segue
+                                a
+                                mesma regra mas nasce <code>/24</code>, que já sobra para gerência. A <strong>VLAN
+                                    20</strong> é a do Hotspot: colocar rede nela significa que o cliente vai ser
+                                integrado ao
+                                <strong>Wifeed</strong> — escolha o Hotspot acima para o painel montar os campos daquela
+                                configuração. Informe o IP do gateway com a máscara que o pool DHCP, a rede, o NAT e o
+                                isolamento saem calculados. VLANs adicionais recebem o mesmo bloco de configuração —
+                                muda
+                                só a rede — e o endereço acompanha o número da VLAN (VLAN 55 →
+                                <code>10.55.0.1/20</code>) até você editá-lo à mão.
+                            </p>
                         </div>
 
-                        <div class="vlan-list">
-                            <div class="vlan-row">
-                                <label class="vlan-check">
-                                    <input type="checkbox" id="vlan20" value="20">
-                                    <strong>VLAN 20</strong>
-                                </label>
-                                <span class="vlan-nome-fixo" title="Nome padrão do setor — não editável">HOTSPOT</span>
-                                <span class="vlan-rede-wrap"><input type="text" class="vlan-rede" id="vlan20-rede" value="10.20.0.1/20"
-                                    spellcheck="false" aria-label="Endereçamento da VLAN 20"><small class="vlan-hosts" id="vlan20-hosts"></small></span>
-                                <span></span>
+                        <div class="apoio-wifeed" id="wifi-wifeed-apoio" style="display:none;">
+                            <div class="apoio-aviso">
+                                <svg class="alerta-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 3l9 16H3l9-16z" />
+                                    <line x1="12" y1="10" x2="12" y2="14" />
+                                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                                </svg>
+                                <div>
+                                    <strong>Wifeed — integração pendente</strong>
+                                    <p>A <code>VLAN_20_HOTSPOT</code> é criada sem endereço; o Wifeed configura a rede
+                                        <b id="wifi-alerta-rede">10.20.0.1/20</b> do lado dele. Copie os dados abaixo
+                                        para
+                                        a solicitação antes de fechar o atendimento.
+                                    </p>
+                                </div>
                             </div>
-
-                            <div class="vlan-row">
-                                <label class="vlan-check">
-                                    <input type="checkbox" id="vlan30" value="30" checked>
-                                    <strong>VLAN 30</strong>
-                                </label>
-                                <input type="text" class="vlan-nome" id="vlan30-nome" value="WIFI-CORP1"
-                                    spellcheck="false" aria-label="Nome da VLAN 30">
-                                <span class="vlan-rede-wrap"><input type="text" class="vlan-rede" id="vlan30-rede" value="10.30.0.1/20"
-                                    spellcheck="false" aria-label="Endereçamento da VLAN 30"><small class="vlan-hosts" id="vlan30-hosts"></small></span>
-                                <span></span>
-                            </div>
-
-                            <div class="vlan-row">
-                                <label class="vlan-check">
-                                    <input type="checkbox" id="vlan40" value="40" checked>
-                                    <strong>VLAN 40</strong>
-                                </label>
-                                <input type="text" class="vlan-nome" id="vlan40-nome" value="WIFI-CORP2"
-                                    spellcheck="false" aria-label="Nome da VLAN 40">
-                                <span class="vlan-rede-wrap"><input type="text" class="vlan-rede" id="vlan40-rede" value="10.40.0.1/20"
-                                    spellcheck="false" aria-label="Endereçamento da VLAN 40"><small class="vlan-hosts" id="vlan40-hosts"></small></span>
-                                <span></span>
-                            </div>
-
-                            <div class="vlan-row">
-                                <label class="vlan-check">
-                                    <input type="checkbox" id="vlan50" value="50" checked>
-                                    <strong>VLAN 50</strong>
-                                </label>
-                                <input type="text" class="vlan-nome" id="vlan50-nome" value="WIFI-CORP3"
-                                    spellcheck="false" aria-label="Nome da VLAN 50">
-                                <span class="vlan-rede-wrap"><input type="text" class="vlan-rede" id="vlan50-rede" value="10.50.0.1/20"
-                                    spellcheck="false" aria-label="Endereçamento da VLAN 50"><small class="vlan-hosts" id="vlan50-hosts"></small></span>
-                                <span></span>
-                            </div>
-
-                            <div class="vlan-row">
-                                <label class="vlan-check">
-                                    <input type="checkbox" id="vlan60" value="60" checked>
-                                    <strong>VLAN 60</strong>
-                                </label>
-                                <input type="text" class="vlan-nome" id="vlan60-nome" value="GERENCIA"
-                                    spellcheck="false" aria-label="Nome da VLAN 60">
-                                <span class="vlan-rede-wrap"><input type="text" class="vlan-rede" id="vlan60-rede" value="10.60.0.1/24"
-                                    spellcheck="false" aria-label="Endereçamento da VLAN 60"><small class="vlan-hosts" id="vlan60-hosts"></small></span>
-                                <span></span>
-                            </div>
+                            <div class="wf-grupos" id="wifi-wifeed-campos"></div>
+                            <p class="wf-nota" id="wifi-wifeed-nota" style="display:none;"></p>
+                            <button type="button" class="btn btn-secondary" id="wifi-copiar-wifeed"
+                                style="width:100%; margin-top:14px;">Copiar todos os dados</button>
                         </div>
-
-                        <div id="wifi-vlans-extras" class="vlan-list" style="margin-top:8px;"></div>
-
-                        <button type="button" class="btn btn-secondary" id="wifi-add-vlan" style="margin-top:12px;">+ Adicionar VLAN</button>
-
-                        <p class="vlan-dica">Padrão do setor: <code>10.&lt;VLAN&gt;.0.1/20</code> — a VLAN 40 nasce em
-                            <code>10.40.0.1/20</code> e o nome padrão segue <code>WIFI-CORP&lt;N&gt;</code> (30 → CORP1,
-                            40 → CORP2, 50 → CORP3, e assim por diante nas VLANs adicionais). A 60 (Gerência) segue a
-                            mesma regra mas nasce <code>/24</code>, que já sobra para gerência. A <strong>VLAN
-                            20</strong> é a do Hotspot: colocar rede nela significa que o cliente vai ser integrado ao
-                            <strong>Wifeed</strong> — escolha o Hotspot acima para o painel montar os campos daquela
-                            configuração. Informe o IP do gateway com a máscara que o pool DHCP, a rede, o NAT e o
-                            isolamento saem calculados. VLANs adicionais recebem o mesmo bloco de configuração — muda
-                            só a rede — e o endereço acompanha o número da VLAN (VLAN 55 →
-                            <code>10.55.0.1/20</code>) até você editá-lo à mão.</p>
-                    </div>
-
-                    <div class="apoio-wifeed" id="wifi-wifeed-apoio" style="display:none;">
-                        <div class="apoio-aviso">
-                            <svg class="alerta-icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M12 3l9 16H3l9-16z" />
-                                <line x1="12" y1="10" x2="12" y2="14" />
-                                <line x1="12" y1="17" x2="12.01" y2="17" />
-                            </svg>
-                            <div>
-                                <strong>Wifeed — integração pendente</strong>
-                                <p>A <code>VLAN_20_HOTSPOT</code> é criada sem endereço; o Wifeed configura a rede
-                                    <b id="wifi-alerta-rede">10.20.0.1/20</b> do lado dele. Copie os dados abaixo para
-                                    a solicitação antes de fechar o atendimento.</p>
-                            </div>
-                        </div>
-                        <div class="wf-grupos" id="wifi-wifeed-campos"></div>
-                        <p class="wf-nota" id="wifi-wifeed-nota" style="display:none;"></p>
-                        <button type="button" class="btn btn-secondary" id="wifi-copiar-wifeed" style="width:100%; margin-top:14px;">Copiar todos os dados</button>
-                    </div>
                     </div>
 
                     <div class="btn-row">
@@ -814,7 +837,8 @@
                         <button class="btn btn-danger">Limpar</button>
                     </div>
 
-                    <div class="resultado-box" id="wifi-resultado" data-rotulo="script · routeros" style="display:none;">—</div>
+                    <div class="resultado-box" id="wifi-resultado" data-rotulo="script · routeros"
+                        style="display:none;">—</div>
                     <div class="copiado-msg" id="wifi-copiado">✓ Script copiado para a área de transferência!</div>
                 </div>
             </div>
@@ -841,7 +865,8 @@
                     Gerência (60) — podem ser editados na tela antes de gerar o script. O Hotspot (20) é a exceção
                     parcial: o nome (<code>HOTSPOT</code>) é sempre fixo, e a rede só é editável com Hotspot Mambo —
                     com Wifeed ela trava no padrão do setor, porque quem configura esse endereçamento é o painel do
-                    Wifeed, não o MikroTik.</p>
+                    Wifeed, não o MikroTik.
+                </p>
                 <div class="table-responsive">
                     <table class="doc-table">
                         <thead>
@@ -927,7 +952,8 @@
                                 <tr>
                                     <th>Portas físicas</th>
                                     <td>Configuráveis (ether2 a ether10) — ether5 marcada por padrão. A
-                                        <code>ether1</code> nunca entra, por ser a WAN.</td>
+                                        <code>ether1</code> nunca entra, por ser a WAN.
+                                    </td>
                                 </tr>
                                 <tr>
                                     <th>Protocolo</th>
@@ -997,7 +1023,8 @@
                         <p style="color:var(--text3);font-size:11.5px;margin-top:8px;">O nome do DHCP, do pool e do
                             comentário da rede seguem o nome informado para a VLAN — ex.: uma VLAN 40 renomeada para
                             "FILIAL" gera <code>DHCP_FILIAL</code>, <code>POOL_FILIAL</code> e
-                            <code>REDE_FILIAL</code>. Sem nome, cai para o número da VLAN (<code>DHCP_70</code>).</p>
+                            <code>REDE_FILIAL</code>. Sem nome, cai para o número da VLAN (<code>DHCP_70</code>).
+                        </p>
                     </div>
                 </div>
 
@@ -1028,13 +1055,14 @@
                 <div class="section-divider">Apoio à Configuração do Wifeed</div>
                 <p style="color:var(--text2);font-size:13px;margin-bottom:14px;">Quando o Hotspot é
                     <strong>Wifeed</strong>, a <code>VLAN_20_HOTSPOT</code> é criada no MikroTik <strong>sem
-                    endereço local</strong> — a autenticação e o endereçamento dos clientes ficam por conta do
+                        endereço local</strong> — a autenticação e o endereçamento dos clientes ficam por conta do
                     painel do Wifeed, do outro lado. Para que ninguém precise converter máscara na mão nem descobrir
                     a faixa por tentativa, a ferramenta traduz automaticamente a rede informada na VLAN 20 para os
-                    campos daquela tela.</p>
+                    campos daquela tela.
+                </p>
                 <ul class="doc-list">
                     <li>Assim que o Hotspot é definido como Wifeed, o campo de rede da VLAN 20 <strong>trava no
-                        padrão do setor</strong> (<code>10.20.0.1/20</code>) e uma <strong>faixa de alerta</strong>
+                            padrão do setor</strong> (<code>10.20.0.1/20</code>) e uma <strong>faixa de alerta</strong>
                         aparece no topo da ferramenta lembrando que a integração precisa ser configurada manualmente
                         no painel do Wifeed antes de fechar o atendimento.</li>
                     <li>Um bloco <strong>"Dados para o painel do Wifeed"</strong> é exibido logo abaixo dos botões,
@@ -1052,7 +1080,7 @@
                 <div class="section-divider">Observações e Padrões do Setor</div>
                 <ul class="doc-list">
                     <li>Todas as VLANs provisionadas possuem <strong>DHCP próprio</strong> e <strong>Pool de IP
-                        dedicado</strong>, calculados automaticamente a partir do gateway/máscara informado.</li>
+                            dedicado</strong>, calculados automaticamente a partir do gateway/máscara informado.</li>
                     <li>O servidor DNS entregue via DHCP para todas as VLANs é sempre <strong>8.8.8.8</strong> e
                         <strong>8.8.4.4</strong>.
                     </li>
@@ -1060,7 +1088,8 @@
                         provisionamento/adoção de Access Points, isolando este tráfego das demais redes.</li>
                     <li>A VLAN 60 (Gerência) nasce marcada, com nome <code>GERENCIA</code> e rede
                         <code>10.60.0.1/24</code> como padrão — mas, como as demais, pode ser desmarcada e ter nome
-                        e rede editados.</li>
+                        e rede editados.
+                    </li>
                     <li>A VLAN 20 (Hotspot) nasce com a rede <code>10.20.0.1/20</code> como padrão. O nome permanece
                         sempre fixo em <code>HOTSPOT</code>; a rede só é editável com Hotspot Mambo — com Wifeed ela
                         trava no padrão, pois o endereçamento real é configurado no painel do Wifeed.</li>
@@ -1150,13 +1179,15 @@
                                     </div>
                                     <div class="campo">
                                         <label>VPLS livre no concentrador</label>
-                                        <input type="number" id="vpls-vpls" min="1" max="254" value="1" placeholder="Ex.: 1">
+                                        <input type="number" id="vpls-vpls" min="1" max="254" value="1"
+                                            placeholder="Ex.: 1">
                                     </div>
                                 </div>
 
                                 <div class="campo" style="margin-top:16px;margin-bottom:0;">
                                     <label>Interface para VLAN 3025 (enlace)</label>
-                                    <input type="text" id="vpls-interface3025" value="ether1" placeholder="Ex.: sfp-sfpplus1">
+                                    <input type="text" id="vpls-interface3025" value="ether1"
+                                        placeholder="Ex.: sfp-sfpplus1">
                                 </div>
                             </div>
 
@@ -1206,7 +1237,8 @@
                         </div>
 
                         <div class="wizard-nav is-start">
-                            <button type="button" class="btn btn-primary" id="vpls-btn-to-2">Próximo: Rede Cabeada →</button>
+                            <button type="button" class="btn btn-primary" id="vpls-btn-to-2">Próximo: Rede Cabeada
+                                →</button>
                         </div>
                     </div>
 
@@ -1243,7 +1275,8 @@
                                         <label>Portas LAN da rede cabeada</label>
                                         <p class="vlan-dica" style="margin-top:0;margin-bottom:12px;">
                                             Essas portas saem das VLANs tagged principais e passam a receber
-                                            <strong id="vpls-textoVlanCabeada" style="color:var(--text);">VLAN 80</strong>
+                                            <strong id="vpls-textoVlanCabeada" style="color:var(--text);">VLAN
+                                                80</strong>
                                             em access (PVID + untagged).
                                         </p>
 
@@ -1261,11 +1294,13 @@
                                                     <option value="ether9">ether9</option>
                                                     <option value="ether10">ether10</option>
                                                 </select>
-                                                <button type="button" class="btn btn-danger btn-remove-porta">Remover</button>
+                                                <button type="button"
+                                                    class="btn btn-danger btn-remove-porta">Remover</button>
                                             </div>
                                         </div>
 
-                                        <button type="button" class="btn btn-secondary" id="vpls-add-porta">+ Adicionar Porta</button>
+                                        <button type="button" class="btn btn-secondary" id="vpls-add-porta">+ Adicionar
+                                            Porta</button>
                                     </div>
                                 </div>
                             </div>
@@ -1280,11 +1315,14 @@
 
                                 <div id="vpls-p2-com-cabeamento" class="hidden">
                                     <div class="resumo-item">
-                                        <span class="resumo-label">Untagged (VLAN <span id="vpls-p2-vlanprincipal">70</span>)</span>
-                                        <span class="resumo-value" id="vpls-p2-portas-principais">ether2, ether3, ether4, ether5</span>
+                                        <span class="resumo-label">Untagged (VLAN <span
+                                                id="vpls-p2-vlanprincipal">70</span>)</span>
+                                        <span class="resumo-value" id="vpls-p2-portas-principais">ether2, ether3,
+                                            ether4, ether5</span>
                                     </div>
                                     <div class="resumo-item" id="vpls-p2-linha-access">
-                                        <span class="resumo-label">Access (VLAN <span id="vpls-p2-vlancabeada">80</span>)</span>
+                                        <span class="resumo-label">Access (VLAN <span
+                                                id="vpls-p2-vlancabeada">80</span>)</span>
                                         <span class="resumo-value" id="vpls-p2-portas-access">—</span>
                                     </div>
                                     <p class="vlan-dica hidden" id="vpls-p2-nota-switch" style="margin-top:10px;">
@@ -1339,7 +1377,8 @@
                         </p>
 
                         <div class="wizard-nav">
-                            <button type="button" class="btn btn-secondary" id="vpls-btn-to-2-b">← Voltar e ajustar</button>
+                            <button type="button" class="btn btn-secondary" id="vpls-btn-to-2-b">← Voltar e
+                                ajustar</button>
                             <button type="button" class="btn btn-primary" id="vpls-btn-to-4">Gerar Script →</button>
                         </div>
                     </div>
@@ -1354,12 +1393,14 @@
                             </div>
 
                             <div class="resultado-box" id="vpls-resultado" style="display:none;">—</div>
-                            <div class="copiado-msg" id="vpls-copiado">✓ Script copiado para a área de transferência!</div>
+                            <div class="copiado-msg" id="vpls-copiado">✓ Script copiado para a área de transferência!
+                            </div>
                             <p id="vpls-status" style="color:var(--green);font-size:13px;margin-top:10px;"></p>
                         </div>
 
                         <div class="wizard-nav is-start">
-                            <button type="button" class="btn btn-secondary" id="vpls-btn-to-3-b">← Voltar e ajustar</button>
+                            <button type="button" class="btn btn-secondary" id="vpls-btn-to-3-b">← Voltar e
+                                ajustar</button>
                         </div>
                     </div>
                 </div>
@@ -1376,7 +1417,8 @@
                 <div class="tool-page-header">
                     <div>
                         <h2>Verificador de Equipamentos</h2>
-                        <p>Selecione a modalidade para ver o equipamento recomendado por viabilidade e faixa de plano.</p>
+                        <p>Selecione a modalidade para ver o equipamento recomendado por viabilidade e faixa de plano.
+                        </p>
                     </div>
                 </div>
 
@@ -1399,12 +1441,34 @@
                         <div class="section-divider">GPON ZTE — Corporativo</div>
                         <div class="table-responsive">
                             <table class="doc-table">
-                                <thead><tr><th>Faixa</th><th>Viabilidade</th><th>Equipamento</th></tr></thead>
+                                <thead>
+                                    <tr>
+                                        <th>Faixa</th>
+                                        <th>Viabilidade</th>
+                                        <th>Equipamento</th>
+                                    </tr>
+                                </thead>
                                 <tbody>
-                                    <tr><td>100 a 300 Mbps</td><td><span class="status-badge tag-green">Positivo</span></td><td>F601 + RB750Gr3</td></tr>
-                                    <tr><td>400 a 700 Mbps</td><td><span class="status-badge tag-green">Positivo</span></td><td>F601 + RB3011/RB4011</td></tr>
-                                    <tr><td>Soma total dos serviços: até 700 Mbps</td><td><span class="status-badge tag-green">Positivo</span></td><td>F601 + RB4011</td></tr>
-                                    <tr><td>Soma total dos serviços: acima de 700 Mbps</td><td><span class="status-badge tag-red">Negativo · PTP</span></td><td>N/A PTP</td></tr>
+                                    <tr>
+                                        <td>100 a 300 Mbps</td>
+                                        <td><span class="status-badge tag-green">Positivo</span></td>
+                                        <td>F601 + RB750Gr3</td>
+                                    </tr>
+                                    <tr>
+                                        <td>400 a 700 Mbps</td>
+                                        <td><span class="status-badge tag-green">Positivo</span></td>
+                                        <td>F601 + RB3011/RB4011</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Soma total dos serviços: até 700 Mbps</td>
+                                        <td><span class="status-badge tag-green">Positivo</span></td>
+                                        <td>F601 + RB4011</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Soma total dos serviços: acima de 700 Mbps</td>
+                                        <td><span class="status-badge tag-red">Negativo · PTP</span></td>
+                                        <td>N/A PTP</td>
+                                    </tr>
                                 </tbody>
                             </table>
                         </div>
@@ -1412,12 +1476,29 @@
                         <div class="section-divider">PTP — Dedicado</div>
                         <div class="table-responsive">
                             <table class="doc-table">
-                                <thead><tr><th>Soma total dos serviços entregues</th><th>Equipamento</th></tr></thead>
+                                <thead>
+                                    <tr>
+                                        <th>Soma total dos serviços entregues</th>
+                                        <th>Equipamento</th>
+                                    </tr>
+                                </thead>
                                 <tbody>
-                                    <tr><td>0 a 200 Mbps</td><td>RB750Gr3</td></tr>
-                                    <tr><td>200 a 500 Mbps</td><td>RB4011</td></tr>
-                                    <tr><td>500 a 1000 Mbps</td><td>RB4011</td></tr>
-                                    <tr><td>1000 a 5000 Mbps</td><td>CCR2004</td></tr>
+                                    <tr>
+                                        <td>0 a 200 Mbps</td>
+                                        <td>RB750Gr3</td>
+                                    </tr>
+                                    <tr>
+                                        <td>200 a 500 Mbps</td>
+                                        <td>RB4011</td>
+                                    </tr>
+                                    <tr>
+                                        <td>500 a 1000 Mbps</td>
+                                        <td>RB4011</td>
+                                    </tr>
+                                    <tr>
+                                        <td>1000 a 5000 Mbps</td>
+                                        <td>CCR2004</td>
+                                    </tr>
                                 </tbody>
                             </table>
                         </div>
@@ -1425,31 +1506,68 @@
                         <details class="ipv4-ajuda">
                             <summary>Módulos de Fibra — PTP</summary>
 
-                            <p style="text-align:center;color:var(--accent-light);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;">Enlace com o cliente (curta distância)</p>
+                            <p
+                                style="text-align:center;color:var(--accent-light);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;">
+                                Enlace com o cliente (curta distância)</p>
                             <div class="table-responsive">
                                 <table class="doc-table">
-                                    <thead><tr><th>Módulo</th><th>Código</th></tr></thead>
+                                    <thead>
+                                        <tr>
+                                            <th>Módulo</th>
+                                            <th>Código</th>
+                                        </tr>
+                                    </thead>
                                     <tbody>
-                                        <tr><td>MÓDULO SFP+ 10G BASE 300M SR 850NM</td><td>502000196</td></tr>
-                                        <tr><td>CORDÃO ÓPTICO DUPLEX MM LC/LC 62,5/125LA 2,5MT</td><td>110000037</td></tr>
-                                        <tr><td>CORDÃO ÓPTICO DUPLEX MM LC/LC 62,5/125LA 5MT</td><td>103000115</td></tr>
+                                        <tr>
+                                            <td>MÓDULO SFP+ 10G BASE 300M SR 850NM</td>
+                                            <td>502000196</td>
+                                        </tr>
+                                        <tr>
+                                            <td>CORDÃO ÓPTICO DUPLEX MM LC/LC 62,5/125LA 2,5MT</td>
+                                            <td>110000037</td>
+                                        </tr>
+                                        <tr>
+                                            <td>CORDÃO ÓPTICO DUPLEX MM LC/LC 62,5/125LA 5MT</td>
+                                            <td>103000115</td>
+                                        </tr>
                                     </tbody>
                                 </table>
                             </div>
 
-                            <p style="text-align:center;color:var(--accent-light);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin:20px 0 12px;">Enlace com o POP (par BIDI, TX invertido em cada ponta)</p>
+                            <p
+                                style="text-align:center;color:var(--accent-light);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin:20px 0 12px;">
+                                Enlace com o POP (par BIDI, TX invertido em cada ponta)</p>
                             <div class="table-responsive">
                                 <table class="doc-table">
-                                    <thead><tr><th>Módulo</th><th>Código</th></tr></thead>
+                                    <thead>
+                                        <tr>
+                                            <th>Módulo</th>
+                                            <th>Código</th>
+                                        </tr>
+                                    </thead>
                                     <tbody>
-                                        <tr><td>MÓDULO SFP 1.25G 20KM BIDI LC DDM TX1310/RX1550NM B3524L-R20D</td><td>502000193</td></tr>
-                                        <tr><td>MÓDULO SFP 1.25G 20KM BIDI LC DDM TX1550/RX1310NM B5324L-R20D</td><td>502000214</td></tr>
-                                        <tr><td>MÓDULO SFP+ 10G BIDI LC 20KM 1270/1330</td><td>502000219</td></tr>
-                                        <tr><td>MÓDULO SFP+ 10G BIDI LC 20KM 1330/1270</td><td>502000220</td></tr>
+                                        <tr>
+                                            <td>MÓDULO SFP 1.25G 20KM BIDI LC DDM TX1310/RX1550NM B3524L-R20D</td>
+                                            <td>502000193</td>
+                                        </tr>
+                                        <tr>
+                                            <td>MÓDULO SFP 1.25G 20KM BIDI LC DDM TX1550/RX1310NM B5324L-R20D</td>
+                                            <td>502000214</td>
+                                        </tr>
+                                        <tr>
+                                            <td>MÓDULO SFP+ 10G BIDI LC 20KM 1270/1330</td>
+                                            <td>502000219</td>
+                                        </tr>
+                                        <tr>
+                                            <td>MÓDULO SFP+ 10G BIDI LC 20KM 1330/1270</td>
+                                            <td>502000220</td>
+                                        </tr>
                                     </tbody>
                                 </table>
                             </div>
-                            <p style="color:var(--text3);font-size:12px;">Usar sempre um módulo de cada comprimento de onda (ex.: TX1310/RX1550 numa ponta e TX1550/RX1310 na outra) — nunca o mesmo par nas duas extremidades.</p>
+                            <p style="color:var(--text3);font-size:12px;">Usar sempre um módulo de cada comprimento de
+                                onda (ex.: TX1310/RX1550 numa ponta e TX1550/RX1310 na outra) — nunca o mesmo par nas
+                                duas extremidades.</p>
                         </details>
                     </div>
 
@@ -1458,12 +1576,34 @@
                         <div class="section-divider">GPON ZTE — Corporativo</div>
                         <div class="table-responsive">
                             <table class="doc-table">
-                                <thead><tr><th>Faixa</th><th>Viabilidade</th><th>Equipamento</th></tr></thead>
+                                <thead>
+                                    <tr>
+                                        <th>Faixa</th>
+                                        <th>Viabilidade</th>
+                                        <th>Equipamento</th>
+                                    </tr>
+                                </thead>
                                 <tbody>
-                                    <tr><td>100 a 300 Mbps</td><td><span class="status-badge tag-green">Positivo</span></td><td>F601 + RB750Gr3</td></tr>
-                                    <tr><td>400 a 700 Mbps</td><td><span class="status-badge tag-green">Positivo</span></td><td>F601 + RB3011/RB4011</td></tr>
-                                    <tr><td>Soma total dos serviços: até 700 Mbps</td><td><span class="status-badge tag-green">Positivo</span></td><td>F601 + RB4011</td></tr>
-                                    <tr><td>Soma total dos serviços: acima de 700 Mbps</td><td><span class="status-badge tag-red">Negativo · PTP</span></td><td>N/A PTP</td></tr>
+                                    <tr>
+                                        <td>100 a 300 Mbps</td>
+                                        <td><span class="status-badge tag-green">Positivo</span></td>
+                                        <td>F601 + RB750Gr3</td>
+                                    </tr>
+                                    <tr>
+                                        <td>400 a 700 Mbps</td>
+                                        <td><span class="status-badge tag-green">Positivo</span></td>
+                                        <td>F601 + RB3011/RB4011</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Soma total dos serviços: até 700 Mbps</td>
+                                        <td><span class="status-badge tag-green">Positivo</span></td>
+                                        <td>F601 + RB4011</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Soma total dos serviços: acima de 700 Mbps</td>
+                                        <td><span class="status-badge tag-red">Negativo · PTP</span></td>
+                                        <td>N/A PTP</td>
+                                    </tr>
                                 </tbody>
                             </table>
                         </div>
@@ -1471,12 +1611,29 @@
                         <div class="section-divider">PTP — Interconexão</div>
                         <div class="table-responsive">
                             <table class="doc-table">
-                                <thead><tr><th>Soma total dos serviços entregues</th><th>Equipamento</th></tr></thead>
+                                <thead>
+                                    <tr>
+                                        <th>Soma total dos serviços entregues</th>
+                                        <th>Equipamento</th>
+                                    </tr>
+                                </thead>
                                 <tbody>
-                                    <tr><td>0 a 300 Mbps</td><td>RB3011</td></tr>
-                                    <tr><td>300 a 500 Mbps</td><td>RB4011</td></tr>
-                                    <tr><td>500 a 900 Mbps</td><td>DM4360</td></tr>
-                                    <tr><td>Acima de 900 até 10000 Mbps</td><td>DM4370</td></tr>
+                                    <tr>
+                                        <td>0 a 300 Mbps</td>
+                                        <td>RB3011</td>
+                                    </tr>
+                                    <tr>
+                                        <td>300 a 500 Mbps</td>
+                                        <td>RB4011</td>
+                                    </tr>
+                                    <tr>
+                                        <td>500 a 900 Mbps</td>
+                                        <td>DM4360</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Acima de 900 até 10000 Mbps</td>
+                                        <td>DM4370</td>
+                                    </tr>
                                 </tbody>
                             </table>
                         </div>
@@ -1484,31 +1641,68 @@
                         <details class="ipv4-ajuda">
                             <summary>Módulos de Fibra — PTP</summary>
 
-                            <p style="text-align:center;color:var(--accent-light);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;">Enlace com o cliente (curta distância)</p>
+                            <p
+                                style="text-align:center;color:var(--accent-light);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;">
+                                Enlace com o cliente (curta distância)</p>
                             <div class="table-responsive">
                                 <table class="doc-table">
-                                    <thead><tr><th>Módulo</th><th>Código</th></tr></thead>
+                                    <thead>
+                                        <tr>
+                                            <th>Módulo</th>
+                                            <th>Código</th>
+                                        </tr>
+                                    </thead>
                                     <tbody>
-                                        <tr><td>MÓDULO SFP+ 10G BASE 300M SR 850NM</td><td>502000196</td></tr>
-                                        <tr><td>CORDÃO ÓPTICO DUPLEX MM LC/LC 62,5/125LA 2,5MT</td><td>110000037</td></tr>
-                                        <tr><td>CORDÃO ÓPTICO DUPLEX MM LC/LC 62,5/125LA 5MT</td><td>103000115</td></tr>
+                                        <tr>
+                                            <td>MÓDULO SFP+ 10G BASE 300M SR 850NM</td>
+                                            <td>502000196</td>
+                                        </tr>
+                                        <tr>
+                                            <td>CORDÃO ÓPTICO DUPLEX MM LC/LC 62,5/125LA 2,5MT</td>
+                                            <td>110000037</td>
+                                        </tr>
+                                        <tr>
+                                            <td>CORDÃO ÓPTICO DUPLEX MM LC/LC 62,5/125LA 5MT</td>
+                                            <td>103000115</td>
+                                        </tr>
                                     </tbody>
                                 </table>
                             </div>
 
-                            <p style="text-align:center;color:var(--accent-light);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin:20px 0 12px;">Enlace com o POP (par BIDI, TX invertido em cada ponta)</p>
+                            <p
+                                style="text-align:center;color:var(--accent-light);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin:20px 0 12px;">
+                                Enlace com o POP (par BIDI, TX invertido em cada ponta)</p>
                             <div class="table-responsive">
                                 <table class="doc-table">
-                                    <thead><tr><th>Módulo</th><th>Código</th></tr></thead>
+                                    <thead>
+                                        <tr>
+                                            <th>Módulo</th>
+                                            <th>Código</th>
+                                        </tr>
+                                    </thead>
                                     <tbody>
-                                        <tr><td>MÓDULO SFP 1.25G 20KM BIDI LC DDM TX1310/RX1550NM B3524L-R20D</td><td>502000193</td></tr>
-                                        <tr><td>MÓDULO SFP 1.25G 20KM BIDI LC DDM TX1550/RX1310NM B5324L-R20D</td><td>502000214</td></tr>
-                                        <tr><td>MÓDULO SFP+ 10G BIDI LC 20KM 1270/1330</td><td>502000219</td></tr>
-                                        <tr><td>MÓDULO SFP+ 10G BIDI LC 20KM 1330/1270</td><td>502000220</td></tr>
+                                        <tr>
+                                            <td>MÓDULO SFP 1.25G 20KM BIDI LC DDM TX1310/RX1550NM B3524L-R20D</td>
+                                            <td>502000193</td>
+                                        </tr>
+                                        <tr>
+                                            <td>MÓDULO SFP 1.25G 20KM BIDI LC DDM TX1550/RX1310NM B5324L-R20D</td>
+                                            <td>502000214</td>
+                                        </tr>
+                                        <tr>
+                                            <td>MÓDULO SFP+ 10G BIDI LC 20KM 1270/1330</td>
+                                            <td>502000219</td>
+                                        </tr>
+                                        <tr>
+                                            <td>MÓDULO SFP+ 10G BIDI LC 20KM 1330/1270</td>
+                                            <td>502000220</td>
+                                        </tr>
                                     </tbody>
                                 </table>
                             </div>
-                            <p style="color:var(--text3);font-size:12px;">Usar sempre um módulo de cada comprimento de onda (ex.: TX1310/RX1550 numa ponta e TX1550/RX1310 na outra) — nunca o mesmo par nas duas extremidades.</p>
+                            <p style="color:var(--text3);font-size:12px;">Usar sempre um módulo de cada comprimento de
+                                onda (ex.: TX1310/RX1550 numa ponta e TX1550/RX1310 na outra) — nunca o mesmo par nas
+                                duas extremidades.</p>
                         </details>
                     </div>
 
@@ -1517,17 +1711,38 @@
                         <div class="section-divider">Caixa de Atendimento (GPON)</div>
                         <div class="table-responsive">
                             <table class="doc-table">
-                                <thead><tr><th>Plano</th><th>Equipamento</th></tr></thead>
+                                <thead>
+                                    <tr>
+                                        <th>Plano</th>
+                                        <th>Equipamento</th>
+                                    </tr>
+                                </thead>
                                 <tbody>
-                                    <tr><td>100–500 Mega</td><td>F601 + RB750G3 + AP(s) OMADA TPLINK<span class="obs-note">Máximo de 3 APs; se precisar de mais, abrir tarefa com TI</span></td></tr>
-                                    <tr><td>500–700 Mega</td><td>F601 + RB3011 + AP(s) OMADA TPLINK<span class="obs-note">Máximo de 3 APs; se precisar de mais, abrir tarefa com TI</span></td></tr>
-                                    <tr><td>1000 Mega</td><td>F601 + RB4011 + AP(s) OMADA TPLINK<span class="obs-note">Máximo de 3 APs; se precisar de mais, abrir tarefa com TI</span></td></tr>
+                                    <tr>
+                                        <td>100–500 Mega</td>
+                                        <td>F601 + RB750G3 + AP(s) OMADA TPLINK<span class="obs-note">Máximo de 3 APs;
+                                                se precisar de mais, abrir tarefa com TI</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>500–700 Mega</td>
+                                        <td>F601 + RB3011 + AP(s) OMADA TPLINK<span class="obs-note">Máximo de 3 APs; se
+                                                precisar de mais, abrir tarefa com TI</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>1000 Mega</td>
+                                        <td>F601 + RB4011 + AP(s) OMADA TPLINK<span class="obs-note">Máximo de 3 APs; se
+                                                precisar de mais, abrir tarefa com TI</span></td>
+                                    </tr>
                                 </tbody>
                             </table>
                         </div>
-                        <div class="form-card" style="border-color: rgba(245, 158, 11, 0.3); background: var(--amber-bg); margin-bottom: 0;">
-                            <p class="equip-alert">⚠ Ponto-a-Ponto (PTP): dependem de projeto da engenharia — consulte o protocolo e veja o projeto.</p>
-                            <p style="color:var(--text2);font-size:13px;margin-top:8px;">ⓘ Pode ser necessário conversor de mídia: <strong style="color:var(--text);">Conversor de Mídia MC220L Gigabit SFP — TP-Link</strong></p>
+                        <div class="form-card"
+                            style="border-color: rgba(245, 158, 11, 0.3); background: var(--amber-bg); margin-bottom: 0;">
+                            <p class="equip-alert">⚠ Ponto-a-Ponto (PTP): dependem de projeto da engenharia — consulte o
+                                protocolo e veja o projeto.</p>
+                            <p style="color:var(--text2);font-size:13px;margin-top:8px;">ⓘ Pode ser necessário conversor
+                                de mídia: <strong style="color:var(--text);">Conversor de Mídia MC220L Gigabit SFP —
+                                    TP-Link</strong></p>
                         </div>
                     </div>
 
@@ -1536,7 +1751,13 @@
                         <div class="section-divider">Caixa de Atendimento (GPON)</div>
                         <div class="table-responsive">
                             <table class="doc-table">
-                                <thead><tr><th>Plano</th><th>Equipamento</th><th>Mesh</th></tr></thead>
+                                <thead>
+                                    <tr>
+                                        <th>Plano</th>
+                                        <th>Equipamento</th>
+                                        <th>Mesh</th>
+                                    </tr>
+                                </thead>
                                 <tbody>
                                     <tr>
                                         <td>100–600 Mega</td>
@@ -1550,12 +1771,14 @@
                                     </tr>
                                     <tr>
                                         <td>600 Mega + telefonia</td>
-                                        <td>Tplink XC220-G3 + ATA Khomp<span class="obs-note">Para linha(s) fixa(s) Unifique</span></td>
+                                        <td>Tplink XC220-G3 + ATA Khomp<span class="obs-note">Para linha(s) fixa(s)
+                                                Unifique</span></td>
                                         <td>Tplink HC 220 – Wi-fi5</td>
                                     </tr>
                                     <tr>
                                         <td>600 Mega + 2 serviços Unifique</td>
-                                        <td>ZTE ONT F670L<span class="obs-note">Necessário para uso de portas LAN</span></td>
+                                        <td>ZTE ONT F670L<span class="obs-note">Necessário para uso de portas LAN</span>
+                                        </td>
                                         <td>ZTE H119A</td>
                                     </tr>
                                     <tr>
@@ -1571,9 +1794,13 @@
                                 </tbody>
                             </table>
                         </div>
-                        <div class="form-card" style="border-color: rgba(245, 158, 11, 0.3); background: var(--amber-bg); margin-bottom: 0;">
-                            <p class="equip-alert">⚠ Ponto-a-Ponto (PTP): dependem de projeto da engenharia — consulte o protocolo e veja o projeto.</p>
-                            <p style="color:var(--text2);font-size:13px;margin-top:8px;">ⓘ Pode ser necessário conversor de mídia: <strong style="color:var(--text);">Conversor de Mídia MC220L Gigabit SFP — TP-Link</strong></p>
+                        <div class="form-card"
+                            style="border-color: rgba(245, 158, 11, 0.3); background: var(--amber-bg); margin-bottom: 0;">
+                            <p class="equip-alert">⚠ Ponto-a-Ponto (PTP): dependem de projeto da engenharia — consulte o
+                                protocolo e veja o projeto.</p>
+                            <p style="color:var(--text2);font-size:13px;margin-top:8px;">ⓘ Pode ser necessário conversor
+                                de mídia: <strong style="color:var(--text);">Conversor de Mídia MC220L Gigabit SFP —
+                                    TP-Link</strong></p>
                         </div>
                     </div>
 
@@ -1602,15 +1829,19 @@
                         <summary>Como usar esta calculadora</summary>
                         <ul class="doc-list">
                             <li>Informe o <code>Endereço de Rede</code> (ex: <code>10.0.0.0</code>) e escolha a
-                                <code>Máscara de Sub-rede</code> correspondente na lista.</li>
+                                <code>Máscara de Sub-rede</code> correspondente na lista.
+                            </li>
                             <li>Para dividir a rede em sub-redes menores, preencha <strong>apenas um</strong> dos
                                 campos: <code>Nº de Sub-redes Desejado</code> ou
                                 <code>Hosts Necessários por Sub-rede</code>. Deixe os dois em branco se não quiser
-                                dividir a rede.</li>
+                                dividir a rede.
+                            </li>
                             <li>Clique em <strong>Calcular</strong> para ver o resumo da rede e a tabela
-                                <code>Detalhes da Sub-rede</code> com cada sub-rede gerada.</li>
+                                <code>Detalhes da Sub-rede</code> com cada sub-rede gerada.
+                            </li>
                             <li>Use <strong>Copiar</strong> para copiar o resultado como texto, ou
-                                <strong>Limpar</strong> para reiniciar os campos.</li>
+                                <strong>Limpar</strong> para reiniciar os campos.
+                            </li>
                         </ul>
                     </details>
 
@@ -1818,7 +2049,6 @@
                     </div>
                 </div>
             </div>
-
             <div class="page" id="page-relatorios">
                 <button class="back-btn" onclick="showPage('home', document.getElementById('nav-home'))">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
