@@ -66,6 +66,10 @@ function renderDetail() {
     const ul = el('ul'); for (const [id, name, dias, start, interval, end] of list) { const li = el('li'); const xm = dias === 'TS' && n % 7 === 0; const st = el('strong', name); if (xm) st.append(' ', el('span', '⇄ segunda extra', 'cal-chip cal-xtra')); li.append(st, el('small', start + '–' + end + (interval ? ' · Intervalo ' + interval : ' · Sem intervalo registrado'))); ul.append(li); } sec.append(el('h3', area + ' · ' + list.length), ul); $('crews').append(sec);
   }
 }
+const setAdding = on => { document.querySelector('.workspace').classList.toggle('adding', on); $('side-close').hidden = !on; };
+$('side-close').addEventListener('click', () => setAdding(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && ADMIN && !editing && !$('time-dialog').open) setAdding(false); });
+const sideBeside = () => matchMedia('(min-width: 981px)').matches;
 const monthFmt = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const dayMs = 86400000;
 const areaAbbr = ['F', 'P', 'G', 'D'];
@@ -96,12 +100,12 @@ function showMonth(m, keep = null) {
     if (people.length) { const box = el('span', '', 'cal-counts'); box.setAttribute('aria-hidden', 'true'); counts.forEach((v, k) => { if (!v || k === 1 || k === 2) return; const chip = el('span', '', 'cal-chip a' + k); chip.title = areas[k] + ': ' + v; chip.append(el('span', areaCell[k] + ' ', 'full-label'), el('span', areaAbbr[k] + ' ', 'mini-label'), document.createTextNode(String(v))); box.append(chip); }); b.append(box); }
     else if (!hol) b.append(el('span', 'Sem escala', 'mini'));
     { const xm = extraMonday(n, people); if (xm) { b.classList.add('has-xtra'); const label = el('span', '⇄ ' + (mobileOff[xm[0]] || xm[1]) + ' · segunda extra', 'cal-chip cal-xtra cell-off'); label.title = 'Segunda extra: ' + xm[1] + '\n(trabalha fora da escala padrão para compensar folga de sábado)'; b.append(label); } }
-    if (away.length) { b.classList.add('has-ferias'); const label = el('span', '☀ Férias: ' + away.length, 'cal-chip cal-fer cell-off'); label.title = 'Agentes de férias: ' + away.map(v => { const q = sheet.find(r => r[0] === v[0]); return q ? q[1] : v[0]; }).join(', '); b.append(label); }
+    if (away.length) { b.classList.add('has-ferias'); b.dataset.fer = Math.min(away.length, 5); b.title = 'Férias: ' + away.map(v => { const q = sheet.find(r => r[0] === v[0]); return q ? q[1] : v[0]; }).join(', '); b.setAttribute('aria-label', b.getAttribute('aria-label') + ', de férias: ' + away.length); }
     if (hol) { const label = el('span', '⚑ FERIADO', 'cal-chip cal-hol cell-off'); label.title = hol; b.append(label); }
     if (absent) { const label = el('span', mobileOff[absent] + ' · Folga', 'cal-chip cal-off cell-off'); label.title = 'Folga: ' + ((sheet.find(q => q[0] === absent) || [])[1] || shortOff[absent]); b.append(label); }
     if (gap) { const label = el('span', 'Fila 18h–19h', 'cal-chip cal-gap cell-off'); { const fila = people.filter(p => p[6] === 'Fila' || p[6] === 'Fila / Projeto').map(p => p[1]); label.title = 'Cobertura pendente na Fila das 18h às 19h' + (fila.length ? '\nNa Fila: ' + fila.join(', ') : '\nNinguém escalado na Fila'); } b.append(label); }
     if (solo) { const label = el('span', '⚑ Sábado: ' + people.length + (people.length === 1 ? ' agente' : ' agentes'), 'cal-chip cal-gap cell-off'); label.title = 'Sábado com menos de dois agentes na Fila' + (people.length ? '\nEscalado: ' + people.map(p => p[1]).join(', ') : '\nNinguém escalado'); b.append(label); }
-    b.addEventListener('click', ev => { clearDashHl(); selectDay(n); if (ADMIN && (gap || solo || hol)) { openAlert(n); return; } if (ADMIN) return; if (ev.target.closest('.cell-off')) { const t = document.querySelector('#crc-crews .cal-xtra') && ev.target.closest('.cal-xtra') ? document.querySelector('#crc-crews .cal-xtra').closest('li') : $('day'); requestAnimationFrame(() => t.scrollIntoView({ block: 'center' })); if (t.tagName === 'LI') { t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 1600); } } }); board.append(b);
+    b.addEventListener('click', ev => { clearDashHl(); selectDay(n); if (ADMIN) setAdding(!!(gap || solo || hol)); if (!sideBeside()) { openAlert(n); return; } if (ADMIN) return; if (ev.target.closest('.cell-off')) { const t = document.querySelector('#crc-crews .cal-xtra') && ev.target.closest('.cal-xtra') ? document.querySelector('#crc-crews .cal-xtra').closest('li') : $('day'); requestAnimationFrame(() => t.scrollIntoView({ block: 'center' })); if (t.tagName === 'LI') { t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 1600); } } }); board.append(b);
   }
   if (ADMIN) paintDashboard(tally, start, next);
   selectDay(keep !== null && keep >= Math.max(0, n0) && keep < n0 + total ? keep : Math.max(0, n0));
@@ -132,7 +136,6 @@ function paintDashboard(t, start, next) {
     { k: 'add', t: 'Reforços adicionados', ns: [...new Set(added.map(a => nOf(a.date)))], u: () => 'no mês', sub: v => v ? list(added.map(a => nOf(a.date)), n => ddmm(n)) : 'Nenhum ainda', cls: () => 'info', count: added.length },
     { k: 'hol', t: 'Feriados', ns: t.hol, u: v => unit(v, 'dia', 'dias'), sub: v => v ? list(t.hol, n => ddmm(n) + ' · ' + holName(n)) : 'Nenhum no mês', cls: () => 'hol' },
     { k: 'off', t: 'Folga de sábado', ns: t.off, u: v => unit(v, 'dia', 'dias'), sub: v => v ? list(t.off, n => ddmm(n) + ' · ' + (mobileOff[off(n)] || '')) : 'Nenhuma no mês', cls: () => 'off' },
-    { k: 'ferias', t: 'Agentes de férias', ns: t.ferias, count: vacations.filter(([, f, to]) => f.slice(0, 10) < iso1 && to.slice(0, 10) >= iso0).length, u: v => unit(v, 'dia', 'dias'), sub: v => { if (!v) return 'Ninguém de férias'; const short = x => x.slice(8, 10) + '/' + x.slice(5, 7); return vacations.filter(([, f, to]) => f.slice(0, 10) < iso1 && to.slice(0, 10) >= iso0).map(([id, f, to]) => { const p = sheet.find(q => q[0] === id); return (p ? p[1].toLocaleLowerCase("pt-BR").split(" ").map((w, i) => i && ["da", "das", "de", "do", "dos"].includes(w) ? w : firstUpper(w)).join(" ") : id) + ' (' + short(f) + ' a ' + short(to) + ')'; }).join('\n'); }, cls: () => 'fer' },
     { k: 'hx', t: 'Horas extras do mês', ns: [...new Set(added.map(a => nOf(a.date)))], count: fmtMin(added.reduce((s, a) => s + extraMin(a), 0)), u: () => 'no mês', sub: () => added.length ? hoursByPerson(added).map(p => p.name + ' · ' + fmtMin(p.min)).join('\n') : 'Nenhum reforço no mês', cls: () => 'info hx' },
   ];
   $('dash-title').textContent = 'Painel do admin · ' + monthFmt.format(start);
@@ -162,18 +165,44 @@ function clearDashHl() { if (!dashHl) return; dashHl = null; dashNs = []; highli
 function highlight(ns) { const on = new Set(ns.map(String)); const board = $('dates'); board.classList.toggle('has-hl', on.size > 0); for (const b of board.querySelectorAll('button[data-n]')) b.classList.toggle('hl', on.has(b.dataset.n)); }
 const normalizeName = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().replace(/\s+/g, ' ').toLocaleLowerCase('pt-BR');
 function availableAgents(n, away, people) { return sheet.filter(p => p[0] !== off(n) && !away.some(v => v[0] === p[0]) && !people.some(q => normalizeName(q[1]) === normalizeName(p[1]))); }
+let manualApplied = false;
 function syncTimeMode() {
   const manual = $('time-mode').value === 'manual';
+  if (!manual) manualApplied = false;
   $('template-field').hidden = manual; $('template').disabled = manual;
-  for (const label of $('reinforce').querySelectorAll('[data-manual-time]')) { label.hidden = !manual; label.querySelector('input').disabled = !manual; }
+  for (const input of ['start', 'end', 'break-start', 'break-end']) $(input).disabled = !manual;
+  paintTimeSummary();
 }
-$('time-mode').addEventListener('change', syncTimeMode);
+function paintTimeSummary() {
+  const on = $('time-mode').value === 'manual' && manualApplied;
+  $('time-summary').hidden = !on; if (on) $('time-summary-text').textContent = timeText();
+}
+function openTimeDialog() {
+  const dlg = $('time-dialog'); if (dlg.open) return;
+  $('td-sub').textContent = (agentName() || 'Agente') + ' · ' + firstUpper(namesFmt.format(d(selected)));
+  $('td-error').hidden = true; dlg.showModal(); $('start').focus();
+}
+function applyTimeDialog() {
+  const a = $('start').value, b = $('end').value, f = $('break-start').value, t = $('break-end').value;
+  const fail = m => { $('td-error').textContent = m; $('td-error').hidden = false; };
+  if (!a || !b) return fail('Informe o início e o fim do expediente.');
+  if (a >= b) return fail('O início precisa ser anterior ao fim.');
+  if (f || t) { if (!f || !t) return fail('Preencha o início e o fim do intervalo, ou deixe os dois em branco.'); if (f >= t || f < a || t > b || (f === a && t === b)) return fail('O intervalo precisa ficar dentro do expediente.'); }
+  manualApplied = true; $('time-dialog').close(); paintTimeSummary(); renderPreview();
+}
+$('td-apply').addEventListener('click', applyTimeDialog);
+$('td-cancel').addEventListener('click', () => $('time-dialog').close());
+$('time-edit').addEventListener('click', openTimeDialog);
+$('time-dialog').addEventListener('click', e => { if (e.target === $('time-dialog')) $('time-dialog').close(); });
+$('time-dialog').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); applyTimeDialog(); } });
+$('time-dialog').addEventListener('close', () => { if (!manualApplied) { $('time-mode').value = 'preset'; syncTimeMode(); renderPreview(); } });
+$('time-mode').addEventListener('change', () => { syncTimeMode(); if ($('time-mode').value === 'manual') openTimeDialog(); });
 function renderReinforcement(n) {
   const away = onVacation(n), people = crew(n, away), late = pendingCoverage(n, away), sat = needsSaturday(n, people), form = $('reinforce');
-  if (!editing) { form.reset(); syncTimeMode(); } form.hidden = !ADMIN || !(editing || isHol(n) || late || sat); $('submit').textContent = editing ? 'Salvar alteração' : 'Confirmar e adicionar à escala'; $('cancel').textContent = editing ? 'Cancelar edição' : 'Cancelar / ignorar alerta';
-  $('reinforce-info').textContent = fullFmt.format(d(n)) + ' · ' + (isHol(n) ? 'Feriado sem escala regular. Adicione os agentes que vão cobrir a Fila nesta data.' : late ? 'Reforço necessário na Fila das 18h às 19h. O horário precisa cobrir todo esse período.' : sat ? 'Reforço necessário para completar dois agentes na Fila.' : extras(n).length ? 'Cobertura regularizada com o reforço registrado.' : 'Sem alerta de cobertura. Selecione um dia com alerta no calendário.');
+  if (!editing) { form.reset(); syncTimeMode(); } const show = ADMIN && !!(editing || isHol(n) || late || sat); form.hidden = !show; $('admin').hidden = !show; if (ADMIN && !show) setAdding(false); $('submit').textContent = editing ? 'Salvar alteração' : 'Confirmar e adicionar à escala'; $('cancel').textContent = editing ? 'Cancelar edição' : 'Limpar';
+  $('reinforce-info').textContent = fullFmt.format(d(n)) + ' · ' + (isHol(n) ? 'Feriado sem escala regular. Adicione os agentes que vão cobrir a Fila nesta data.' : late ? 'Reforço necessário na Fila das 18h às 19h. O horário precisa cobrir todo esse período.' : sat ? 'Reforço necessário para completar dois agentes na Fila.' : extras(n).length ? 'Cobertura regularizada com o reforço registrado.' : 'Sem alerta de cobertura neste dia. Selecione um dia com alerta no calendário.');
   const list = availableAgents(n, away, people).map(p => p[1]).sort((x, y) => x.localeCompare(y, 'pt-BR')); const keep = $('agent-pick').value; const first = el('option', 'Escolha o agente'); first.value = ''; const other = el('option', 'Outro (digitar nome)…'); other.value = '__outro'; $('agent-pick').replaceChildren(first, ...list.map(nm => { const o = el('option', nm); o.value = nm; return o; }), other); if (editing) $('agent-pick').value = keep; $('agent-other').hidden = $('agent-pick').value !== '__outro'; $('agent').disabled = $('agent-other').hidden;
-  $('reinforce-eyebrow').textContent = (isHol(n) || late || sat) ? 'Validar alerta · ' + fullFmt.format(d(n)) : 'Reforço da Fila';
+  $('reinforce-eyebrow').textContent = (isHol(n) || late || sat) ? 'Validar alerta · ' + fullFmt.format(d(n)) : 'Reforço · ' + fullFmt.format(d(n));
   renderPreview();
   if (late && !editing) { $('start').value = '18:00'; $('end').value = '19:00'; }
 }
@@ -191,10 +220,10 @@ function renderAdminList() {
 }
 const monthOf = iso => (Number(iso.slice(0, 4)) - 2026) * 12 + Number(iso.slice(5, 7)) - 12;
 function startEdit(a) {
-  editing = a.id; const n = nOf(a.date); showMonth(monthOf(a.date), n);
-  $('time-mode').value = 'manual'; syncTimeMode(); { const pick = $('agent-pick'); if (![...pick.options].some(o => o.value === a.name)) { const o = el('option', a.name); o.value = a.name; pick.insertBefore(o, pick.lastChild); } pick.value = a.name; $('agent-other').hidden = true; $('agent').disabled = true; }
+  editing = a.id; const n = nOf(a.date); showMonth(monthOf(a.date), n); setAdding(true);
+  $('time-mode').value = 'manual'; manualApplied = true; syncTimeMode(); { const pick = $('agent-pick'); if (![...pick.options].some(o => o.value === a.name)) { const o = el('option', a.name); o.value = a.name; pick.insertBefore(o, pick.lastChild); } pick.value = a.name; $('agent-other').hidden = true; $('agent').disabled = true; }
   $('start').value = a.start; $('end').value = a.end; $('break-start').value = a.from || ''; $('break-end').value = a.to || '';
-  $('reinforce-status').textContent = 'Editando reforço de ' + a.name + '.'; $('admin').scrollIntoView({ behavior: 'smooth' });
+  $('reinforce-status').textContent = 'Editando reforço de ' + a.name + '.'; $('side').scrollIntoView({ behavior: 'smooth', block: sideBeside() ? 'nearest' : 'start' });
 }
 async function removeReinforcement(a) {
   if (!confirm('Remover o reforço de ' + a.name + ' em ' + fullFmt.format(new Date(a.date + 'T00:00:00Z')) + '?')) return;
@@ -203,7 +232,7 @@ async function removeReinforcement(a) {
 async function refreshReinforcement(n, message) {
   await loadReinforcements(); showMonth(month, n); renderAdminList(); $('reinforce-status').textContent = message;
 }
-$('cancel').addEventListener('click', () => { editing = null; $('reinforce').reset(); syncTimeMode(); showMonth(month, selected); $('reinforce-status').textContent = ''; window.scrollTo({ top: $('period').closest('section').offsetTop, behavior: 'smooth' }); });
+$('cancel').addEventListener('click', () => { editing = null; $('reinforce').reset(); syncTimeMode(); showMonth(month, selected); $('reinforce-status').textContent = ''; });
 $('reinforce').addEventListener('submit', async event => {
   event.preventDefault(); const n = selected, away = onVacation(n), people = crew(n, away), late = pendingCoverage(n, away);
   if (!editing && !isHol(n) && !late && !needsSaturday(n, people)) return;
@@ -212,6 +241,7 @@ $('reinforce').addEventListener('submit', async event => {
   const [code, start, from, to, end] = manual ? ['', $('start').value, $('break-start').value, $('break-end').value, $('end').value] : $('template').value.split('|');
   const fail = message => { $('reinforce-status').textContent = message; };
   if (!key) return fail('Informe o nome do agente.');
+  if (manual && (!start || !end || !manualApplied)) { openTimeDialog(); return fail('Defina o horário diferente.'); }
   if (!start || !end || start >= end) return fail('Informe um horário de início anterior ao fim.');
   if ((from || to) && (!from || !to || from >= to || from < start || to > end || (from === start && to === end))) return fail('Informe um intervalo válido dentro do horário.');
   if (late && !coversLate(start, end, from, to)) return fail('O agente precisa cobrir das 18h às 19h sem intervalo nesse período.');
@@ -225,7 +255,7 @@ $('reinforce').addEventListener('submit', async event => {
   } catch (e) { fail(e.message); }
 });
 // Validar alerta (admin): o formulário fica logo abaixo do calendário.
-function openAlert(n) { $('reinforce-status').textContent = ''; requestAnimationFrame(() => $('admin').scrollIntoView({ behavior: 'smooth', block: 'start' })); }
+function openAlert(n) { $('reinforce-status').textContent = ''; requestAnimationFrame(() => $('side').scrollIntoView({ behavior: 'smooth', block: 'start' })); }
 // Pré-visualização do reforço antes de confirmar.
 function agentName() { return ($('agent-pick').value === '__outro' ? $('agent').value : $('agent-pick').value).trim().replace(/\s+/g, ' '); }
 function timeText() {
@@ -241,6 +271,7 @@ function renderPreview() {
     if (isHol(n)) eff = '✓ Com este reforço o feriado fica com ' + (people.length + 1) + (people.length + 1 === 1 ? ' agente' : ' agentes') + ' na Fila.';
     else if (sat) eff = (people.length + 1 >= 2 ? '✓ Com este reforço o sábado fica com ' : 'Com este reforço o sábado fica com ') + (people.length + 1) + ' de 2 agentes na Fila.';
     else if (late) eff = '✓ Com este reforço a Fila fica coberta das 18h às 19h (se o horário cobrir todo o período).';
+    else eff = '✓ ' + name + ' será adicionado à Fila neste dia (' + (people.length + 1) + (people.length + 1 === 1 ? ' pessoa escalada' : ' pessoas escaladas') + ').';
   }
   $('pv-effect').textContent = eff; $('pv-effect').hidden = !eff;
 }
@@ -300,7 +331,7 @@ $('logout').addEventListener('click', () => { localStorage.removeItem(TOKEN_KEY)
     const me = await api('GET', 'me');
     { const tab = document.querySelector('.crc-tabs a[aria-current]'); if (tab) tab.href = 'admin'; }
     $('admin-tag').hidden = false; $('login-link').hidden = true; $('who').hidden = false; $('who').textContent = me.user; $('logout').hidden = false;
-    $('admin').hidden = false; $('admin-list').hidden = false; $('vac-admin').hidden = false; $('admin').after($('day-card')); $('dash').hidden = false; document.title = 'CRC Escalas · Gestão';
+    $('admin').hidden = false; $('admin-list').hidden = false; $('vac-admin').hidden = false; $('dash').hidden = false; document.title = 'CRC Escalas · Gestão';
     setTimeout(() => { localStorage.removeItem(TOKEN_KEY); location.href = BASE + 'login?expirou=1'; }, Math.max(0, me.exp * 1000 - Date.now()));
   }
   await loadEscala(); await loadReinforcements(); showMonth(0); if (ADMIN) { await loadVacations(); renderAdminList(); renderVacations(); }
