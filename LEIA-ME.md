@@ -5,7 +5,7 @@ O mesmo `compose.yml` roda em dois lugares, sempre com os três serviços juntos
 | Onde | Pasta | Endereço |
 |---|---|---|
 | Local (teste) | `srv-local/` | http://localhost:8080/ |
-| VM `crc-teste` (no ar) | `~/crc` (clone do repositório, branch `main`) | porta 80 |
+| VM `crc-teste` (no ar) | `~/crc` (clone do repositório, branch `homolog`) | porta 80 |
 
 Fluxo: altere e teste no local, faça o commit e envie ao repositório; depois atualize a VM (veja **VM** abaixo).
 
