@@ -78,9 +78,15 @@ Calculadora de sub-redes IPv4, inspirada na ferramenta do site24x7:
 ### 📄 Relatórios de Entrega
 Gera o relatório de entrega de um circuito a partir de um **modelo**: Dedicado, Interconexão, Banda Larga e modelos específicos de clientes.
 - Primeiro escolha o modelo; só então os campos aparecem.
-- Dois modos de preenchimento: **à mão**, ou **colando do Assyst** ("Copiar Relatório Entrega"; também aceita arquivo `.txt`), que já sugere o modelo e preenche os campos.
-- A pré-visualização é editável, e um alerta lista os campos em branco ou inválidos (IPv4, MAC) antes do envio.
-- **Copiar relatório** (com formatação, para colar em e-mail ou Word) e **Salvar em .txt** (`relatorio-entrega-<protocolo>.txt`).
+- Dois modos de preenchimento: **à mão**, ou **colando do Assyst** ("Copiar Relatório Entrega"; também aceita arquivo `.txt`, colar com Ctrl+V, botão **Colar e formatar** ou arrastar o arquivo). A importação sugere o modelo, preenche os campos e marca os que faltam. Na Interconexão reconhece também Concentrador, Interface Unifique, Endereço da Filial e as duas Vlan (a primeira é do concentrador, a segunda da filial).
+- **Pré-visualização ao vivo**: atualiza a cada alteração, sem botão de gerar. Em telas largas fica fixa à direita do formulário; em telas estreitas, abaixo dele. Todas as seções mostram o título, e o nome do modelo vai no título do relatório.
+- **Avisos** no próprio campo e na lista de pendências: campo em branco, IPv4, máscara, GW (diferente do IP e na mesma rede), VLAN (1 a 4094 ou N/A), protocolo e código do circuito (só números), MAC e SN igual ao MAC. Os avisos não bloqueiam copiar nem salvar.
+- **Ajustar texto** libera a edição do documento e pausa a atualização pelos campos; **Descartar ajustes** volta a sincronizar. As edições só se perdem nesse clique, ao limpar, ao trocar de modelo ou ao importar.
+- Na Interconexão, a Vlan da filial copia a do concentrador até ser editada à mão.
+- Modelo Ailos: os links podem ser renomeados e marcados para entrar ou não no relatório.
+- **Copiar relatório** (com formatação, para colar em e-mail ou Word), **Salvar em .txt** (`relatorio-entrega-<protocolo>.txt`) e **Imprimir / PDF** (imprime só o documento).
+- Modelo **Sicoob – Pedido concluído (e-mail)**: gera PARA, ASSUNTO e o corpo do e-mail a partir de poucos dados do pedido.
+- Recursos opcionais de um modelo: `derivado` (campo calculado a partir de outros, sem caixa no formulário), `soEntrada` (seção só para digitar, fora do relatório), `ocultarTitulo` (esconde o título da seção no relatório) e `copia` (repete outro campo até ser editado).
 - Para criar um modelo novo, acrescente um item em `MODELOS` no `relatorios.js`. Nada é salvo no navegador (há senha de PPPoE no formulário); use só dados fictícios nos exemplos.
 
 ## Todas as ferramentas oferecem
