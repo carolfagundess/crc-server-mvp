@@ -3,6 +3,15 @@
 //
 // - Cada modelo é só uma lista de seções e campos (veja MODELOS).
 //   Para criar um modelo novo, acrescente um item em MODELOS.
+// - Recursos opcionais do motor, usados por exemplo no modelo "Sicoob – Pedido concluído":
+//     derivado: f => texto   campo calculado a partir de outros (f("id")); não vira caixa no formulário
+//     soEntrada: true        seção só para digitar dados; não aparece no relatório
+//     ocultarTitulo: true    esconde o título da seção no relatório (por padrão todas mostram)
+// - Conferências de um campo (avisam no próprio campo e na lista de pendências, mas nunca
+//   bloqueiam copiar ou salvar): ip, mac, mascara, vlan (1 a 4094 ou N/A), num (só números).
+//   Também há conferências entre campos: GW × IP × máscara (ids "ip", "gw", "mask") e SN × MAC.
+// - copia: "idDoOutroCampo"   o campo repete o valor de outro até ser editado à mão.
+// - A pré-visualização é ao vivo; "Ajustar texto" pausa a atualização para editar o texto à mão.
 // - Os exemplos são fictícios de propósito: não coloque dados reais de clientes aqui.
 // - Nada é salvo no navegador (há senha de PPPoE no formulário).
 //
@@ -41,6 +50,10 @@ const ROTULOS = {
   equipamento: "equipamento",
   sn: "sn",
   mac: "mac",
+  concentrador: "concentrador",
+  "interface unifique": "ifUnifique",
+  "endereco da filial": "endereco",
+  // "Vlan" aparece à parte em lerTxt (pode vir duas vezes na Interconexão).
 };
 
 // Modelos de relatório: cada um é uma lista de seções, e cada seção uma lista de campos.
@@ -54,7 +67,7 @@ const MODELOS = {
         campos: [
           novoCampo("concentrador", "Concentrador"),
           novoCampo("ifUnifique", "Interface Unifique", { ex: "Ether6" }),
-          novoCampo("vlanConc", "Vlan", { valor: "N/A" }),
+          novoCampo("vlanConc", "Vlan", { valor: "N/A", vlan: true }),
         ],
       },
       {
@@ -62,7 +75,7 @@ const MODELOS = {
         campos: [
           ...local({ rotulo: "Endereço da Filial" }).campos,
           novoCampo("interface", "Interface", { ex: "Ether5" }),
-          novoCampo("vlan", "Vlan", { valor: "N/A" }),
+          novoCampo("vlan", "Vlan", { valor: "N/A", vlan: true, copia: "vlanConc" }),
         ],
       },
     ],
@@ -73,7 +86,7 @@ const MODELOS = {
       {
         titulo: "Dados do cliente",
         campos: [
-          novoCampo("protocolo", "Protocolo"),
+          novoCampo("protocolo", "Protocolo", { num: true }),
           novoCampo("pac", "PAC"),
           novoCampo("endereco", "Endereço", { largo: true }),
         ],
@@ -93,7 +106,7 @@ const MODELOS = {
           novoCampo("ipf", "IPF", { ip: true }),
           novoCampo("pppoe", "PPPoE"),
           novoCampo("senha", "Senha"),
-          novoCampo("vlan", "Vlan"),
+          novoCampo("vlan", "Vlan", { vlan: true }),
         ],
       },
       local({ mac: false }),
@@ -108,7 +121,7 @@ const MODELOS = {
         campos: [
           novoCampo("ip", "IP", { ip: true }),
           novoCampo("gw", "GW", { ip: true }),
-          novoCampo("mask", "MASK", { valor: "255.255.255.252" }),
+          novoCampo("mask", "MASK", { valor: "255.255.255.252", mascara: true }),
         ],
       },
       {
@@ -130,6 +143,82 @@ const MODELOS = {
       local(),
     ],
   },
+  sicoobPedido: {
+    nome: "Sicoob – Dedicado (e-mail)",
+    secoes: [
+      {
+        titulo: "Dados do pedido",
+        soEntrada: true,
+        campos: [
+          novoCampo("pedido", "Número do pedido"),
+          novoCampo("coop", "Cooperativa"),
+          novoCampo("pa", "Número do PA"),
+          novoCampo("logradouro", "Endereço completo", { largo: true }),
+          novoCampo("cidade", "Cidade"),
+          novoCampo("uf", "UF", { maiusculo: true }),
+          novoCampo("cep", "CEP"),
+        ],
+      },
+      {
+        titulo: "E-mail",
+        ocultarTitulo: true,
+        campos: [
+          novoCampo("para", "PARA", { valor: "dctelecom@sicoob.com.br" }),
+          novoCampo("assunto", "ASSUNTO", {
+            derivado: f =>
+              `PEDIDO INTERNET CONCLUÍDO - Unifique - Pedido: ${f("pedido")} – Coop ${f("coop")}-${f("pa")} - ${f("cidade")} / ${f("uf")}`,
+          }),
+        ],
+      },
+      {
+        titulo: "Dados da entrega",
+        ocultarTitulo: true,
+        campos: [
+          novoCampo("entrega", "Data da entrega", { tipo: "date", hoje: true }),
+          novoCampo("pedidoLinha", "Pedido", { derivado: f => f("pedido") }),
+          novoCampo("coopLinha", "Cooperativa", { derivado: f => `${f("coop")}-${f("pa")}` }),
+          novoCampo("enderecoLinha", "Endereço", {
+            derivado: f => `${f("logradouro")} - ${f("cidade")} / ${f("uf")} - CEP ${f("cep")}`,
+          }),
+          novoCampo("servico", "Serviço", { valor: "Novo Circuito" }),
+          novoCampo("operadora", "Operadora", { valor: "Unifique" }),
+          novoCampo("tipoCircuito", "Tipo de circuito", { valor: "Dedicado" }),
+        ],
+      },
+      {
+        titulo: "Informações do Equipamento",
+        campos: [
+          novoCampo("modeloRoteador", "Modelo Roteador", { valor: "FortiGate-40F" }),
+          novoCampo("portaLan", "Porta Lan", { valor: "lan1, lan2, lan3" }),
+        ],
+      },
+      {
+        titulo: "Informações do circuito",
+        campos: [
+          novoCampo("circuito", "Designação"),
+          novoCampo("velocidade", "Velocidade", { ex: "100 Mbps" }),
+        ],
+      },
+      {
+        titulo: "Dados de Endereçamento IP Lan",
+        campos: [
+          novoCampo("gwLan", "Gateway", { ip: true }),
+          novoCampo("ipIni", "Início IP Lan Válido", { ip: true }),
+          novoCampo("ipFim", "Fim IP Lan Valido", { ip: true }),
+          novoCampo("maskLan", "Máscara", { mascara: true }),
+          novoCampo("dns1", "DNS Primário", { valor: "189.45.192.3", ip: true }),
+          novoCampo("dns2", "DNS Secundário", { valor: "177.200.200.20", ip: true }),
+        ],
+      },
+      {
+        titulo: "Dados de Endereçamento IP Wan",
+        campos: [
+          novoCampo("ipWan", "IP CPE Wan", { ip: true }),
+          novoCampo("maskWan", "Máscara", { valor: "255.255.255.254", mascara: true }),
+        ],
+      },
+    ],
+  },
   bandaLarga: {
     nome: "Banda Larga (padrão)",
     secoes: [
@@ -139,7 +228,7 @@ const MODELOS = {
         campos: [
           novoCampo("ips", "IPs", { valor: "192.168.2.100-192.168.2.200" }),
           novoCampo("gw", "GW", { valor: "192.168.2.1", ip: true }),
-          novoCampo("mask", "MASK", { valor: "255.255.255.0" }),
+          novoCampo("mask", "MASK", { valor: "255.255.255.0", mascara: true }),
         ],
       },
       local(),
@@ -154,7 +243,7 @@ const MODELOS = {
         campos: [
           novoCampo("ip", "IP", { ip: true }),
           novoCampo("gw", "GW", { ip: true }),
-          novoCampo("mask", "Mask", { valor: "255.255.255.252" }),
+          novoCampo("mask", "Mask", { valor: "255.255.255.252", mascara: true }),
           novoCampo("dns", "DNS", { valor: "189.45.192.3 / 177.200.200.20" }),
           novoCampo("interface", "Interface", { valor: "Eth5" }),
         ],
@@ -173,6 +262,9 @@ let caixa;
 // No modo "arquivo", o formulário só aparece depois da importação.
 let importado = false;
 
+// true enquanto o texto da pré-visualização está sendo ajustado à mão (botão "Ajustar texto").
+let ajustando = false;
+
 // ---------------------------------------------------------------------
 // 2. FUNÇÕES DOS MODELOS
 // ---------------------------------------------------------------------
@@ -184,7 +276,8 @@ function hojeISO() {
   return `${d.getFullYear()}-${dois(d.getMonth() + 1)}-${dois(d.getDate())}`;
 }
 
-// Cria um campo do formulário. `extra` pode ter: valor, ex, tipo, largo, ip, mac, maiusculo, frase, hoje (data de hoje como valor inicial).
+// Cria um campo do formulário. `extra` pode ter: valor, ex, tipo, largo, maiusculo, frase, hoje (data de hoje como valor inicial),
+// conferências (ip, mac, mascara, vlan, num), copia e derivado.
 function novoCampo(id, rotulo, extra = {}) {
   return { id, rotulo, ...extra };
 }
@@ -194,9 +287,9 @@ function cabecalho({ nome = "", tipoAcesso }) {
   return {
     titulo: "Dados do cliente",
     campos: [
-      novoCampo("protocolo", "Protocolo"),
+      novoCampo("protocolo", "Protocolo", { num: true }),
       novoCampo("nome", "Nome do cliente", { valor: nome }),
-      novoCampo("circuito", "Designação/Código do Circuito"),
+      novoCampo("circuito", "Designação/Código do Circuito", { num: true }),
       novoCampo("ativacao", "Data de ativação", { tipo: "date", hoje: true }),
       novoCampo("plano", "Plano", { ex: "Uni Dedicado 100 Mega" }),
       novoCampo("tecnologia", "Tecnologia", { valor: "GPON" }),
@@ -233,7 +326,7 @@ function linkAilos(prefixo, titulo, rede, rotuloIp) {
       novoCampo(prefixo + "dmz", "DMZ", { valor: `192.168.${rede}.2` }),
       novoCampo(prefixo + "dns", "DNS", { valor: DNS }),
       novoCampo(prefixo + "if", "Interface", { ex: "ether3" }),
-      novoCampo(prefixo + "circ", "Código do Circuito"),
+      novoCampo(prefixo + "circ", "Código do Circuito", { num: true }),
     ],
   };
 }
@@ -255,24 +348,73 @@ function formatar(campo, bruto) {
   return v;
 }
 
+// IPv4 → número de 32 bits (para comparar redes).
+function ipParaNumero(ip) {
+  return ip.split(".").reduce((a, o) => a * 256 + Number(o), 0) >>> 0;
+}
+
+// Máscara válida: IPv4 formado por 1s seguidos de 0s (e não 0.0.0.0).
+function mascaraValida(v) {
+  if (!IPV4.test(v)) return false;
+  const n = ipParaNumero(v);
+  return n !== 0 && /^1*0*$/.test(n.toString(2).padStart(32, "0"));
+}
+
+// Confere um campo preenchido (já formatado). Devolve o aviso, que completa a frase
+// "<campo> <aviso>", ou "" se estiver tudo certo. `fmt` tem os valores formatados de todos os campos.
+function conferir(campo, v, fmt) {
+  if (campo.mascara) {
+    if (!mascaraValida(v)) return "não é uma máscara válida";
+  } else if (campo.ip && !IPV4.test(v)) return "não parece um IPv4 válido";
+  if (campo.mac && !/^([0-9A-F]{2}:){5}[0-9A-F]{2}$/.test(v)) return "incompleto ou inválido";
+  if (campo.vlan && v.toUpperCase() !== "N/A" && !(/^\d+$/.test(v) && +v >= 1 && +v <= 4094))
+    return "deve ser de 1 a 4094 ou N/A";
+  if (campo.num && !/^\d+$/.test(v)) return "deve ter só números";
+  // Entre campos (só nos modelos que usam estes ids)
+  if (campo.id === "sn" && fmt.mac && v.replace(/\W/g, "") === fmt.mac.replace(/\W/g, ""))
+    return "está igual ao MAC, confira a etiqueta";
+  if (campo.id === "gw" && IPV4.test(v) && IPV4.test(fmt.ip || "") && mascaraValida(fmt.mask || "")) {
+    if (v === fmt.ip) return "está igual ao IP";
+    const m = ipParaNumero(fmt.mask);
+    if ((ipParaNumero(v) & m) >>> 0 !== (ipParaNumero(fmt.ip) & m) >>> 0)
+      return "está fora da rede do IP com essa máscara";
+  }
+  return "";
+}
+
 /**
- * gerar(modelo, valores, opcoes) → { secoes: [{titulo, linhas:[{rotulo, valor}]}], pendencias: [] }
+ * gerar(modelo, valores, opcoes) → { secoes, pendencias, avisos }
+ *   secoes: [{titulo, mostrarTitulo, linhas:[{rotulo, valor}]}]
+ *   pendencias: lista de textos (campo em branco ou com aviso)
+ *   avisos: { idDoCampo: texto } para marcar o campo na tela; texto "" = campo em branco
  * valores: { idDoCampo: texto }; opcoes: { incluir: {prefixo: bool}, titulos: {prefixo: texto} }
  */
 function gerar(modelo, valores, { incluir = {}, titulos = {} } = {}) {
   const pendencias = [];
+  const avisos = {};
+  // Valor formatado de cada campo de entrada, para as conferências e para os campos derivados.
+  const fmt = {};
+  for (const s of modelo.secoes)
+    for (const c of s.campos) if (!c.derivado) fmt[c.id] = formatar(c, valores[c.id]);
+  // f(id): valor formatado do campo `id`, ou "XXX" se estiver em branco (usado pelos campos derivados).
+  const f = id => fmt[id] || "XXX";
   const secoes = modelo.secoes
     .filter(s => !s.opcional || incluir[s.opcional] !== false)
     .map(s => {
       const titulo = (s.opcional && titulos[s.opcional]?.trim()) || s.titulo;
       const linhas = s.campos.map(campo => {
-        const valor = formatar(campo, valores[campo.id]);
+        // Campo derivado: calculado a partir de outros; as pendências já saem dos campos de entrada.
+        if (campo.derivado) return { rotulo: campo.rotulo, valor: campo.derivado(f) };
+        const valor = fmt[campo.id];
         const onde = s.opcional ? `${titulo}: ${campo.rotulo}` : campo.rotulo;
-        if (!valor) pendencias.push(`${onde} em branco`);
-        else if (campo.ip && !IPV4.test(valor))
-          pendencias.push(`${onde} não parece um IPv4 válido`);
-        else if (campo.mac && !/^([0-9A-F]{2}:){5}[0-9A-F]{2}$/.test(valor))
-          pendencias.push(`${onde} incompleto ou inválido`);
+        const aviso = valor ? conferir(campo, valor, fmt) : "";
+        if (!valor) {
+          pendencias.push(`${onde} em branco`);
+          avisos[campo.id] = "";
+        } else if (aviso) {
+          pendencias.push(`${onde} ${aviso}`);
+          avisos[campo.id] = aviso;
+        }
         const final = valor || "XXX";
         return campo.frase
           ? { rotulo: "", valor: campo.frase(final) }
@@ -280,11 +422,13 @@ function gerar(modelo, valores, { incluir = {}, titulos = {} } = {}) {
       });
       return {
         titulo,
-        mostrarTitulo: Boolean(s.opcional) || s.titulo === "IPv4" || s.titulo === "IPv6",
+        mostrarTitulo: !s.ocultarTitulo,
+        soEntrada: Boolean(s.soEntrada),
         linhas,
       };
     });
-  return { secoes, pendencias };
+  // Seções "só entrada" servem para digitar dados e não aparecem no relatório.
+  return { secoes: secoes.filter(s => !s.soEntrada), pendencias, avisos };
 }
 
 // Tira acentos e deixa em minúsculas, para comparar textos.
@@ -297,14 +441,20 @@ function semAcento(s) {
 }
 
 // Lê o TXT do Assyst ("Rótulo: valor" por linha) e devolve { idDoCampo: valor }.
+// Os "Vlan" vêm em dados.vlans, na ordem em que aparecem (na Interconexão: concentrador, filial).
 function lerTxt(texto) {
   const dados = {};
+  const vlans = [];
   for (const linha of texto.split(/\r?\n/)) {
     const m = linha.match(/^([^:]+):(.*)$/);
-    const id = m && ROTULOS[semAcento(m[1])];
-    const valor = m ? m[2].trim() : "";
-    if (id && valor && !/^_+$/.test(valor)) dados[id] = valor;
+    if (!m) continue;
+    const rotulo = semAcento(m[1]);
+    const valor = m[2].trim();
+    if (!valor || /^_+$/.test(valor)) continue;
+    if (rotulo === "vlan") vlans.push(valor);
+    else if (ROTULOS[rotulo]) dados[ROTULOS[rotulo]] = valor;
   }
+  if (vlans.length) dados.vlans = vlans;
   return dados;
 }
 
@@ -340,11 +490,12 @@ function el(tag, props = {}, ...filhos) {
 // Monta o formulário do modelo escolhido.
 function montarFormulario() {
   const modelo = MODELOS[$("rel-modelo").value];
-  $("rel-saida").hidden = true;
+  destravar(); // trocar de modelo, limpar ou importar descarta os ajustes feitos à mão
   if (!modelo) {
     // Nenhum modelo escolhido: sem campos até o usuário escolher
     $("rel-campos").replaceChildren();
     atualizarVisibilidade();
+    atualizarPrevia();
     return;
   }
   // Cards das seções opcionais (links), para o seletor do topo mostrar/esconder cada um
@@ -353,7 +504,7 @@ function montarFormulario() {
     const grade = el(
       "div",
       { className: "grid-2" },
-      ...secao.campos.map(campo => {
+      ...secao.campos.filter(campo => !campo.derivado).map(campo => {
         const input = el("input", {
           type: campo.tipo || "text",
           id: "rel-f-" + campo.id,
@@ -365,8 +516,12 @@ function montarFormulario() {
         const caixaCampo = el(
           "div",
           { className: "campo" },
-          el("label", { textContent: campo.rotulo, htmlFor: input.id }),
+          el("label", {
+            textContent: campo.rotulo + (campo.copia ? " (copia a do concentrador)" : ""),
+            htmlFor: input.id,
+          }),
           input,
+          el("div", { className: "rel-aviso" }), // aviso do campo (preenchido em atualizarPrevia)
         );
         if (campo.largo) caixaCampo.style.gridColumn = "1 / -1";
         return caixaCampo;
@@ -399,6 +554,7 @@ function montarFormulario() {
     ...cartoes,
   );
   atualizarVisibilidade();
+  atualizarPrevia();
 }
 
 // Card do topo: o usuário marca quais links entram no relatório (todos marcados por padrão).
@@ -420,44 +576,85 @@ function montarSelecaoDeLinks(links, cartoes) {
   );
 }
 
-// Lê o formulário, gera o relatório e mostra a pré-visualização.
-function gerarRelatorio() {
-  if (!MODELOS[$("rel-modelo").value]) return; // nenhum modelo escolhido
+// Campos do modelo escolhido, numa lista só.
+function camposDoModelo() {
+  return (MODELOS[$("rel-modelo").value]?.secoes ?? []).flatMap(s => s.campos);
+}
+
+// Campo com `copia`: repete o valor do outro campo até ser editado à mão.
+function sincronizarCopias(input) {
+  const todos = camposDoModelo();
+  const campo = todos.find(c => c.id === input.dataset.campo);
+  if (!campo) return; // não é um campo do formulário (marca de link, nome do link)
+  if (campo.copia) input.dataset.proprio = "1";
+  for (const outro of todos) {
+    const destino = outro.copia === campo.id && $("rel-f-" + outro.id);
+    if (destino && !destino.dataset.proprio) destino.value = input.value;
+  }
+}
+
+// Mostra, em cada campo, o aviso (ou só a marca, se estiver em branco).
+function marcarAvisos(avisos) {
+  for (const input of $("rel-campos").querySelectorAll("[data-campo]")) {
+    const caixaCampo = input.closest(".campo");
+    const id = input.dataset.campo;
+    caixaCampo.classList.toggle("rel-alerta", id in avisos);
+    caixaCampo.querySelector(".rel-aviso").textContent = avisos[id] || "";
+  }
+}
+
+// Lê o formulário e atualiza a pré-visualização, as pendências e os avisos dos campos.
+// Chamada a cada alteração. Com "Ajustar texto" ligado, o texto não é refeito (não perde edições).
+function atualizarPrevia() {
+  const modelo = MODELOS[$("rel-modelo").value];
+  const doc = $("rel-documento");
+  for (const id of ["rel-copiar", "rel-salvar-txt", "rel-imprimir", "rel-ajustar"])
+    $(id).disabled = !modelo;
+  $("rel-copiado").textContent = "";
+  if (!modelo) {
+    doc.replaceChildren(el("p", { textContent: "Escolha o modelo para começar." }));
+    $("rel-status").textContent = "";
+    $("rel-pendencias").hidden = true;
+    return;
+  }
+
   const form = $("rel-campos");
   const coletar = (seletor, chave, prop) =>
     Object.fromEntries(
       [...form.querySelectorAll(seletor)].map(i => [i.dataset[chave], i[prop]]),
     );
-  const modelo = MODELOS[$("rel-modelo").value];
-  const { secoes, pendencias } = gerar(modelo, coletar("[data-campo]", "campo", "value"), {
+  const { secoes, pendencias, avisos } = gerar(modelo, coletar("[data-campo]", "campo", "value"), {
     incluir: coletar("[data-incluir]", "incluir", "checked"),
     titulos: coletar("[data-titulo]", "titulo", "value"),
   });
+  marcarAvisos(avisos);
 
-  const doc = $("rel-documento");
-  doc.replaceChildren(
-    el("h3", { textContent: "Relatório de Entrega" }),
-    ...secoes.map(s => {
-      const bloco = el("section");
-      if (s.mostrarTitulo) bloco.append(el("p", {}, el("strong", { textContent: s.titulo })));
-      bloco.append(
-        ...s.linhas.map(l =>
-          el(
-            "div",
-            {},
-            ...(l.rotulo ? [el("strong", { textContent: l.rotulo + ": " })] : []),
-            l.valor,
+  if (!ajustando) {
+    doc.replaceChildren(
+      el("h3", { textContent: `Relatório de Entrega — ${modelo.nome}` }),
+      ...secoes.map(s => {
+        const bloco = el("section");
+        if (s.mostrarTitulo) bloco.append(el("p", {}, el("strong", { textContent: s.titulo })));
+        bloco.append(
+          ...s.linhas.map(l =>
+            el(
+              "div",
+              {},
+              ...(l.rotulo ? [el("strong", { textContent: l.rotulo + ": " })] : []),
+              l.valor,
+            ),
           ),
-        ),
-      );
-      return bloco;
-    }),
-  );
+        );
+        return bloco;
+      }),
+    );
+  }
 
   // Alerta de pendências: título com a quantidade e uma lista, um item por linha
-  $("rel-pendencias").hidden = !pendencias.length;
+  const mostrarPendencias = !ajustando && pendencias.length > 0;
+  $("rel-pendencias").hidden = !mostrarPendencias;
   $("rel-pendencias").replaceChildren(
-    ...(pendencias.length
+    ...(mostrarPendencias
       ? [
           el("strong", {
             textContent: `⚠ Confira antes de enviar (${pendencias.length} ${pendencias.length === 1 ? "pendência" : "pendências"})`,
@@ -466,9 +663,50 @@ function gerarRelatorio() {
         ]
       : []),
   );
-  $("rel-copiado").textContent = "";
-  $("rel-saida").hidden = false;
-  $("rel-saida").scrollIntoView({ behavior: "smooth", block: "start" });
+  $("rel-status").textContent = ajustando
+    ? "Texto em ajuste manual: os campos não alteram o relatório."
+    : pendencias.length
+      ? ""
+      : "✓ Pronto para enviar";
+}
+
+// Sai do ajuste manual (o próximo atualizarPrevia() volta a sincronizar com os campos).
+function destravar() {
+  ajustando = false;
+  $("rel-documento").contentEditable = "false";
+  $("rel-ajustar").textContent = "Ajustar texto";
+}
+
+// "Ajustar texto" libera a edição e pausa a atualização; "Descartar ajustes" volta a sincronizar.
+function alternarAjuste() {
+  if (ajustando) {
+    destravar();
+  } else {
+    ajustando = true;
+    $("rel-documento").contentEditable = "true";
+    $("rel-ajustar").textContent = "Descartar ajustes";
+    $("rel-documento").focus();
+  }
+  atualizarPrevia();
+}
+
+// Imprime só o documento: coloca uma cópia dele direto no body e o CSS de impressão esconde o resto.
+function imprimir() {
+  $("rel-impressao")?.remove();
+  const copia = $("rel-documento").cloneNode(true);
+  copia.id = "rel-impressao";
+  copia.removeAttribute("contenteditable");
+  document.body.append(copia);
+  document.body.classList.add("imprimindo-rel");
+  window.addEventListener(
+    "afterprint",
+    () => {
+      copia.remove();
+      document.body.classList.remove("imprimindo-rel");
+    },
+    { once: true },
+  );
+  window.print();
 }
 
 // Copia com formatação (Word, e-mail) e em texto puro, já com as edições feitas na pré-visualização.
@@ -522,7 +760,8 @@ function salvarTxt() {
   $("rel-copiado").textContent = "✓ Arquivo .txt salvo";
 }
 
-// Preenche o formulário com o texto do Assyst e já gera o relatório.
+// Preenche o formulário com o texto do Assyst. A pré-visualização acompanha e os campos que
+// faltam ficam marcados.
 function preencher() {
   const aviso = $("imp-aviso");
   const dados = lerTxt($("imp-texto").value);
@@ -544,20 +783,39 @@ function preencher() {
     const br = dados.ativacao.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
     if (br) dados.ativacao = `${br[3]}-${br[2]}-${br[1]}`;
   }
+  if (dados.vlans) {
+    // Interconexão: a primeira Vlan é do concentrador e a segunda, da filial.
+    if (select.value === "interconexao") {
+      dados.vlanConc = dados.vlans[0];
+      dados.vlan = dados.vlans[1] || dados.vlans[0];
+    } else dados.vlan = dados.vlans[0];
+  }
   let total = 0;
-  for (const input of document.querySelectorAll("#rel-campos [data-campo]")) {
+  const inputs = [...document.querySelectorAll("#rel-campos [data-campo]")];
+  for (const input of inputs) {
     const valor = dados[input.dataset.campo];
     if (valor) {
       input.value = valor;
       if (input.value) total++;
     }
   }
+  // Campo que copia outro e veio com valor diferente: já é "editado", não copia mais.
+  for (const campo of camposDoModelo().filter(c => c.copia)) {
+    if ($("rel-f-" + campo.id).value !== $("rel-f-" + campo.copia).value)
+      $("rel-f-" + campo.id).dataset.proprio = "1";
+  }
+  atualizarPrevia();
+  // Não gera nada à parte: os campos que faltam ficam marcados e o usuário preenche.
+  const vazios = inputs.filter(i => !i.value.trim());
   aviso.textContent =
     `${total} campos preenchidos. ` +
     (sugerido
-      ? `Modelo escolhido: ${MODELOS[sugerido].nome}. Confira antes de gerar.`
-      : "Não identifiquei o modelo, confira a seleção.");
-  if (select.value) gerarRelatorio(); // já mostra o relatório formatado
+      ? `Modelo escolhido: ${MODELOS[sugerido].nome}. `
+      : "Não identifiquei o modelo, confira a seleção. ") +
+    (vazios.length
+      ? `Faltam ${vazios.length} campos (marcados em amarelo); preencha-os.`
+      : "Tudo preenchido, confira o relatório.");
+  vazios[0]?.focus();
 }
 
 // Lê um arquivo .txt para a caixa e preenche.
@@ -583,6 +841,7 @@ function atualizarVisibilidade() {
   const aguardandoImportacao = !$("imp-card").hidden && !importado;
   const temModelo = Boolean($("rel-modelo").value);
   $("modelo-card").hidden = aguardandoImportacao;
+  $("rel-saida").hidden = aguardandoImportacao;
   $("rel-campos").hidden = aguardandoImportacao || !temModelo;
   $("acoes").hidden = aguardandoImportacao || !temModelo;
 }
@@ -591,7 +850,7 @@ function atualizarVisibilidade() {
 // 5. EVENTOS
 // ---------------------------------------------------------------------
 
-// Lista de modelos, botões de gerar, copiar, salvar em .txt e limpar.
+// Lista de modelos, pré-visualização ao vivo e botões de ajustar, copiar, salvar em .txt, imprimir e limpar.
 function configurarRelatorio() {
   const select = $("rel-modelo");
   if (!select) return;
@@ -602,7 +861,13 @@ function configurarRelatorio() {
     ...ordenados.map(id => new Option(MODELOS[id].nome, id)),
   );
   select.addEventListener("change", montarFormulario);
-  $("rel-gerar").addEventListener("click", gerarRelatorio);
+  // Qualquer alteração no formulário (campos, marcas de link, nome do link) atualiza a prévia.
+  $("rel-campos").addEventListener("input", e => {
+    sincronizarCopias(e.target);
+    atualizarPrevia();
+  });
+  $("rel-ajustar").addEventListener("click", alternarAjuste);
+  $("rel-imprimir").addEventListener("click", imprimir);
   $("rel-copiar").addEventListener("click", copiar);
   $("rel-salvar-txt").addEventListener("click", salvarTxt);
   $("rel-limpar").addEventListener("click", montarFormulario);

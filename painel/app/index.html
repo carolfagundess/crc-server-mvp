@@ -2096,17 +2096,19 @@
                         </div>
                         <div id="rel-campos"></div>
                         <div class="btn-row" id="acoes">
-                            <button class="btn btn-primary" id="rel-gerar">Gerar pré-visualização</button>
                             <button class="btn btn-danger" id="rel-limpar">Limpar</button>
                         </div>
                     </div>
-                    <div id="rel-saida" class="form-card" hidden>
-                        <div class="form-card-title">Pré-visualização (clique no texto para editar)</div>
+                    <div id="rel-saida" class="form-card">
+                        <div class="form-card-title">Pré-visualização (atualiza ao preencher)</div>
+                        <div id="rel-status" class="rel-ajuda" role="status"></div>
                         <div id="rel-pendencias" hidden></div>
-                        <div id="rel-documento" contenteditable="true"></div>
+                        <div id="rel-documento" contenteditable="false"></div>
                         <div class="btn-row">
                             <button class="btn btn-success" id="rel-copiar">Copiar relatório</button>
                             <button class="btn btn-secondary" id="rel-salvar-txt">Salvar em .txt</button>
+                            <button class="btn btn-secondary" id="rel-imprimir">Imprimir / PDF</button>
+                            <button class="btn btn-secondary" id="rel-ajustar">Ajustar texto</button>
                         </div>
                         <p class="rel-ajuda" id="rel-copiado"></p>
                     </div>
