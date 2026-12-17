@@ -84,9 +84,9 @@ Gera o relatório de entrega de um circuito a partir de um **modelo**: Dedicado,
 - **Ajustar texto** libera a edição do documento e pausa a atualização pelos campos; **Descartar ajustes** volta a sincronizar. As edições só se perdem nesse clique, ao limpar, ao trocar de modelo ou ao importar.
 - Na Interconexão, a Vlan da filial copia a do concentrador até ser editada à mão.
 - Modelo Ailos: os links podem ser renomeados e marcados para entrar ou não no relatório.
-- **Copiar relatório** (com formatação, para colar em e-mail ou Word), **Salvar em .txt** (`relatorio-entrega-<protocolo>.txt`) e **Imprimir / PDF** (imprime só o documento).
-- Modelo **Sicoob – Pedido concluído (e-mail)**: gera PARA, ASSUNTO e o corpo do e-mail a partir de poucos dados do pedido.
-- Recursos opcionais de um modelo: `derivado` (campo calculado a partir de outros, sem caixa no formulário), `soEntrada` (seção só para digitar, fora do relatório), `ocultarTitulo` (esconde o título da seção no relatório) e `copia` (repete outro campo até ser editado).
+- **Copiar relatório** (com formatação, para colar em e-mail ou Word) e **Salvar em .txt** (`relatorio-entrega-<protocolo>.txt`).
+- Modelos **Sicoob – Dedicado (e-mail)** e **Sicoob – MPLS (e-mail)**: geram ASSUNTO e o corpo do e-mail a partir de poucos dados do pedido. O MPLS traz ainda a saudação automática (Bom dia / Boa tarde pela hora do computador).
+- Recursos opcionais de um modelo: `derivado` (campo calculado a partir de outros, sem caixa no formulário), `soEntrada` (seção só para digitar, fora do relatório), `ocultarTitulo` (esconde o título da seção no relatório), `copia` (repete outro campo até ser editado) e `saudacao` (campo que começa com Bom dia ou Boa tarde conforme a hora).
 - Para criar um modelo novo, acrescente um item em `MODELOS` no `relatorios.js`. Nada é salvo no navegador (há senha de PPPoE no formulário); use só dados fictícios nos exemplos.
 
 ## Todas as ferramentas oferecem

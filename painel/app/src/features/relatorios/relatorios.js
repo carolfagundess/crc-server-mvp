@@ -3,10 +3,11 @@
 //
 // - Cada modelo é só uma lista de seções e campos (veja MODELOS).
 //   Para criar um modelo novo, acrescente um item em MODELOS.
-// - Recursos opcionais do motor, usados por exemplo no modelo "Sicoob – Pedido concluído":
+// - Recursos opcionais do motor, usados por exemplo nos modelos "Sicoob – Dedicado (e-mail)" e "Sicoob – MPLS (e-mail)":
 //     derivado: f => texto   campo calculado a partir de outros (f("id")); não vira caixa no formulário
 //     soEntrada: true        seção só para digitar dados; não aparece no relatório
 //     ocultarTitulo: true    esconde o título da seção no relatório (por padrão todas mostram)
+//     saudacao: true         o campo já começa com "Bom dia Pessoal," ou "Boa tarde Pessoal," (pela hora)
 // - Conferências de um campo (avisam no próprio campo e na lista de pendências, mas nunca
 //   bloqueiam copiar ou salvar): ip, mac, mascara, vlan (1 a 4094 ou N/A), num (só números).
 //   Também há conferências entre campos: GW × IP × máscara (ids "ip", "gw", "mask") e SN × MAC.
@@ -219,6 +220,95 @@ const MODELOS = {
       },
     ],
   },
+  sicoobMpls: {
+    nome: "Sicoob – MPLS (e-mail)",
+    secoes: [
+      {
+        titulo: "Dados do pedido",
+        soEntrada: true,
+        campos: [
+          novoCampo("pedido", "Número do pedido"),
+          novoCampo("coop", "Cooperativa"),
+          novoCampo("pa", "Número do PAC"),
+          novoCampo("rua", "Rua", { largo: true, ex: "Rua, número" }),
+          novoCampo("bairro", "Bairro"),
+          novoCampo("cidade", "Cidade"),
+          novoCampo("uf", "UF", { maiusculo: true }),
+          novoCampo("cep", "CEP"),
+        ],
+      },
+      {
+        titulo: "Assunto e saudação",
+        ocultarTitulo: true,
+        campos: [
+          novoCampo("assunto", "ASSUNTO", {
+            derivado: f =>
+              `PEDIDO MPLS CONCLUÍDO - Unifique - Pedido: ${f("pedido")} – Coop ${f("coop")}-${f("pa")} - ${f("cidade")} / ${f("uf")}`,
+          }),
+          novoCampo("saudacao", "Saudação", { saudacao: true, frase: v => v }),
+        ],
+      },
+      {
+        titulo: "Dados da entrega",
+        ocultarTitulo: true,
+        campos: [
+          novoCampo("entrega", "Data da entrega", { tipo: "date", hoje: true }),
+          novoCampo("pedidoLinha", "Pedido", { derivado: f => f("pedido") }),
+          novoCampo("coopLinha", "Cooperativa", { derivado: f => `${f("coop")}-${f("pa")}` }),
+          novoCampo("central", "Central"),
+          novoCampo("enderecoLinha", "Endereço", {
+            derivado: f => `${f("rua")}, ${f("bairro")} - ${f("cidade")} / ${f("uf")} - CEP ${f("cep")}`,
+          }),
+          novoCampo("servico", "Serviço", { valor: "Ativação" }),
+          novoCampo("operadora", "Operadora", { valor: "Unifique" }),
+          novoCampo("tipoCircuito", "Tipo de circuito", { valor: "MPLS" }),
+          novoCampo("parceiro", "Parceiro Última Milha", { ex: "Rede parceira" }),
+        ],
+      },
+      {
+        titulo: "Informações do Equipamento",
+        campos: [
+          novoCampo("modeloRoteador", "Modelo Roteador", {
+            valor: "Juniper SRX300",
+            ex: "Juniper SRX300 ou Juniper SRX340",
+          }),
+          novoCampo("portaLan", "Porta Lan", { ex: "Interface Link 0/1" }),
+          novoCampo("portaLoop", "Porta Loopback1030", { valor: "lo0" }),
+          novoCampo("portaWan", "Porta Wan", { valor: "Interface Link 0/0" }),
+        ],
+      },
+      {
+        titulo: "Informações do circuito",
+        campos: [
+          novoCampo("os", "OS"),
+          novoCampo("circuito", "Designação"),
+          novoCampo("circuitoGer", "Designação de Gerência", { derivado: f => f("circuito") }),
+          novoCampo("velocidade", "Velocidade", { ex: "100 Mbps" }),
+        ],
+      },
+      {
+        titulo: "Dados de Endereçamento IP Lan",
+        campos: [
+          novoCampo("ipLan", "IP Lan", { ip: true }),
+          novoCampo("maskLan", "Máscara Lan", { mascara: true }),
+        ],
+      },
+      {
+        titulo: "Dados de Endereçamento IP Loopback1030",
+        campos: [
+          novoCampo("ipLoop", "IP Loopback1030", { ip: true }),
+          novoCampo("maskLoop", "Máscara Loopback1030", { valor: "255.255.255.255", mascara: true }),
+        ],
+      },
+      {
+        titulo: "Dados de Endereçamento IP Wan",
+        campos: [
+          novoCampo("ipWan", "IP CPE Wan", { ip: true }),
+          novoCampo("maskWan", "Máscara Wan", { mascara: true }),
+        ],
+      },
+    ],
+  },
   bandaLarga: {
     nome: "Banda Larga (padrão)",
     secoes: [
@@ -276,7 +366,13 @@ function hojeISO() {
   return `${d.getFullYear()}-${dois(d.getMonth() + 1)}-${dois(d.getDate())}`;
 }
 
+// Saudação pelo relógio do computador: antes do meio-dia "Bom dia", depois "Boa tarde".
+function saudacaoDoDia() {
+  return new Date().getHours() < 12 ? "Bom dia Pessoal," : "Boa tarde Pessoal,";
+}
+
 // Cria um campo do formulário. `extra` pode ter: valor, ex, tipo, largo, maiusculo, frase, hoje (data de hoje como valor inicial),
+// saudacao (bom dia/boa tarde conforme a hora),
 // conferências (ip, mac, mascara, vlan, num), copia e derivado.
 function novoCampo(id, rotulo, extra = {}) {
   return { id, rotulo, ...extra };
@@ -508,7 +604,7 @@ function montarFormulario() {
         const input = el("input", {
           type: campo.tipo || "text",
           id: "rel-f-" + campo.id,
-          value: campo.hoje ? hojeISO() : campo.valor || "",
+          value: campo.hoje ? hojeISO() : campo.saudacao ? saudacaoDoDia() : campo.valor || "",
           placeholder: campo.ex || "",
           autocomplete: "off",
         });
@@ -608,7 +704,7 @@ function marcarAvisos(avisos) {
 function atualizarPrevia() {
   const modelo = MODELOS[$("rel-modelo").value];
   const doc = $("rel-documento");
-  for (const id of ["rel-copiar", "rel-salvar-txt", "rel-imprimir", "rel-ajustar"])
+  for (const id of ["rel-copiar", "rel-salvar-txt", "rel-ajustar"])
     $(id).disabled = !modelo;
   $("rel-copiado").textContent = "";
   if (!modelo) {
@@ -688,25 +784,6 @@ function alternarAjuste() {
     $("rel-documento").focus();
   }
   atualizarPrevia();
-}
-
-// Imprime só o documento: coloca uma cópia dele direto no body e o CSS de impressão esconde o resto.
-function imprimir() {
-  $("rel-impressao")?.remove();
-  const copia = $("rel-documento").cloneNode(true);
-  copia.id = "rel-impressao";
-  copia.removeAttribute("contenteditable");
-  document.body.append(copia);
-  document.body.classList.add("imprimindo-rel");
-  window.addEventListener(
-    "afterprint",
-    () => {
-      copia.remove();
-      document.body.classList.remove("imprimindo-rel");
-    },
-    { once: true },
-  );
-  window.print();
 }
 
 // Copia com formatação (Word, e-mail) e em texto puro, já com as edições feitas na pré-visualização.
@@ -850,7 +927,7 @@ function atualizarVisibilidade() {
 // 5. EVENTOS
 // ---------------------------------------------------------------------
 
-// Lista de modelos, pré-visualização ao vivo e botões de ajustar, copiar, salvar em .txt, imprimir e limpar.
+// Lista de modelos, pré-visualização ao vivo e botões de ajustar, copiar, salvar em .txt e limpar.
 function configurarRelatorio() {
   const select = $("rel-modelo");
   if (!select) return;
@@ -867,7 +944,6 @@ function configurarRelatorio() {
     atualizarPrevia();
   });
   $("rel-ajustar").addEventListener("click", alternarAjuste);
-  $("rel-imprimir").addEventListener("click", imprimir);
   $("rel-copiar").addEventListener("click", copiar);
   $("rel-salvar-txt").addEventListener("click", salvarTxt);
   $("rel-limpar").addEventListener("click", montarFormulario);
