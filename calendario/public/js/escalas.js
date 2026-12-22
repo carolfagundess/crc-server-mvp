@@ -147,12 +147,12 @@ const regularCrew = (n, away) =>
           p[0] !== off(n) &&
           !away.some((v) => v[0] === p[0]) &&
           (p[2] === 'TS'
-            ? (n % 7 >= 1 && n % 7 <= 5) || (n % 7 === 0 && weekOff(n - 7) === p[0])
+            ? (n % 7 >= 1 && n % 7 <= 5) || (n % 7 === 0 && weekOff(n) === p[0])
             : n % 7 <= 4),
       );
 const extraMonday = (n, people) =>
   n % 7 === 0 && !isHol(n)
-    ? people.find((p) => p[2] === 'TS' && weekOff(n - 7) === p[0]) || null
+    ? people.find((p) => p[2] === 'TS' && weekOff(n) === p[0]) || null
     : null;
 const crew = (n, away) => [
   ...regularCrew(n, away),
