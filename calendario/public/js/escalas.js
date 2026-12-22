@@ -483,10 +483,11 @@ function showMonth(m, keep = null) {
       b.append(label);
     }
     if (rec) {
-      const label = el(
-        'span',
-        '🏳 DigiSac: folga (' + leaveName(rec.agente) + ')',
-        'cal-chip cal-gap cal-leave cell-off',
+      // Em tela estreita (full-label some), fica só "🏳 folga" / "⇄ cobre"; o tooltip tem os nomes.
+      const label = el('span', '🏳 ', 'cal-chip cal-gap cal-leave cell-off');
+      label.append(
+        el('span', 'DigiSac: folga (' + leaveName(rec.agente) + ')', 'full-label'),
+        el('span', 'folga', 'mini-label'),
       );
       const sub = rec.substituto ? agentFullName(rec.substituto) : '';
       label.title =
@@ -495,13 +496,15 @@ function showMonth(m, keep = null) {
         (sub ? '\nSubstituto: ' + sub : '\nSem substituto registrado');
       b.append(label);
       if (sub)
-        b.append(
-          el(
-            'span',
-            '⇄ ' + leaveName(rec.substituto) + ' cobre',
-            'cal-chip a3 cal-cover cell-off',
-          ),
+      {
+        const cover = el('span', '⇄ ', 'cal-chip a3 cal-cover cell-off');
+        cover.append(
+          el('span', leaveName(rec.substituto) + ' cobre', 'full-label'),
+          el('span', 'cobre', 'mini-label'),
         );
+        cover.title = 'Substituto: ' + sub;
+        b.append(cover);
+      }
     }
     b.addEventListener('click', (ev) => {
       clearDashHl();
