@@ -1299,16 +1299,28 @@ function fillLeaveSubstitutes(selected) {
   syncLeaveOther();
 }
 // Férias de vários dias: oferece repetir o substituto nos outros dias úteis ainda descobertos.
-function vacationDaysLeft(n, agente) {
+function vacationDays(n, agente, accept) {
   const v = onVacation(n).find((x) => x[0] === agente);
   if (!v) return [];
   const days = [];
   for (let k = nOf(v[1]); k <= nOf(v[2]); k++)
-    if (k !== n && k >= 0 && !isHol(k) && k % 7 <= 4 && !leaveOf(k)) days.push(k);
+    if (k !== n && k >= 0 && !isHol(k) && k % 7 <= 4 && accept(leaveOf(k))) days.push(k);
   return days;
 }
+const vacationDaysLeft = (n, agente) => vacationDays(n, agente, (r) => !r);
+// Outros dias das mesmas férias com o mesmo substituto que o registro aberto (para trocar de uma vez).
+const sameSub = (a) => (b) =>
+  !!b && b.agente === a.agente && b.substituto === a.substituto && b.substitutoNome === a.substitutoNome;
+const vacationDaysSame = (n, rec) => vacationDays(n, rec.agente, sameSub(rec));
 function syncLeaveAll() {
-  const show = !leaveOf(selected) && vacationDaysLeft(selected, $('leave-agent').value).length > 0;
+  const rec = leaveOf(selected);
+  const count = rec
+    ? vacationDaysSame(selected, rec).length
+    : vacationDaysLeft(selected, $('leave-agent').value).length;
+  $('leave-all-text').textContent = rec
+    ? 'Trocar também nos outros dias destas férias que têm o mesmo substituto'
+    : 'Aplicar aos outros dias úteis destas férias que ainda estão sem substituto';
+  const show = count > 0;
   $('leave-all').checked = false; // opcional: só vale para os outros dias se o usuário marcar
   $('leave-all-wrap').hidden = !show;
 }
@@ -1369,8 +1381,15 @@ async function saveLeave(action) {
         substitutoNome: outro ? $('leave-other').value : '',
       };
       if (outro && !item.substitutoNome.trim()) throw new Error('Digite o nome do substituto.');
-      if (rec) await api('PUT', 'folgas-digisac/' + rec.id, item);
-      else {
+      if (rec) {
+        const others =
+          !$('leave-all-wrap').hidden && $('leave-all').checked ? vacationDaysSame(n, rec) : [];
+        await api('PUT', 'folgas-digisac/' + rec.id, item);
+        for (const k of others) {
+          if (item.substituto && onVacation(k).some((v) => v[0] === item.substituto)) continue;
+          await api('PUT', 'folgas-digisac/' + leaveOf(k).id, { ...item, date: isoOf(k) });
+        }
+      } else {
         await api('POST', 'folgas-digisac', item);
         if (!$('leave-all-wrap').hidden && $('leave-all').checked && (item.substituto || item.substitutoNome.trim()))
           for (const k of vacationDaysLeft(n, item.agente)) {
