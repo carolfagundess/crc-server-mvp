@@ -2782,3 +2782,70 @@ body {
 .crc-manual .side #crc-admin .reinforce-entry {
   margin-top: 4px;
 }
+
+/* ---------- Dias passados, hoje e folga do DigiSac ---------- */
+/* Dias anteriores a hoje: cartão inteiro mais apagado. Hoje nunca recebe a classe. */
+.crc-manual .date.is-past {
+  opacity: 0.5;
+}
+/* Hoje: contorno e sombra na cor de destaque (azul), número numa bolinha.
+   O feriado é vermelho (fundo e borda); o contorno azul convive com ele. */
+.crc-manual .date.is-today {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+  filter: drop-shadow(0 3px 6px color-mix(in srgb, var(--accent) 35%, transparent));
+}
+.crc-manual .date.is-today:not(.is-holiday) {
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+}
+.crc-manual .date.is-holiday.is-today {
+  border-color: var(--danger);
+}
+.crc-manual .date.is-today .day-num {
+  display: inline-grid;
+  place-items: center;
+  justify-self: start;
+  min-width: 1.8em;
+  height: 1.8em;
+  padding: 0 0.35em;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+}
+/* Folga do DigiSac: mesma família visual dos avisos "Sábado: 1 agente" e "Folga" */
+.crc-manual .cal-leave {
+  --tone: var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.crc-manual .leave-note {
+  border-left-color: var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+.crc-manual #crc-leave-open {
+  justify-self: start;
+  margin-top: 10px;
+}
+.crc-manual .time-dialog form {
+  display: grid;
+  gap: 18px;
+}
+.crc-manual .time-dialog .td-section label {
+  display: grid;
+  gap: 5px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.crc-manual .time-dialog .td-section select {
+  width: 100%;
+  height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+}
+

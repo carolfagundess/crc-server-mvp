@@ -65,7 +65,7 @@
             <div class="leg-group"><span class="leg-label">Marcações</span><span class="cal-chip cal-xtra">⇄ Segunda
                 extra
                 · compensa folga de sábado</span><span class="cal-chip cal-off">Folga de sábado · ciclo de 4
-                semanas</span><span class="cal-chip cal-hol">⚑ Feriado · só agentes adicionados</span></div>
+                semanas</span><span class="cal-chip cal-hol">⚑ Feriado · só agentes adicionados</span><span class="cal-chip cal-gap">🏳 DigiSac: folga · substituto cobre</span></div>
             <div class="leg-group"><span class="leg-label">Férias</span><span class="cal-chip cal-fer fer-1">1 agente</span><span class="cal-chip cal-fer fer-2">2</span><span class="cal-chip cal-fer fer-3">3</span><span class="cal-chip cal-fer fer-4">4+</span><span class="leg-note">faixa azul na lateral do dia</span></div>
             <div class="leg-group"><span class="leg-label">Alertas</span><span class="cal-chip cal-gap">⚑ Sábado com
                 menos
@@ -95,7 +95,9 @@
             <p id="crc-coverage" class="warning-note" hidden=""><strong>Fila · 18h–19h:</strong> cobertura pendente.
               Definir
               substituto para o Junqueira.</p>
+            <p id="crc-leave" class="warning-note leave-note" hidden=""></p>
             <div class="crews" id="crc-crews"></div>
+            <button type="button" class="btn secondary" id="crc-leave-open" hidden>Registrar folga do DigiSac</button>
           </section>
           <section class="card reinforcement" id="crc-admin" aria-labelledby="crc-reinforce-title" hidden><span
               class="eyebrow" id="crc-reinforce-eyebrow">Validar alerta</span>
@@ -209,6 +211,25 @@
           </table>
         </div>
       </section>
+      <dialog class="time-dialog" id="crc-leave-dialog" aria-labelledby="crc-leave-title">
+        <div class="td-head">
+          <span class="eyebrow">DigiSac</span>
+          <h3 id="crc-leave-title">Folga e substituto</h3>
+          <p class="muted" id="crc-leave-day"></p>
+        </div>
+        <form id="crc-leave-form" novalidate>
+          <div class="td-section">
+            <label>Agente de folga <select id="crc-leave-agent"></select></label>
+            <label>Substituto <select id="crc-leave-sub"></select></label>
+          </div>
+          <p class="td-error" id="crc-leave-error" role="alert" hidden></p>
+          <div class="td-actions">
+            <button type="button" class="btn secondary" id="crc-leave-remove" hidden>Remover folga</button>
+            <button type="button" class="btn secondary" id="crc-leave-cancel">Cancelar</button>
+            <button type="submit" class="btn accent">Salvar</button>
+          </div>
+        </form>
+      </dialog>
       <footer class="muted colophon">A vaga 12927902 não tem horário definido e não entra na escala. Feriados nacionais
         aparecem em vermelho, sem escala regular. Só aparecem na Fila os agentes adicionados manualmente. Carnaval,
         Corpus Christi e feriados estaduais/municipais não foram incluídos.</footer>
