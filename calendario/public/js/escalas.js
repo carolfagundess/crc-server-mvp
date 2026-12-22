@@ -194,12 +194,24 @@ const leaveKind = (n, rec) => (onVacation(n).some((v) => v[0] === rec.agente) ? 
 function withDigisacCover(n, people) {
   const rec = leaveOf(n);
   if (!rec) return people;
-  const i = people.findIndex((p) => p[0] === rec.agente && p[6] === 'DigiSac');
-  if (i < 0 && !onVacation(n).some((v) => v[0] === rec.agente)) return people;
   const sub = substituteRow(rec);
-  const rest = people.filter((_, k) => k !== i);
+  const rest = people.filter(
+    (p) => !(p[0] === rec.agente && p[6] === 'DigiSac') && !(sub && p[0] === sub[0]),
+  );
   return sub ? [...rest, sub] : rest;
 }
+// Agente da escala movido para o DigiSac neste dia (o substituto da lista): sai da área dele.
+// Para o cálculo da escala regular ele conta como ausente; crew() e as regras não mudam.
+const movedOut = (n) => {
+  const rec = leaveOf(n),
+    s = rec && rec.substituto && sheetRow(rec.substituto);
+  return s && s[6] !== 'DigiSac' ? s : null;
+};
+const awayCrew = (n) => {
+  const away = onVacation(n),
+    m = movedOut(n);
+  return m ? [...away, [m[0], isoOf(n), isoOf(n)]] : away;
+};
 // Quem pode ser registrado como ausente: DigiSac escalado no dia, ou de férias num dia útil.
 const digisacTitulares = (n, people) => {
   const away = onVacation(n),
@@ -238,11 +250,11 @@ function el(tag, text, cls) {
 function renderDetail() {
   const n = selected,
     away = onVacation(n),
-    people = crew(n, away),
+    people = crew(n, awayCrew(n)),
     shown = withDigisacCover(n, people),
     rec = leaveOf(n),
     absent = sheet.find((p) => p[0] === off(n));
-  $('coverage').hidden = !pendingCoverage(n, away);
+  $('coverage').hidden = !pendingCoverage(n, awayCrew(n));
   $('vacations').hidden = !away.length;
   $('solo').hidden = !needsSaturday(n, people);
   $('holiday').hidden = !isHol(n);
@@ -279,7 +291,10 @@ function renderDetail() {
       agentFullName(rec.agente) +
       '). ' +
       (substituteName(rec)
-        ? 'Substituto: ' + substituteName(rec) + '.'
+        ? 'Substituto: ' +
+          substituteName(rec) +
+          (movedOut(n) ? ' (sai de ' + movedOut(n)[6] + ' neste dia)' : '') +
+          '.'
         : 'Sem substituto registrado.')
     : '';
   const canLeave = !!(rec || digisacTitulares(n, people).length);
@@ -390,11 +405,11 @@ function showMonth(m, keep = null) {
       continue;
     }
     const away = onVacation(n),
-      people = crew(n, away),
+      people = crew(n, awayCrew(n)),
       shown = withDigisacCover(n, people),
       rec = leaveOf(n),
       absent = off(n),
-      gap = pendingCoverage(n, away),
+      gap = pendingCoverage(n, awayCrew(n)),
       solo = needsSaturday(n, people),
       dg = digisacGap(n, shown),
       hol = holName(n);
@@ -411,7 +426,8 @@ function showMonth(m, keep = null) {
         (i % 7 >= 5 ? ' weekend' : '') +
         (absent ? ' has-off' : '') +
         (hol ? ' is-holiday' : '') +
-        (gap || solo || dg ? ' has-gap' : '') +
+        (gap || solo ? ' has-gap' : '') +
+        (dg ? ' has-dg' : '') +
         (n < hoje ? ' is-past' : '') +
         (n === hoje ? ' is-today' : ''),
     );
@@ -521,14 +537,14 @@ function showMonth(m, keep = null) {
       b.append(label);
     }
     if (dg) {
-      const label = el('span', '⚑ ', 'cal-chip cal-gap cell-off');
+      const label = el('span', '⚑ ', 'cal-chip cal-dg cell-off');
       label.append(el('span', 'DigiSac sem cobertura', 'full-label'), el('span', 'sem D', 'mini-label'));
       label.title = 'Ninguém escalado no DigiSac neste dia' + (rec ? '\n(folga sem substituto)' : '');
       b.append(label);
     }
     if (rec) {
       // Em tela estreita (full-label some), fica só "🏳 folga" / "⇄ cobre"; o tooltip tem os nomes.
-      const label = el('span', '🏳 ', 'cal-chip cal-gap cal-leave cell-off');
+      const label = el('span', '🏳 ', 'cal-chip cal-dg cal-leave cell-off');
       label.append(
         el('span', 'DigiSac: ' + leaveKind(n, rec) + ' (' + leaveName(rec.agente) + ')', 'full-label'),
         el('span', leaveKind(n, rec) === 'férias' ? 'fér.' : 'folga', 'mini-label'),
@@ -639,7 +655,7 @@ function paintDashboard(t, start, next) {
       ns: t.dg,
       u: (v) => unit(v, 'alerta', 'alertas'),
       sub: (v) => (v ? list(t.dg) + ' · sem ninguém no DigiSac' : 'Tudo coberto'),
-      cls: (v) => (v ? 'alert' : 'ok'),
+      cls: (v) => (v ? 'fer' : 'ok'),
     },
     {
       k: 'add',
@@ -831,7 +847,7 @@ $('time-mode').addEventListener('change', () => {
   if ($('time-mode').value === 'manual') openTimeDialog();
 });
 function renderReinforcement(n) {
-  const away = onVacation(n),
+  const away = awayCrew(n),
     people = crew(n, away),
     late = pendingCoverage(n, away),
     sat = needsSaturday(n, people),
@@ -984,7 +1000,7 @@ $('cancel').addEventListener('click', () => {
 $('reinforce').addEventListener('submit', async (event) => {
   event.preventDefault();
   const n = selected,
-    away = onVacation(n),
+    away = awayCrew(n),
     people = crew(n, away),
     late = pendingCoverage(n, away);
   if (!editing && !isHol(n) && !late && !needsSaturday(n, people)) return;
@@ -1069,7 +1085,7 @@ function renderPreview() {
   $('pv-agent').textContent = name || '—';
   $('pv-day').textContent = firstUpper(namesFmt.format(d(n)));
   $('pv-time').textContent = time || '—';
-  const away = onVacation(n),
+  const away = awayCrew(n),
     people = crew(n, away),
     sat = needsSaturday(n, people),
     late = pendingCoverage(n, away);

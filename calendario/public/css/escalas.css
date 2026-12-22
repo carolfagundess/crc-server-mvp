@@ -2809,16 +2809,15 @@ body {
 .crc-manual .date.is-today:not(.is-holiday) .cal-chip {
   color: color-mix(in srgb, var(--tone) 55%, #000);
 }
-/* Folga do DigiSac: mesma família visual dos avisos "Sábado: 1 agente" e "Folga" */
-.crc-manual .cal-leave {
-  --tone: var(--danger);
-  background: var(--danger-soft);
-  color: var(--danger);
+/* DigiSac: flags em âmbar (a Fila usa vermelho nos alertas dela, então não se confundem) */
+.crc-manual .cal-chip.cal-dg {
+  --tone: var(--warning);
+  background: var(--warning-soft);
+  color: color-mix(in srgb, var(--warning) 62%, #000);
+  border: 1px solid color-mix(in srgb, var(--warning) 45%, transparent);
 }
-.crc-manual .leave-note {
-  border-left-color: var(--danger);
-  background: var(--danger-soft);
-  color: var(--danger);
+.crc-manual .date.has-dg {
+  box-shadow: inset 0 -2px 0 var(--warning);
 }
 .crc-manual #crc-leave-open {
   justify-self: start;
