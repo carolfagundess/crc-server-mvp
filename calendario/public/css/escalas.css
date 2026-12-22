@@ -2782,3 +2782,138 @@ body {
 .crc-manual .side #crc-admin .reinforce-entry {
   margin-top: 4px;
 }
+
+/* ---------- Dias passados, hoje e folga do DigiSac ---------- */
+/* Dias anteriores a hoje: cartão inteiro mais apagado. Hoje nunca recebe a classe. */
+.crc-manual .date.is-past {
+  opacity: 0.5;
+}
+/* Hoje: fundo azulado suave (sem contorno forte nem sombra) e número numa bolinha preenchida.
+   Se for feriado, o cartão segue vermelho (fundo e borda do .is-holiday); só a bolinha aparece. */
+.crc-manual .date.is-today:not(.is-holiday) {
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+}
+.crc-manual .date.is-today .day-num {
+  display: inline-grid;
+  place-items: center;
+  justify-self: start;
+  min-width: 1.8em;
+  height: 1.8em;
+  padding: 0 0.35em;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+/* Chips em cima do fundo azulado: texto um pouco mais escuro para manter o contraste (>= 4,5:1) */
+.crc-manual .date.is-today:not(.is-holiday) .cal-chip {
+  color: color-mix(in srgb, var(--tone) 55%, #000);
+}
+/* DigiSac: flags em âmbar (a Fila usa vermelho nos alertas dela, então não se confundem) */
+.crc-manual .cal-chip.cal-dg {
+  --tone: var(--warning);
+  background: var(--warning-soft);
+  color: color-mix(in srgb, var(--warning) 62%, #000);
+  border: 1px solid color-mix(in srgb, var(--warning) 45%, transparent);
+}
+.crc-manual .date.has-dg {
+  box-shadow: inset 0 -2px 0 var(--warning);
+}
+.crc-manual #crc-leave-open {
+  justify-self: start;
+}
+.crc-manual .time-dialog form {
+  display: grid;
+  gap: 18px;
+}
+.crc-manual .time-dialog .td-section label {
+  display: grid;
+  gap: 5px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.crc-manual .time-dialog .td-section [hidden] {
+  display: none;
+}
+.crc-manual .time-dialog .td-section input,
+.crc-manual .time-dialog .td-section select {
+  width: 100%;
+  height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+}
+
+/* Resumo do admin: 6 cartões de alerta/info (+ horas extras) em 3 colunas, sem cartão sozinho na linha */
+@media (min-width: 801px) {
+  .crc-manual #crc-dash-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Pop-ups no centro da tela. Sem isto o reset de margens da página (inclusive
+   `.side #crc-admin form > *`) anulava o margin:auto do <dialog> e ele abria no canto superior. */
+.crc-manual .time-dialog,
+.crc-manual .side #crc-admin form > .time-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+}
+
+
+/* Flags do DigiSac dentro do dia: pílulas compactas (só o necessário), em vez de barras de largura total */
+.crc-manual .date .cal-chip.cal-dg,
+.crc-manual .date .cal-chip.cal-cover,
+.crc-manual .date .cal-chip.cal-gap.cell-off,
+.crc-manual .date .cal-chip.cal-xtra.cell-off {
+  width: fit-content;
+  max-width: 100%;
+  justify-self: center;
+  padding: 1px 7px;
+  min-height: 0;
+  gap: 3px;
+  font-size: 0.64rem;
+  white-space: nowrap;
+  border-radius: 999px;
+}
+.crc-manual .date .cal-chip.cal-cover {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Etiquetas dos dias nunca passam da célula: sem quebra no meio da palavra e com corte se faltar espaço */
+.crc-manual .date .cell-off {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  gap: 4px;
+}
+@media (max-width: 720px) {
+  .crc-manual .date .cell-off {
+    padding-inline: 3px;
+    font-size: 0.58rem;
+    gap: 2px;
+  }
+}
+
+.crc-manual .time-dialog .td-section label.td-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-weight: 500;
+  font-size: 0.82rem;
+}
+.crc-manual .time-dialog .td-section label.td-check input {
+  width: auto;
+  height: auto;
+  margin-top: 3px;
+}
+.crc-manual .time-dialog .td-section label.td-check[hidden] {
+  display: none;
+}
