@@ -2,6 +2,7 @@
 const auth = require('../controllers/authController');
 const reforco = require('../controllers/reforcoController');
 const ferias = require('../controllers/feriasController');
+const folgaDigisac = require('../controllers/folgaDigisacController');
 const status = require('../controllers/statusController');
 const escala = require('../controllers/escalaController');
 const page = require('../controllers/pageController');
@@ -28,6 +29,10 @@ const routes = [
   ['POST', '/api/ferias', requireAuth(ferias.store)],
   ['PUT', '/api/ferias/:id', requireAuth(ferias.update)],
   ['DELETE', '/api/ferias/:id', requireAuth(ferias.destroy)],
+  ['GET', '/api/folgas-digisac', folgaDigisac.index],
+  ['POST', '/api/folgas-digisac', requireAuth(folgaDigisac.store)],
+  ['PUT', '/api/folgas-digisac/:id', requireAuth(folgaDigisac.update)],
+  ['DELETE', '/api/folgas-digisac/:id', requireAuth(folgaDigisac.destroy)],
 ].map(([method, pattern, handler]) => ({ method, handler, re: new RegExp('^' + pattern.replace(/:(\w+)/g, '(?<$1>[^/]+)') + '$') }));
 
 module.exports = (req, res) => {
