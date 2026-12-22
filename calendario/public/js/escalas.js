@@ -180,14 +180,36 @@ function leaveName(id) {
   return w.length > 1 ? w[0] + ' ' + w[w.length - 1] : w[0];
 }
 const sheetRow = (id) => sheet.find((p) => p[0] === id);
+// Linha do substituto: agente da escala (com os horários dele) ou nome digitado (sem horário).
+function substituteRow(rec) {
+  if (rec.substitutoNome)
+    return ['outro-' + normalizeName(rec.substitutoNome), rec.substitutoNome, 'R', '', '', '', 'DigiSac'];
+  const s = rec.substituto && sheetRow(rec.substituto);
+  return s ? [s[0], s[1], s[2], s[3], s[4], s[5], 'DigiSac'] : null;
+}
+const substituteName = (rec) =>
+  rec.substitutoNome || (rec.substituto ? agentFullName(rec.substituto) : '');
+// Titular ausente: escalado (folga) ou de férias no dia. Folga e férias aparecem com o nome certo.
+const leaveKind = (n, rec) => (onVacation(n).some((v) => v[0] === rec.agente) ? 'férias' : 'folga');
 function withDigisacCover(n, people) {
   const rec = leaveOf(n);
-  const i = rec ? people.findIndex((p) => p[0] === rec.agente && p[6] === 'DigiSac') : -1;
-  if (i < 0) return people;
-  const sub = rec.substituto && sheetRow(rec.substituto);
+  if (!rec) return people;
+  const i = people.findIndex((p) => p[0] === rec.agente && p[6] === 'DigiSac');
+  if (i < 0 && !onVacation(n).some((v) => v[0] === rec.agente)) return people;
+  const sub = substituteRow(rec);
   const rest = people.filter((_, k) => k !== i);
-  return sub ? [...rest, [sub[0], sub[1], sub[2], sub[3], sub[4], sub[5], 'DigiSac']] : rest;
+  return sub ? [...rest, sub] : rest;
 }
+// Quem pode ser registrado como ausente: DigiSac escalado no dia, ou de férias num dia útil.
+const digisacTitulares = (n, people) => {
+  const away = onVacation(n),
+    workday = n >= 0 && !isHol(n) && n % 7 <= 4;
+  return sheet.filter(
+    (p) =>
+      p[6] === 'DigiSac' &&
+      (people.some((q) => q[0] === p[0]) || (workday && away.some((v) => v[0] === p[0]))),
+  );
+};
 // DigiSac sem cobertura: dia útil em que ninguém ficou escalado no DigiSac (folga sem substituto,
 // férias do agente). Só alerta; não muda quem está escalado.
 const digisacGap = (n, shown) =>
@@ -251,15 +273,18 @@ function renderDetail() {
   $('dg-gap').hidden = !digisacGap(n, shown);
   $('leave').hidden = !rec;
   $('leave').textContent = rec
-    ? '🏳 DigiSac: folga (' +
+    ? '🏳 DigiSac: ' +
+      leaveKind(n, rec) +
+      ' (' +
       agentFullName(rec.agente) +
       '). ' +
-      (rec.substituto
-        ? 'Substituto: ' + agentFullName(rec.substituto) + '.'
+      (substituteName(rec)
+        ? 'Substituto: ' + substituteName(rec) + '.'
         : 'Sem substituto registrado.')
     : '';
-  $('leave-open').hidden = !ADMIN || !(rec || people.some((p) => p[6] === 'DigiSac'));
-  $('leave-open').textContent = rec ? 'Editar folga do DigiSac' : 'Registrar folga do DigiSac';
+  const canLeave = !!(rec || digisacTitulares(n, people).length);
+  $('leave-open').hidden = !ADMIN || !canLeave;
+  $('leave-open').textContent = rec ? 'Editar substituto do DigiSac' : 'Registrar substituto do DigiSac';
   $('off').hidden = !absent;
   $('off').textContent = absent
     ? 'Folga do ciclo: ' +
@@ -288,16 +313,18 @@ function renderDetail() {
       const xm = dias === 'TS' && n % 7 === 0;
       const st = el('strong', name);
       if (xm) st.append(' ', el('span', '⇄ segunda extra', 'cal-chip cal-xtra'));
-      if (rec && area === 'DigiSac' && id === rec.substituto)
-        st.append(' ', el('span', '⇄ cobre a folga', 'cal-chip a3'));
+      if (rec && area === 'DigiSac' && id === (substituteRow(rec) || [])[0])
+        st.append(' ', el('span', '⇄ cobre ' + (leaveKind(n, rec) === 'férias' ? 'as férias' : 'a folga'), 'cal-chip a3'));
       li.append(
         st,
         el(
           'small',
-          start +
-            '–' +
-            end +
-            (interval ? ' · Intervalo ' + interval : ' · Sem intervalo registrado'),
+          start
+            ? start +
+                '–' +
+                end +
+                (interval ? ' · Intervalo ' + interval : ' · Sem intervalo registrado')
+            : 'Horário não informado',
         ),
       );
       ul.append(li);
@@ -407,7 +434,7 @@ function showMonth(m, keep = null) {
         (absent ? ', folga de ' + shortOff[absent] : '') +
         (hol ? ', FERIADO: ' + hol : '') +
         (n === hoje ? ', hoje' : '') +
-        (rec ? ', DigiSac: folga de ' + agentFullName(rec.agente) : '') +
+        (rec ? ', DigiSac: ' + leaveKind(n, rec) + ' de ' + agentFullName(rec.agente) : '') +
         (dg ? ', DigiSac sem cobertura' : '') +
         (solo ? ', sábado com menos de dois agentes na Fila' : '') +
         (gap ? ', Fila das 18h às 19h sem cobertura' : ''),
@@ -503,12 +530,14 @@ function showMonth(m, keep = null) {
       // Em tela estreita (full-label some), fica só "🏳 folga" / "⇄ cobre"; o tooltip tem os nomes.
       const label = el('span', '🏳 ', 'cal-chip cal-gap cal-leave cell-off');
       label.append(
-        el('span', 'DigiSac: folga (' + leaveName(rec.agente) + ')', 'full-label'),
-        el('span', 'folga', 'mini-label'),
+        el('span', 'DigiSac: ' + leaveKind(n, rec) + ' (' + leaveName(rec.agente) + ')', 'full-label'),
+        el('span', leaveKind(n, rec) === 'férias' ? 'fér.' : 'folga', 'mini-label'),
       );
-      const sub = rec.substituto ? agentFullName(rec.substituto) : '';
+      const sub = substituteName(rec);
       label.title =
-        'DigiSac: folga de ' +
+        'DigiSac: ' +
+        leaveKind(n, rec) +
+        ' de ' +
         agentFullName(rec.agente) +
         (sub ? '\nSubstituto: ' + sub : '\nSem substituto registrado');
       b.append(label);
@@ -516,7 +545,7 @@ function showMonth(m, keep = null) {
       {
         const cover = el('span', '⇄ ', 'cal-chip a3 cal-cover cell-off');
         cover.append(
-          el('span', leaveName(rec.substituto) + ' cobre', 'full-label'),
+          el('span', (rec.substitutoNome || leaveName(rec.substituto)) + ' cobre', 'full-label'),
           el('span', 'cobre', 'mini-label'),
         );
         cover.title = 'Substituto: ' + sub;
@@ -1236,6 +1265,8 @@ function fillLeaveSubstitutes(selected) {
     options.push([keep, sheetRow(keep)[1]]);
   const none = el('option', 'Sem substituto');
   none.value = '';
+  const other = el('option', 'Outro (digitar nome)…');
+  other.value = '__outro';
   $('leave-sub').replaceChildren(
     none,
     ...options.map(([id, name]) => {
@@ -1243,14 +1274,20 @@ function fillLeaveSubstitutes(selected) {
       o.value = id;
       return o;
     }),
+    other,
   );
+  syncLeaveOther();
+}
+// Mostra o campo de nome só quando "Outro" está escolhido.
+function syncLeaveOther() {
+  const other = $('leave-sub').value === '__outro';
+  $('leave-other-wrap').hidden = !other;
+  $('leave-other').disabled = !other;
 }
 function openLeaveDialog() {
   const n = selected,
     rec = leaveOf(n),
-    titulares = crew(n, onVacation(n))
-      .filter((p) => p[6] === 'DigiSac' && sheetRow(p[0]))
-      .map((p) => [p[0], p[1]]);
+    titulares = digisacTitulares(n, crew(n, onVacation(n))).map((p) => [p[0], p[1]]);
   if (rec && !titulares.some((t) => t[0] === rec.agente))
     titulares.push([rec.agente, agentFullName(rec.agente)]);
   if (!titulares.length) return;
@@ -1263,7 +1300,11 @@ function openLeaveDialog() {
   );
   if (rec) $('leave-agent').value = rec.agente;
   fillLeaveSubstitutes(n);
-  if (rec) $('leave-sub').value = rec.substituto || '';
+  if (rec) {
+    $('leave-sub').value = rec.substitutoNome ? '__outro' : rec.substituto || '';
+    $('leave-other').value = rec.substitutoNome || '';
+  } else $('leave-other').value = '';
+  syncLeaveOther();
   $('leave-day').textContent = firstUpper(namesFmt.format(d(n)));
   $('leave-remove').hidden = !rec;
   $('leave-error').hidden = true;
@@ -1271,6 +1312,10 @@ function openLeaveDialog() {
 }
 $('leave-open').addEventListener('click', openLeaveDialog);
 $('leave-agent').addEventListener('change', () => fillLeaveSubstitutes(selected));
+$('leave-sub').addEventListener('change', () => {
+  syncLeaveOther();
+  if (!$('leave-other').disabled) $('leave-other').focus();
+});
 $('leave-cancel').addEventListener('click', () => $('leave-dialog').close());
 async function saveLeave(action) {
   const n = selected,
@@ -1278,7 +1323,14 @@ async function saveLeave(action) {
   try {
     if (action === 'remove') await api('DELETE', 'folgas-digisac/' + rec.id);
     else {
-      const item = { date: isoOf(n), agente: $('leave-agent').value, substituto: $('leave-sub').value };
+      const outro = $('leave-sub').value === '__outro';
+      const item = {
+        date: isoOf(n),
+        agente: $('leave-agent').value,
+        substituto: outro ? '' : $('leave-sub').value,
+        substitutoNome: outro ? $('leave-other').value : '',
+      };
+      if (outro && !item.substitutoNome.trim()) throw new Error('Digite o nome do substituto.');
       if (rec) await api('PUT', 'folgas-digisac/' + rec.id, item);
       else await api('POST', 'folgas-digisac', item);
     }
@@ -1295,7 +1347,7 @@ $('leave-form').addEventListener('submit', (ev) => {
   saveLeave('save');
 });
 $('leave-remove').addEventListener('click', () => {
-  if (confirm('Remover a folga do DigiSac de ' + fullFmt.format(d(selected)) + '?')) saveLeave('remove');
+  if (confirm('Remover o substituto do DigiSac de ' + fullFmt.format(d(selected)) + '?')) saveLeave('remove');
 });
 // Página aberta de um dia para o outro: ao voltar para a aba, repinta "hoje" e os dias passados.
 document.addEventListener('visibilitychange', () => {

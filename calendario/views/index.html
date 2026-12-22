@@ -99,7 +99,7 @@
               hidden=""><strong>⚑ DigiSac sem cobertura.</strong> Ninguém escalado no DigiSac neste dia.</p>
             <p id="crc-leave" class="warning-note leave-note" hidden=""></p>
             <div class="crews" id="crc-crews"></div>
-            <button type="button" class="btn secondary" id="crc-leave-open" hidden>Registrar folga do DigiSac</button>
+            <button type="button" class="btn secondary" id="crc-leave-open" hidden>Registrar substituto do DigiSac</button>
           </section>
           <section class="card reinforcement" id="crc-admin" aria-labelledby="crc-reinforce-title" hidden><span
               class="eyebrow" id="crc-reinforce-eyebrow">Validar alerta</span>
@@ -216,13 +216,15 @@
       <dialog class="time-dialog" id="crc-leave-dialog" aria-labelledby="crc-leave-title">
         <div class="td-head">
           <span class="eyebrow">DigiSac</span>
-          <h3 id="crc-leave-title">Folga e substituto</h3>
+          <h3 id="crc-leave-title">Substituto no DigiSac</h3>
           <p class="muted" id="crc-leave-day"></p>
         </div>
         <form id="crc-leave-form" novalidate>
           <div class="td-section">
-            <label>Agente de folga <select id="crc-leave-agent"></select></label>
+            <label>Agente ausente (folga ou férias) <select id="crc-leave-agent"></select></label>
             <label>Substituto <select id="crc-leave-sub"></select></label>
+            <label id="crc-leave-other-wrap" hidden>Nome do substituto <input id="crc-leave-other" maxlength="100"
+                autocomplete="off" disabled></label>
           </div>
           <p class="td-error" id="crc-leave-error" role="alert" hidden></p>
           <div class="td-actions">

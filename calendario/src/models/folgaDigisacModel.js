@@ -1,4 +1,5 @@
-// Model: folgas do DigiSac (quem folga num dia e quem cobre), persistidas em JSON no volume
+// Model: ausências do DigiSac (folga ou férias do titular num dia) e quem cobre: um agente da
+// escala (substituto) ou um nome digitado (substitutoNome), persistidas em JSON no volume
 // de dados (folgas-digisac.json), do mesmo jeito que reforços e férias.
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const { dataDir } = require('../config/env');
@@ -22,12 +23,13 @@ function writeAll(list) {
 
 /** Valida a entrada. Devolve { data } ou { error, status }. `selfId` ignora o próprio registro ao checar duplicidade. */
 function validate(b = {}, selfId = null) {
-  const data = { date: str(b.date, 10), agente: str(b.agente, 60), substituto: str(b.substituto, 60) };
+  const data = { date: str(b.date, 10), agente: str(b.agente, 60), substituto: str(b.substituto, 60), substitutoNome: str(b.substitutoNome, 100).replace(/\s+/g, ' ') };
   const agentes = Escala.get().agentes;
   if (!isoDate(data.date)) return { error: 'Data inválida', status: 400 };
   if (!agentes.some(a => a.id === data.agente && a.area === 'DigiSac')) return { error: 'Agente do DigiSac inválido', status: 400 };
   if (data.substituto && (data.substituto === data.agente || !agentes.some(a => a.id === data.substituto)))
     return { error: 'Substituto inválido', status: 400 };
+  if (data.substituto && data.substitutoNome) return { error: 'Informe o substituto da lista ou um nome, não os dois', status: 400 };
   if (readAll().some(f => f.id !== selfId && f.date === data.date))
     return { error: 'Já existe uma folga do DigiSac registrada neste dia', status: 409 };
   return { data };
