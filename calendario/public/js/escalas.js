@@ -170,6 +170,16 @@ const crew = (n, away) => [
 // (se houver); crew() e as regras da Fila não mudam.
 const leaveOf = (n) => digisacLeaves[n] || null;
 // Nome curto para o cartão: apelido, se existir; senão primeiro e último nome ("Carlos Stahnke").
+// Etiqueta de dia com texto completo (telas largas) e curto (≤720px), para nunca estourar a célula
+function dualChip(icon, full, mini, cls) {
+  const c = el('span', icon, cls);
+  c.append(el('span', full, 'full-label'));
+  if (mini) c.append(el('span', mini, 'mini-label'));
+  return c;
+}
+function firstWord(t) {
+  return String(t || '').trim().split(/\s+/)[0];
+}
 function leaveName(id) {
   const apelido = mobileOff[id];
   const full = agentFullName(id);
@@ -476,9 +486,10 @@ function showMonth(m, keep = null) {
       const xm = extraMonday(n, people);
       if (xm) {
         b.classList.add('has-xtra');
-        const label = el(
-          'span',
-          '⇄ ' + (mobileOff[xm[0]] || xm[1]) + ' · segunda extra',
+        const label = dualChip(
+          '⇄ ',
+          firstWord(mobileOff[xm[0]] || xm[1]) + ' · extra',
+          'extra',
           'cal-chip cal-xtra cell-off',
         );
         label.title =
@@ -502,17 +513,17 @@ function showMonth(m, keep = null) {
       b.setAttribute('aria-label', b.getAttribute('aria-label') + ', de férias: ' + away.length);
     }
     if (hol) {
-      const label = el('span', '⚑ FERIADO', 'cal-chip cal-hol cell-off');
+      const label = dualChip('⚑ ', 'FERIADO', '', 'cal-chip cal-hol cell-off');
       label.title = hol;
       b.append(label);
     }
     if (absent) {
-      const label = el('span', mobileOff[absent] + ' · Folga', 'cal-chip cal-off cell-off');
+      const label = dualChip('', mobileOff[absent] + ' · Folga', 'Folga', 'cal-chip cal-off cell-off');
       label.title = 'Folga: ' + ((sheet.find((q) => q[0] === absent) || [])[1] || shortOff[absent]);
       b.append(label);
     }
     if (gap) {
-      const label = el('span', 'Fila 18h–19h', 'cal-chip cal-gap cell-off');
+      const label = dualChip('', 'Fila 18h–19h', '18–19h', 'cal-chip cal-gap cell-off');
       {
         const fila = people
           .filter((p) => p[6] === 'Fila' || p[6] === 'Fila / Projeto')
@@ -524,9 +535,10 @@ function showMonth(m, keep = null) {
       b.append(label);
     }
     if (solo) {
-      const label = el(
-        'span',
-        '⚑ Sábado: ' + people.length + (people.length === 1 ? ' agente' : ' agentes'),
+      const label = dualChip(
+        '⚑ ',
+        'Sábado: ' + people.length + (people.length === 1 ? ' agente' : ' agentes'),
+        String(people.length),
         'cal-chip cal-gap cell-off',
       );
       label.title =
@@ -537,16 +549,15 @@ function showMonth(m, keep = null) {
       b.append(label);
     }
     if (dg) {
-      const label = el('span', '⚑ ', 'cal-chip cal-dg cell-off');
-      label.append(el('span', 'DigiSac sem cobertura', 'full-label'), el('span', 'sem D', 'mini-label'));
+      const label = dualChip('⚑ ', 'sem DigiSac', '', 'cal-chip cal-dg cell-off');
       label.title = 'Ninguém escalado no DigiSac neste dia' + (rec ? '\n(folga sem substituto)' : '');
       b.append(label);
     }
     if (rec) {
       // Em tela estreita (full-label some), fica só "🏳 folga" / "⇄ cobre"; o tooltip tem os nomes.
-      const label = el('span', '🏳 ', 'cal-chip cal-dg cal-leave cell-off');
+      const label = el('span', '', 'cal-chip cal-dg cal-leave cell-off');
       label.append(
-        el('span', 'DigiSac: ' + leaveKind(n, rec) + ' (' + leaveName(rec.agente) + ')', 'full-label'),
+        el('span', leaveKind(n, rec) + ' · ' + firstWord(leaveName(rec.agente)), 'full-label'),
         el('span', leaveKind(n, rec) === 'férias' ? 'fér.' : 'folga', 'mini-label'),
       );
       const sub = substituteName(rec);
@@ -557,16 +568,6 @@ function showMonth(m, keep = null) {
         agentFullName(rec.agente) +
         (sub ? '\nSubstituto: ' + sub : '\nSem substituto registrado');
       b.append(label);
-      if (sub)
-      {
-        const cover = el('span', '⇄ ', 'cal-chip a3 cal-cover cell-off');
-        cover.append(
-          el('span', (rec.substitutoNome || leaveName(rec.substituto)) + ' cobre', 'full-label'),
-          el('span', 'cobre', 'mini-label'),
-        );
-        cover.title = 'Substituto: ' + sub;
-        b.append(cover);
-      }
     }
     b.addEventListener('click', (ev) => {
       clearDashHl();

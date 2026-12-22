@@ -2864,3 +2864,40 @@ body {
   height: fit-content;
 }
 
+
+/* Flags do DigiSac dentro do dia: pílulas compactas (só o necessário), em vez de barras de largura total */
+.crc-manual .date .cal-chip.cal-dg,
+.crc-manual .date .cal-chip.cal-cover,
+.crc-manual .date .cal-chip.cal-gap.cell-off,
+.crc-manual .date .cal-chip.cal-xtra.cell-off {
+  width: fit-content;
+  max-width: 100%;
+  justify-self: center;
+  padding: 1px 7px;
+  min-height: 0;
+  gap: 3px;
+  font-size: 0.64rem;
+  white-space: nowrap;
+  border-radius: 999px;
+}
+.crc-manual .date .cal-chip.cal-cover {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Etiquetas dos dias nunca passam da célula: sem quebra no meio da palavra e com corte se faltar espaço */
+.crc-manual .date .cell-off {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  gap: 4px;
+}
+@media (max-width: 720px) {
+  .crc-manual .date .cell-off {
+    padding-inline: 3px;
+    font-size: 0.58rem;
+    gap: 2px;
+  }
+}
