@@ -1304,6 +1304,7 @@ function vacationDaysLeft(n, agente) {
 }
 function syncLeaveAll() {
   const show = !leaveOf(selected) && vacationDaysLeft(selected, $('leave-agent').value).length > 0;
+  $('leave-all').checked = false; // opcional: só vale para os outros dias se o usuário marcar
   $('leave-all-wrap').hidden = !show;
 }
 // Mostra o campo de nome só quando "Outro" está escolhido.
