@@ -338,8 +338,6 @@ function renderDetail() {
       const xm = dias === 'TS' && n % 7 === 0;
       const st = el('strong', name);
       if (xm) st.append(' ', el('span', '⇄ segunda extra', 'cal-chip cal-xtra'));
-      if (rec && area === 'DigiSac' && id === (substituteRow(rec) || [])[0])
-        st.append(' ', el('span', '⇄ cobre ' + (leaveKind(n, rec) === 'férias' ? 'as férias' : 'a folga'), 'cal-chip a3'));
       li.append(
         st,
         el(
@@ -554,7 +552,7 @@ function showMonth(m, keep = null) {
       b.append(label);
     }
     if (rec) {
-      // Em tela estreita (full-label some), fica só "🏳 folga" / "⇄ cobre"; o tooltip tem os nomes.
+      // Em tela estreita (full-label some), fica só "folga" / "fér."; o tooltip tem os nomes.
       const label = el('span', '', 'cal-chip cal-dg cal-leave cell-off');
       label.append(
         el('span', leaveKind(n, rec) + ' · ' + firstWord(leaveName(rec.agente)), 'full-label'),
