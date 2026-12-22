@@ -65,11 +65,11 @@
             <div class="leg-group"><span class="leg-label">Marcações</span><span class="cal-chip cal-xtra">⇄ Segunda
                 extra
                 · compensa folga de sábado</span><span class="cal-chip cal-off">Folga de sábado · ciclo de 4
-                semanas</span><span class="cal-chip cal-hol">⚑ Feriado · só agentes adicionados</span></div>
+                semanas</span><span class="cal-chip cal-hol">⚑ Feriado · só agentes adicionados</span><span class="cal-chip cal-gap">DigiSac: folga ou férias</span></div>
             <div class="leg-group"><span class="leg-label">Férias</span><span class="cal-chip cal-fer fer-1">1 agente</span><span class="cal-chip cal-fer fer-2">2</span><span class="cal-chip cal-fer fer-3">3</span><span class="cal-chip cal-fer fer-4">4+</span><span class="leg-note">faixa azul na lateral do dia</span></div>
             <div class="leg-group"><span class="leg-label">Alertas</span><span class="cal-chip cal-gap">⚑ Sábado com
                 menos
-                de 2 agentes</span><span class="cal-chip cal-gap">⚑ Fila 18h–19h sem cobertura</span></div>
+                de 2 agentes</span><span class="cal-chip cal-gap">⚑ Fila 18h–19h sem cobertura</span><span class="cal-chip cal-gap">⚑ DigiSac sem cobertura</span></div>
           </div>
           <div class="dates" id="crc-dates" aria-label="Dias do mês"></div>
           <p class="muted agenda-note">A cada 4 semanas, Fabio folga no 1º sábado e Gustavo Maia no 3º. Nos outros dois
@@ -87,6 +87,7 @@
                 <h2 id="crc-day"></h2>
               </div><span class="badge" id="crc-count" role="status"></span>
             </div>
+            <button type="button" class="btn secondary" id="crc-leave-open" hidden>Registrar substituto do DigiSac</button>
             <p id="crc-holiday" class="warning-note hol-note" hidden=""></p>
             <p id="crc-off" class="warning-note" hidden=""></p>
             <p id="crc-vacations" class="warning-note vac-note" hidden=""></p>
@@ -95,6 +96,8 @@
             <p id="crc-coverage" class="warning-note" hidden=""><strong>Fila · 18h–19h:</strong> cobertura pendente.
               Definir
               substituto para o Junqueira.</p>
+            <p id="crc-dg-gap" class="warning-note" hidden=""><strong>⚑ DigiSac sem cobertura.</strong> Ninguém escalado no DigiSac neste dia.</p>
+            <p id="crc-leave" class="warning-note" hidden=""></p>
             <div class="crews" id="crc-crews"></div>
           </section>
           <section class="card reinforcement" id="crc-admin" aria-labelledby="crc-reinforce-title" hidden><span
@@ -209,6 +212,30 @@
           </table>
         </div>
       </section>
+      <dialog class="time-dialog" id="crc-leave-dialog" aria-labelledby="crc-leave-title">
+        <div class="td-head">
+          <span class="eyebrow">DigiSac</span>
+          <h3 id="crc-leave-title">Substituto no DigiSac</h3>
+          <p class="muted" id="crc-leave-day"></p>
+        </div>
+        <form id="crc-leave-form" novalidate>
+          <div class="td-section">
+            <label>Agente ausente (folga ou férias) <select id="crc-leave-agent"></select></label>
+            <label>Substituto <select id="crc-leave-sub"></select></label>
+            <p class="muted" id="crc-leave-hint">Um substituto da lista sai da escala dele neste dia e passa para o DigiSac.</p>
+            <label id="crc-leave-other-wrap" hidden>Nome do substituto <input id="crc-leave-other" maxlength="100"
+                autocomplete="off" disabled></label>
+            <label id="crc-leave-all-wrap" class="td-check" hidden><input type="checkbox" id="crc-leave-all">
+              <span id="crc-leave-all-text">Aplicar aos outros dias úteis destas férias que ainda estão sem substituto</span></label>
+          </div>
+          <p class="td-error" id="crc-leave-error" role="alert" hidden></p>
+          <div class="td-actions">
+            <button type="button" class="btn secondary" id="crc-leave-remove" hidden>Remover substituto</button>
+            <button type="button" class="btn secondary" id="crc-leave-cancel">Cancelar</button>
+            <button type="submit" class="btn accent">Salvar</button>
+          </div>
+        </form>
+      </dialog>
       <footer class="muted colophon">A vaga 12927902 não tem horário definido e não entra na escala. Feriados nacionais
         aparecem em vermelho, sem escala regular. Só aparecem na Fila os agentes adicionados manualmente. Carnaval,
         Corpus Christi e feriados estaduais/municipais não foram incluídos.</footer>

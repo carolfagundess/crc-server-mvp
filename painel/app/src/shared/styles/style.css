@@ -1704,26 +1704,3 @@ body {
 #page-relatorios #rel-documento[contenteditable="true"] {
   outline: 3px dashed var(--amber);
 }
-
-/* Impressão: só o documento (o JS põe uma cópia dele no body, com o id rel-impressao) */
-#rel-impressao {
-  display: none;
-}
-
-@media print {
-  body.imprimindo-rel > *:not(#rel-impressao) {
-    display: none !important;
-  }
-
-  body.imprimindo-rel #rel-impressao {
-    display: block;
-    background: #fff;
-    color: #111;
-    line-height: 1.6;
-  }
-
-  body.imprimindo-rel #rel-impressao h3,
-  body.imprimindo-rel #rel-impressao section {
-    margin-bottom: 16px;
-  }
-}

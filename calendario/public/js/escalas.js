@@ -45,6 +45,7 @@ const TOKEN_KEY = 'crc-token';
 let token = localStorage.getItem(TOKEN_KEY) || '';
 let all = [],
   reinforcements = {},
+  digisacLeaves = {}, // folgas do DigiSac por dia: { n: { id, date, agente, substituto } }
   editing = null;
 const nOf = (iso) => Math.round((Date.parse(iso + 'T00:00:00Z') - d(0)) / 86400000);
 const isoOf = (n) => d(n).toISOString().slice(0, 10);
@@ -117,6 +118,17 @@ async function loadReinforcements() {
     if (n >= 0) (reinforcements[n] = reinforcements[n] || []).push(a);
   }
 }
+async function loadDigisacLeaves() {
+  let list = [];
+  try {
+    list = await api('GET', 'folgas-digisac');
+  } catch {}
+  digisacLeaves = {};
+  for (const f of list) {
+    const n = nOf(f.date);
+    if (n >= 0) digisacLeaves[n] = f;
+  }
+}
 const coversLate = (start, end, from, to) =>
   start <= '18:00' && end >= '19:00' && (!from || to <= '18:00' || from >= '19:00');
 const pendingCoverage = (n, away) =>
@@ -154,6 +166,85 @@ const crew = (n, away) => [
     'Fila',
   ]),
 ];
+// Folga do DigiSac: só apresentação. O titular em folga sai do DigiSac e entra o substituto
+// (se houver); crew() e as regras da Fila não mudam.
+const leaveOf = (n) => digisacLeaves[n] || null;
+// Nome curto para o cartão: apelido, se existir; senão primeiro e último nome ("Carlos Stahnke").
+// Etiqueta de dia com texto completo (telas largas) e curto (≤720px), para nunca estourar a célula
+function dualChip(icon, full, mini, cls) {
+  const c = el('span', icon, cls);
+  c.append(el('span', full, 'full-label'));
+  if (mini) c.append(el('span', mini, 'mini-label'));
+  return c;
+}
+function firstWord(t) {
+  return String(t || '').trim().split(/\s+/)[0];
+}
+function leaveName(id) {
+  const apelido = mobileOff[id];
+  const full = agentFullName(id);
+  if (apelido && apelido !== full) return apelido;
+  const w = titleName(full)
+    .split(' ')
+    .filter((x) => !['da', 'das', 'de', 'do', 'dos'].includes(x));
+  return w.length > 1 ? w[0] + ' ' + w[w.length - 1] : w[0];
+}
+const sheetRow = (id) => sheet.find((p) => p[0] === id);
+// Linha do substituto: agente da escala (com os horários dele) ou nome digitado (sem horário).
+function substituteRow(rec) {
+  if (rec.substitutoNome)
+    return ['outro-' + normalizeName(rec.substitutoNome), rec.substitutoNome, 'R', '', '', '', 'DigiSac'];
+  const s = rec.substituto && sheetRow(rec.substituto);
+  return s ? [s[0], s[1], s[2], s[3], s[4], s[5], 'DigiSac'] : null;
+}
+const substituteName = (rec) =>
+  rec.substitutoNome || (rec.substituto ? agentFullName(rec.substituto) : '');
+// Titular ausente: escalado (folga) ou de férias no dia. Folga e férias aparecem com o nome certo.
+const leaveKind = (n, rec) => (onVacation(n).some((v) => v[0] === rec.agente) ? 'férias' : 'folga');
+function withDigisacCover(n, people) {
+  const rec = leaveOf(n);
+  if (!rec) return people;
+  const sub = substituteRow(rec);
+  const rest = people.filter(
+    (p) => !(p[0] === rec.agente && p[6] === 'DigiSac') && !(sub && p[0] === sub[0]),
+  );
+  return sub ? [...rest, sub] : rest;
+}
+// Agente da escala movido para o DigiSac neste dia (o substituto da lista): sai da área dele.
+// Para o cálculo da escala regular ele conta como ausente; crew() e as regras não mudam.
+const movedOut = (n) => {
+  const rec = leaveOf(n),
+    s = rec && rec.substituto && sheetRow(rec.substituto);
+  return s && s[6] !== 'DigiSac' ? s : null;
+};
+const awayCrew = (n) => {
+  const away = onVacation(n),
+    m = movedOut(n);
+  return m ? [...away, [m[0], isoOf(n), isoOf(n)]] : away;
+};
+// Quem pode ser registrado como ausente: DigiSac escalado no dia, ou de férias num dia útil.
+const digisacTitulares = (n, people) => {
+  const away = onVacation(n),
+    workday = n >= 0 && !isHol(n) && n % 7 <= 4;
+  return sheet.filter(
+    (p) =>
+      p[6] === 'DigiSac' &&
+      (people.some((q) => q[0] === p[0]) || (workday && away.some((v) => v[0] === p[0]))),
+  );
+};
+// DigiSac sem cobertura: dia útil em que ninguém ficou escalado no DigiSac (folga sem substituto,
+// férias do agente). Só alerta; não muda quem está escalado.
+const digisacGap = (n, shown) =>
+  sheet.some((p) => p[6] === 'DigiSac') &&
+  !isHol(n) &&
+  n % 7 <= 4 &&
+  !shown.some((p) => p[6] === 'DigiSac');
+// Hoje pelo relógio do navegador (só dia/mês/ano), na mesma numeração dos dias da escala.
+const todayN = () => {
+  const t = new Date();
+  return Math.round((Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) - d(0)) / 86400000);
+};
+let paintedToday = null;
 const needsSaturday = (n, people) =>
   n % 7 === 5 &&
   !isHol(n) &&
@@ -169,9 +260,11 @@ function el(tag, text, cls) {
 function renderDetail() {
   const n = selected,
     away = onVacation(n),
-    people = crew(n, away),
+    people = crew(n, awayCrew(n)),
+    shown = withDigisacCover(n, people),
+    rec = leaveOf(n),
     absent = sheet.find((p) => p[0] === off(n));
-  $('coverage').hidden = !pendingCoverage(n, away);
+  $('coverage').hidden = !pendingCoverage(n, awayCrew(n));
   $('vacations').hidden = !away.length;
   $('solo').hidden = !needsSaturday(n, people);
   $('holiday').hidden = !isHol(n);
@@ -197,8 +290,26 @@ function renderDetail() {
         .join(' · ')
     : '';
   $('day').textContent = firstUpper(namesFmt.format(d(n)));
-  $('count').textContent =
-    people.length + (people.length === 1 ? ' pessoa escalada' : ' pessoas escaladas');
+  const heads = new Set(shown.map((p) => p[0])).size; // o substituto pode já estar na Fila
+  $('count').textContent = heads + (heads === 1 ? ' pessoa escalada' : ' pessoas escaladas');
+  $('dg-gap').hidden = !digisacGap(n, shown);
+  $('leave').hidden = !rec;
+  $('leave').textContent = rec
+    ? '🏳 DigiSac: ' +
+      leaveKind(n, rec) +
+      ' (' +
+      agentFullName(rec.agente) +
+      '). ' +
+      (substituteName(rec)
+        ? 'Substituto: ' +
+          substituteName(rec) +
+          (movedOut(n) ? ' (sai de ' + movedOut(n)[6] + ' neste dia)' : '') +
+          '.'
+        : 'Sem substituto registrado.')
+    : '';
+  const canLeave = !!(rec || digisacTitulares(n, people).length);
+  $('leave-open').hidden = !ADMIN || !canLeave;
+  $('leave-open').textContent = rec ? 'Editar substituto do DigiSac' : 'Registrar substituto do DigiSac';
   $('off').hidden = !absent;
   $('off').textContent = absent
     ? 'Folga do ciclo: ' +
@@ -206,7 +317,7 @@ function renderDetail() {
       (away.some((v) => v[0] === absent[0]) ? ' (também em férias nesta data).' : '.')
     : '';
   $('crews').replaceChildren();
-  if (!people.length) {
+  if (!shown.length) {
     $('crews').append(
       el(
         'p',
@@ -217,7 +328,7 @@ function renderDetail() {
     return;
   }
   for (const area of areas) {
-    const list = people.filter((p) => p[6] === area);
+    const list = shown.filter((p) => p[6] === area);
     if (!list.length) continue;
     const sec = el('section', '', 'crew');
     sec.dataset.area = area;
@@ -231,10 +342,12 @@ function renderDetail() {
         st,
         el(
           'small',
-          start +
-            '–' +
-            end +
-            (interval ? ' · Intervalo ' + interval : ' · Sem intervalo registrado'),
+          start
+            ? start +
+                '–' +
+                end +
+                (interval ? ' · Intervalo ' + interval : ' · Sem intervalo registrado')
+            : 'Horário não informado',
         ),
       );
       ul.append(li);
@@ -249,7 +362,8 @@ const setAdding = (on) => {
 };
 $('side-close').addEventListener('click', () => setAdding(false));
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && ADMIN && !editing && !$('time-dialog').open) setAdding(false);
+  if (e.key === 'Escape' && ADMIN && !editing && !$('time-dialog').open && !$('leave-dialog').open)
+    setAdding(false);
 });
 const sideBeside = () => matchMedia('(min-width: 981px)').matches;
 const monthFmt = new Intl.DateTimeFormat('pt-BR', {
@@ -277,10 +391,12 @@ function showMonth(m, keep = null) {
   $('period').textContent = firstUpper(monthFmt.format(start));
   $('prev').disabled = month === 0;
   const board = $('dates');
+  const hoje = todayN();
+  paintedToday = hoje;
   board.replaceChildren();
   for (const label of weekdays) board.append(el('span', label, 'month-wd'));
   const slots = Math.ceil((leading + total) / 7) * 7;
-  const tally = { off: [], hol: [], solo: [], gap: [], ferias: [] };
+  const tally = { off: [], hol: [], solo: [], gap: [], dg: [], ferias: [] };
   for (let i = 0; i < slots; i++) {
     const j = i - leading,
       n = n0 + j;
@@ -297,12 +413,16 @@ function showMonth(m, keep = null) {
       continue;
     }
     const away = onVacation(n),
-      people = crew(n, away),
+      people = crew(n, awayCrew(n)),
+      shown = withDigisacCover(n, people),
+      rec = leaveOf(n),
       absent = off(n),
-      gap = pendingCoverage(n, away),
+      gap = pendingCoverage(n, awayCrew(n)),
       solo = needsSaturday(n, people),
+      dg = digisacGap(n, shown),
       hol = holName(n);
     if (gap) tally.gap.push(n);
+    if (dg) tally.dg.push(n);
     if (solo) tally.solo.push(n);
     if (hol) tally.hol.push(n);
     if (absent) tally.off.push(n);
@@ -314,13 +434,17 @@ function showMonth(m, keep = null) {
         (i % 7 >= 5 ? ' weekend' : '') +
         (absent ? ' has-off' : '') +
         (hol ? ' is-holiday' : '') +
-        (gap || solo ? ' has-gap' : ''),
+        (gap || solo ? ' has-gap' : '') +
+        (dg ? ' has-dg' : '') +
+        (n < hoje ? ' is-past' : '') +
+        (n === hoje ? ' is-today' : ''),
     );
+    if (n === hoje) b.setAttribute('aria-current', 'date');
     b.type = 'button';
     b.dataset.n = n;
     const counts = areas.map(
       (area) =>
-        people.filter((p) => p[6] === area || (area === 'Fila' && p[6] === 'Fila / Projeto'))
+        shown.filter((p) => p[6] === area || (area === 'Fila' && p[6] === 'Fila / Projeto'))
           .length,
     );
     const info = areas
@@ -333,11 +457,14 @@ function showMonth(m, keep = null) {
         (info ? ', ' + info : ', sem escala') +
         (absent ? ', folga de ' + shortOff[absent] : '') +
         (hol ? ', FERIADO: ' + hol : '') +
+        (n === hoje ? ', hoje' : '') +
+        (rec ? ', DigiSac: ' + leaveKind(n, rec) + ' de ' + agentFullName(rec.agente) : '') +
+        (dg ? ', DigiSac sem cobertura' : '') +
         (solo ? ', sábado com menos de dois agentes na Fila' : '') +
         (gap ? ', Fila das 18h às 19h sem cobertura' : ''),
     );
     b.append(el('span', String(j + 1), 'day-num'));
-    if (people.length) {
+    if (shown.length) {
       const box = el('span', '', 'cal-counts');
       box.setAttribute('aria-hidden', 'true');
       counts.forEach((v, k) => {
@@ -357,9 +484,10 @@ function showMonth(m, keep = null) {
       const xm = extraMonday(n, people);
       if (xm) {
         b.classList.add('has-xtra');
-        const label = el(
-          'span',
-          '⇄ ' + (mobileOff[xm[0]] || xm[1]) + ' · segunda extra',
+        const label = dualChip(
+          '⇄ ',
+          firstWord(mobileOff[xm[0]] || xm[1]) + ' · extra',
+          'extra',
           'cal-chip cal-xtra cell-off',
         );
         label.title =
@@ -383,17 +511,17 @@ function showMonth(m, keep = null) {
       b.setAttribute('aria-label', b.getAttribute('aria-label') + ', de férias: ' + away.length);
     }
     if (hol) {
-      const label = el('span', '⚑ FERIADO', 'cal-chip cal-hol cell-off');
+      const label = dualChip('⚑ ', 'FERIADO', '', 'cal-chip cal-hol cell-off');
       label.title = hol;
       b.append(label);
     }
     if (absent) {
-      const label = el('span', mobileOff[absent] + ' · Folga', 'cal-chip cal-off cell-off');
+      const label = dualChip('', mobileOff[absent] + ' · Folga', 'Folga', 'cal-chip cal-off cell-off');
       label.title = 'Folga: ' + ((sheet.find((q) => q[0] === absent) || [])[1] || shortOff[absent]);
       b.append(label);
     }
     if (gap) {
-      const label = el('span', 'Fila 18h–19h', 'cal-chip cal-gap cell-off');
+      const label = dualChip('', 'Fila 18h–19h', '18–19h', 'cal-chip cal-gap cell-off');
       {
         const fila = people
           .filter((p) => p[6] === 'Fila' || p[6] === 'Fila / Projeto')
@@ -405,9 +533,10 @@ function showMonth(m, keep = null) {
       b.append(label);
     }
     if (solo) {
-      const label = el(
-        'span',
-        '⚑ Sábado: ' + people.length + (people.length === 1 ? ' agente' : ' agentes'),
+      const label = dualChip(
+        '⚑ ',
+        'Sábado: ' + people.length + (people.length === 1 ? ' agente' : ' agentes'),
+        String(people.length),
         'cal-chip cal-gap cell-off',
       );
       label.title =
@@ -415,6 +544,32 @@ function showMonth(m, keep = null) {
         (people.length
           ? '\nEscalado: ' + people.map((p) => p[1]).join(', ')
           : '\nNinguém escalado');
+      b.append(label);
+    }
+    if (dg) {
+      const label = dualChip('⚑ ', 'sem DigiSac', '', 'cal-chip cal-dg cell-off');
+      label.title = 'Ninguém escalado no DigiSac neste dia' + (rec ? '\n(folga sem substituto)' : '');
+      b.append(label);
+    }
+    if (rec) {
+      // Em tela estreita (full-label some), fica só "folga" / "fér."; o tooltip tem os nomes.
+      const sub = substituteName(rec);
+      const label = el('span', '', 'cal-chip cal-dg cal-leave cell-off');
+      label.classList.toggle('is-covered', !!sub);
+      label.append(
+        el(
+          'span',
+          'DigiSac: ' + leaveKind(n, rec) + ' · ' + firstWord(leaveName(rec.agente)) + (sub ? ' ✓' : ''),
+          'full-label',
+        ),
+        el('span', (leaveKind(n, rec) === 'férias' ? 'fér.' : 'folga') + (sub ? ' ✓' : ''), 'mini-label'),
+      );
+      label.title =
+        'DigiSac: ' +
+        leaveKind(n, rec) +
+        ' de ' +
+        agentFullName(rec.agente) +
+        (sub ? '\nSubstituto: ' + sub : '\nSem substituto registrado');
       b.append(label);
     }
     b.addEventListener('click', (ev) => {
@@ -497,6 +652,14 @@ function paintDashboard(t, start, next) {
       u: (v) => unit(v, 'alerta', 'alertas'),
       sub: (v) => (v ? list(t.gap) + ' · pendente' + (v > 1 ? 's' : '') : 'Tudo coberto'),
       cls: (v) => (v ? 'alert' : 'ok'),
+    },
+    {
+      k: 'dg',
+      t: 'DigiSac sem cobertura',
+      ns: t.dg,
+      u: (v) => unit(v, 'alerta', 'alertas'),
+      sub: (v) => (v ? list(t.dg) + ' · sem ninguém no DigiSac' : 'Tudo coberto'),
+      cls: (v) => (v ? 'fer' : 'ok'),
     },
     {
       k: 'add',
@@ -688,7 +851,7 @@ $('time-mode').addEventListener('change', () => {
   if ($('time-mode').value === 'manual') openTimeDialog();
 });
 function renderReinforcement(n) {
-  const away = onVacation(n),
+  const away = awayCrew(n),
     people = crew(n, away),
     late = pendingCoverage(n, away),
     sat = needsSaturday(n, people),
@@ -841,7 +1004,7 @@ $('cancel').addEventListener('click', () => {
 $('reinforce').addEventListener('submit', async (event) => {
   event.preventDefault();
   const n = selected,
-    away = onVacation(n),
+    away = awayCrew(n),
     people = crew(n, away),
     late = pendingCoverage(n, away);
   if (!editing && !isHol(n) && !late && !needsSaturday(n, people)) return;
@@ -926,7 +1089,7 @@ function renderPreview() {
   $('pv-agent').textContent = name || '—';
   $('pv-day').textContent = firstUpper(namesFmt.format(d(n)));
   $('pv-time').textContent = time || '—';
-  const away = onVacation(n),
+  const away = awayCrew(n),
     people = crew(n, away),
     sat = needsSaturday(n, people),
     late = pendingCoverage(n, away);
@@ -1107,6 +1270,152 @@ $('vac-form').addEventListener('submit', async (event) => {
     $('vac-status').textContent = e.message;
   }
 });
+// Folga do DigiSac (admin): escolhe quem folga e quem cobre; salva em folgas-digisac.json pela API.
+function fillLeaveSubstitutes(selected) {
+  const n = selected,
+    titular = $('leave-agent').value,
+    people = crew(n, onVacation(n));
+  // Quem cobre: agentes da escala que trabalham neste dia (fora o titular e o próprio DigiSac).
+  const options = people
+    .filter((p) => sheetRow(p[0]) && p[0] !== titular && p[6] !== 'DigiSac')
+    .map((p) => [p[0], p[1]])
+    .sort((a, b) => a[1].localeCompare(b[1], 'pt-BR'));
+  const keep = leaveOf(n)?.substituto;
+  if (keep && keep !== titular && sheetRow(keep) && !options.some((o) => o[0] === keep))
+    options.push([keep, sheetRow(keep)[1]]);
+  const none = el('option', 'Sem substituto');
+  none.value = '';
+  const other = el('option', 'Outro (digitar nome)…');
+  other.value = '__outro';
+  $('leave-sub').replaceChildren(
+    none,
+    ...options.map(([id, name]) => {
+      const o = el('option', name);
+      o.value = id;
+      return o;
+    }),
+    other,
+  );
+  syncLeaveOther();
+}
+// Férias de vários dias: oferece repetir o substituto nos outros dias úteis ainda descobertos.
+function vacationDays(n, agente, accept) {
+  const v = onVacation(n).find((x) => x[0] === agente);
+  if (!v) return [];
+  const days = [];
+  for (let k = nOf(v[1]); k <= nOf(v[2]); k++)
+    if (k !== n && k >= 0 && !isHol(k) && k % 7 <= 4 && accept(leaveOf(k))) days.push(k);
+  return days;
+}
+const vacationDaysLeft = (n, agente) => vacationDays(n, agente, (r) => !r);
+// Outros dias das mesmas férias com o mesmo substituto que o registro aberto (para trocar de uma vez).
+const sameSub = (a) => (b) =>
+  !!b && b.agente === a.agente && b.substituto === a.substituto && b.substitutoNome === a.substitutoNome;
+const vacationDaysSame = (n, rec) => vacationDays(n, rec.agente, sameSub(rec));
+function syncLeaveAll() {
+  const rec = leaveOf(selected);
+  const count = rec
+    ? vacationDaysSame(selected, rec).length
+    : vacationDaysLeft(selected, $('leave-agent').value).length;
+  $('leave-all-text').textContent = rec
+    ? 'Trocar também nos outros dias destas férias que têm o mesmo substituto'
+    : 'Aplicar aos outros dias úteis destas férias que ainda estão sem substituto';
+  const show = count > 0;
+  $('leave-all').checked = false; // opcional: só vale para os outros dias se o usuário marcar
+  $('leave-all-wrap').hidden = !show;
+}
+// Mostra o campo de nome só quando "Outro" está escolhido.
+function syncLeaveOther() {
+  const other = $('leave-sub').value === '__outro';
+  $('leave-other-wrap').hidden = !other;
+  $('leave-other').disabled = !other;
+}
+function openLeaveDialog() {
+  const n = selected,
+    rec = leaveOf(n),
+    titulares = digisacTitulares(n, crew(n, onVacation(n))).map((p) => [p[0], p[1]]);
+  if (rec && !titulares.some((t) => t[0] === rec.agente))
+    titulares.push([rec.agente, agentFullName(rec.agente)]);
+  if (!titulares.length) return;
+  $('leave-agent').replaceChildren(
+    ...titulares.map(([id, name]) => {
+      const o = el('option', name);
+      o.value = id;
+      return o;
+    }),
+  );
+  if (rec) $('leave-agent').value = rec.agente;
+  fillLeaveSubstitutes(n);
+  if (rec) {
+    $('leave-sub').value = rec.substitutoNome ? '__outro' : rec.substituto || '';
+    $('leave-other').value = rec.substitutoNome || '';
+  } else $('leave-other').value = '';
+  syncLeaveOther();
+  $('leave-day').textContent = firstUpper(namesFmt.format(d(n)));
+  syncLeaveAll();
+  $('leave-remove').hidden = !rec;
+  $('leave-error').hidden = true;
+  $('leave-dialog').showModal();
+}
+$('leave-open').addEventListener('click', openLeaveDialog);
+$('leave-agent').addEventListener('change', () => {
+  fillLeaveSubstitutes(selected);
+  syncLeaveAll();
+});
+$('leave-sub').addEventListener('change', () => {
+  syncLeaveOther();
+  if (!$('leave-other').disabled) $('leave-other').focus();
+});
+$('leave-cancel').addEventListener('click', () => $('leave-dialog').close());
+async function saveLeave(action) {
+  const n = selected,
+    rec = leaveOf(n);
+  try {
+    if (action === 'remove') await api('DELETE', 'folgas-digisac/' + rec.id);
+    else {
+      const outro = $('leave-sub').value === '__outro';
+      const item = {
+        date: isoOf(n),
+        agente: $('leave-agent').value,
+        substituto: outro ? '' : $('leave-sub').value,
+        substitutoNome: outro ? $('leave-other').value : '',
+      };
+      if (outro && !item.substitutoNome.trim()) throw new Error('Digite o nome do substituto.');
+      if (rec) {
+        const others =
+          !$('leave-all-wrap').hidden && $('leave-all').checked ? vacationDaysSame(n, rec) : [];
+        await api('PUT', 'folgas-digisac/' + rec.id, item);
+        for (const k of others) {
+          if (item.substituto && onVacation(k).some((v) => v[0] === item.substituto)) continue;
+          await api('PUT', 'folgas-digisac/' + leaveOf(k).id, { ...item, date: isoOf(k) });
+        }
+      } else {
+        await api('POST', 'folgas-digisac', item);
+        if (!$('leave-all-wrap').hidden && $('leave-all').checked && (item.substituto || item.substitutoNome.trim()))
+          for (const k of vacationDaysLeft(n, item.agente)) {
+            if (item.substituto && onVacation(k).some((v) => v[0] === item.substituto)) continue;
+            await api('POST', 'folgas-digisac', { ...item, date: isoOf(k) });
+          }
+      }
+    }
+    $('leave-dialog').close();
+    await loadDigisacLeaves();
+    showMonth(month, n);
+  } catch (e) {
+    $('leave-error').textContent = e.message;
+    $('leave-error').hidden = false;
+  }
+}
+$('leave-form').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  saveLeave('save');
+});
+$('leave-remove').addEventListener('click', () => saveLeave('remove'));
+// Página aberta de um dia para o outro: ao voltar para a aba, repinta "hoje" e os dias passados.
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && paintedToday !== null && todayN() !== paintedToday)
+    showMonth(month, selected);
+});
 // Tema: claro por padrão, lua alterna escuro; preferência salva no navegador.
 const paintTheme = () => {
   const dark = document.documentElement.dataset.theme === 'dark';
@@ -1155,6 +1464,7 @@ $('logout').addEventListener('click', () => {
   }
   await loadEscala();
   await loadReinforcements();
+  await loadDigisacLeaves();
   showMonth(0);
   if (ADMIN) {
     await loadVacations();
