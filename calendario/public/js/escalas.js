@@ -553,12 +553,17 @@ function showMonth(m, keep = null) {
     }
     if (rec) {
       // Em tela estreita (full-label some), fica só "folga" / "fér."; o tooltip tem os nomes.
-      const label = el('span', '', 'cal-chip cal-dg cal-leave cell-off');
-      label.append(
-        el('span', leaveKind(n, rec) + ' · ' + firstWord(leaveName(rec.agente)), 'full-label'),
-        el('span', leaveKind(n, rec) === 'férias' ? 'fér.' : 'folga', 'mini-label'),
-      );
       const sub = substituteName(rec);
+      const label = el('span', '', 'cal-chip cal-dg cal-leave cell-off');
+      label.classList.toggle('is-covered', !!sub);
+      label.append(
+        el(
+          'span',
+          'DigiSac: ' + leaveKind(n, rec) + ' · ' + firstWord(leaveName(rec.agente)) + (sub ? ' ✓' : ''),
+          'full-label',
+        ),
+        el('span', (leaveKind(n, rec) === 'férias' ? 'fér.' : 'folga') + (sub ? ' ✓' : ''), 'mini-label'),
+      );
       label.title =
         'DigiSac: ' +
         leaveKind(n, rec) +
