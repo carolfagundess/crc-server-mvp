@@ -1410,9 +1410,7 @@ $('leave-form').addEventListener('submit', (ev) => {
   ev.preventDefault();
   saveLeave('save');
 });
-$('leave-remove').addEventListener('click', () => {
-  if (confirm('Remover o substituto do DigiSac de ' + fullFmt.format(d(selected)) + '?')) saveLeave('remove');
-});
+$('leave-remove').addEventListener('click', () => saveLeave('remove'));
 // Página aberta de um dia para o outro: ao voltar para a aba, repinta "hoje" e os dias passados.
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden && paintedToday !== null && todayN() !== paintedToday)
