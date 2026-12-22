@@ -2855,3 +2855,13 @@ body {
   }
 }
 
+/* Pop-ups no centro da tela. Sem isto o reset de margens da página (inclusive
+   `.side #crc-admin form > *`) anulava o margin:auto do <dialog> e ele abria no canto superior. */
+.crc-manual .time-dialog,
+.crc-manual .side #crc-admin form > .time-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+}
+
