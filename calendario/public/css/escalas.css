@@ -2901,3 +2901,19 @@ body {
     gap: 2px;
   }
 }
+
+.crc-manual .time-dialog .td-section label.td-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-weight: 500;
+  font-size: 0.82rem;
+}
+.crc-manual .time-dialog .td-section label.td-check input {
+  width: auto;
+  height: auto;
+  margin-top: 3px;
+}
+.crc-manual .time-dialog .td-section label.td-check[hidden] {
+  display: none;
+}

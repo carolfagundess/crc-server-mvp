@@ -1293,6 +1293,19 @@ function fillLeaveSubstitutes(selected) {
   );
   syncLeaveOther();
 }
+// Férias de vários dias: oferece repetir o substituto nos outros dias úteis ainda descobertos.
+function vacationDaysLeft(n, agente) {
+  const v = onVacation(n).find((x) => x[0] === agente);
+  if (!v) return [];
+  const days = [];
+  for (let k = nOf(v[1]); k <= nOf(v[2]); k++)
+    if (k !== n && k >= 0 && !isHol(k) && k % 7 <= 4 && !leaveOf(k)) days.push(k);
+  return days;
+}
+function syncLeaveAll() {
+  const show = !leaveOf(selected) && vacationDaysLeft(selected, $('leave-agent').value).length > 0;
+  $('leave-all-wrap').hidden = !show;
+}
 // Mostra o campo de nome só quando "Outro" está escolhido.
 function syncLeaveOther() {
   const other = $('leave-sub').value === '__outro';
@@ -1321,12 +1334,16 @@ function openLeaveDialog() {
   } else $('leave-other').value = '';
   syncLeaveOther();
   $('leave-day').textContent = firstUpper(namesFmt.format(d(n)));
+  syncLeaveAll();
   $('leave-remove').hidden = !rec;
   $('leave-error').hidden = true;
   $('leave-dialog').showModal();
 }
 $('leave-open').addEventListener('click', openLeaveDialog);
-$('leave-agent').addEventListener('change', () => fillLeaveSubstitutes(selected));
+$('leave-agent').addEventListener('change', () => {
+  fillLeaveSubstitutes(selected);
+  syncLeaveAll();
+});
 $('leave-sub').addEventListener('change', () => {
   syncLeaveOther();
   if (!$('leave-other').disabled) $('leave-other').focus();
@@ -1347,7 +1364,14 @@ async function saveLeave(action) {
       };
       if (outro && !item.substitutoNome.trim()) throw new Error('Digite o nome do substituto.');
       if (rec) await api('PUT', 'folgas-digisac/' + rec.id, item);
-      else await api('POST', 'folgas-digisac', item);
+      else {
+        await api('POST', 'folgas-digisac', item);
+        if (!$('leave-all-wrap').hidden && $('leave-all').checked && (item.substituto || item.substitutoNome.trim()))
+          for (const k of vacationDaysLeft(n, item.agente)) {
+            if (item.substituto && onVacation(k).some((v) => v[0] === item.substituto)) continue;
+            await api('POST', 'folgas-digisac', { ...item, date: isoOf(k) });
+          }
+      }
     }
     $('leave-dialog').close();
     await loadDigisacLeaves();
