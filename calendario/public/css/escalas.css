@@ -2845,3 +2845,10 @@ body {
   font: inherit;
 }
 
+/* Resumo do admin: 6 cartões de alerta/info (+ horas extras) em 3 colunas, sem cartão sozinho na linha */
+@media (min-width: 801px) {
+  .crc-manual #crc-dash-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+

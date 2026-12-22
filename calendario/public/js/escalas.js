@@ -188,6 +188,13 @@ function withDigisacCover(n, people) {
   const rest = people.filter((_, k) => k !== i);
   return sub ? [...rest, [sub[0], sub[1], sub[2], sub[3], sub[4], sub[5], 'DigiSac']] : rest;
 }
+// DigiSac sem cobertura: dia útil em que ninguém ficou escalado no DigiSac (folga sem substituto,
+// férias do agente). Só alerta; não muda quem está escalado.
+const digisacGap = (n, shown) =>
+  sheet.some((p) => p[6] === 'DigiSac') &&
+  !isHol(n) &&
+  n % 7 <= 4 &&
+  !shown.some((p) => p[6] === 'DigiSac');
 // Hoje pelo relógio do navegador (só dia/mês/ano), na mesma numeração dos dias da escala.
 const todayN = () => {
   const t = new Date();
@@ -241,6 +248,7 @@ function renderDetail() {
   $('day').textContent = firstUpper(namesFmt.format(d(n)));
   const heads = new Set(shown.map((p) => p[0])).size; // o substituto pode já estar na Fila
   $('count').textContent = heads + (heads === 1 ? ' pessoa escalada' : ' pessoas escaladas');
+  $('dg-gap').hidden = !digisacGap(n, shown);
   $('leave').hidden = !rec;
   $('leave').textContent = rec
     ? '🏳 DigiSac: folga (' +
@@ -338,7 +346,7 @@ function showMonth(m, keep = null) {
   board.replaceChildren();
   for (const label of weekdays) board.append(el('span', label, 'month-wd'));
   const slots = Math.ceil((leading + total) / 7) * 7;
-  const tally = { off: [], hol: [], solo: [], gap: [], ferias: [] };
+  const tally = { off: [], hol: [], solo: [], gap: [], dg: [], ferias: [] };
   for (let i = 0; i < slots; i++) {
     const j = i - leading,
       n = n0 + j;
@@ -361,8 +369,10 @@ function showMonth(m, keep = null) {
       absent = off(n),
       gap = pendingCoverage(n, away),
       solo = needsSaturday(n, people),
+      dg = digisacGap(n, shown),
       hol = holName(n);
     if (gap) tally.gap.push(n);
+    if (dg) tally.dg.push(n);
     if (solo) tally.solo.push(n);
     if (hol) tally.hol.push(n);
     if (absent) tally.off.push(n);
@@ -374,7 +384,7 @@ function showMonth(m, keep = null) {
         (i % 7 >= 5 ? ' weekend' : '') +
         (absent ? ' has-off' : '') +
         (hol ? ' is-holiday' : '') +
-        (gap || solo ? ' has-gap' : '') +
+        (gap || solo || dg ? ' has-gap' : '') +
         (n < hoje ? ' is-past' : '') +
         (n === hoje ? ' is-today' : ''),
     );
@@ -398,6 +408,7 @@ function showMonth(m, keep = null) {
         (hol ? ', FERIADO: ' + hol : '') +
         (n === hoje ? ', hoje' : '') +
         (rec ? ', DigiSac: folga de ' + agentFullName(rec.agente) : '') +
+        (dg ? ', DigiSac sem cobertura' : '') +
         (solo ? ', sábado com menos de dois agentes na Fila' : '') +
         (gap ? ', Fila das 18h às 19h sem cobertura' : ''),
     );
@@ -480,6 +491,12 @@ function showMonth(m, keep = null) {
         (people.length
           ? '\nEscalado: ' + people.map((p) => p[1]).join(', ')
           : '\nNinguém escalado');
+      b.append(label);
+    }
+    if (dg) {
+      const label = el('span', '⚑ ', 'cal-chip cal-gap cell-off');
+      label.append(el('span', 'DigiSac sem cobertura', 'full-label'), el('span', 'sem D', 'mini-label'));
+      label.title = 'Ninguém escalado no DigiSac neste dia' + (rec ? '\n(folga sem substituto)' : '');
       b.append(label);
     }
     if (rec) {
@@ -585,6 +602,14 @@ function paintDashboard(t, start, next) {
       ns: t.gap,
       u: (v) => unit(v, 'alerta', 'alertas'),
       sub: (v) => (v ? list(t.gap) + ' · pendente' + (v > 1 ? 's' : '') : 'Tudo coberto'),
+      cls: (v) => (v ? 'alert' : 'ok'),
+    },
+    {
+      k: 'dg',
+      t: 'DigiSac sem cobertura',
+      ns: t.dg,
+      u: (v) => unit(v, 'alerta', 'alertas'),
+      sub: (v) => (v ? list(t.dg) + ' · sem ninguém no DigiSac' : 'Tudo coberto'),
       cls: (v) => (v ? 'alert' : 'ok'),
     },
     {
