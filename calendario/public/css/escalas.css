@@ -2821,7 +2821,6 @@ body {
 }
 .crc-manual #crc-leave-open {
   justify-self: start;
-  margin-top: 10px;
 }
 .crc-manual .time-dialog form {
   display: grid;
