@@ -2788,19 +2788,10 @@ body {
 .crc-manual .date.is-past {
   opacity: 0.5;
 }
-/* Hoje: contorno e sombra na cor de destaque (azul), número numa bolinha.
-   O feriado é vermelho (fundo e borda); o contorno azul convive com ele. */
-.crc-manual .date.is-today {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
-  border-color: var(--accent);
-  filter: drop-shadow(0 3px 6px color-mix(in srgb, var(--accent) 35%, transparent));
-}
+/* Hoje: fundo azulado suave (sem contorno forte nem sombra) e número numa bolinha preenchida.
+   Se for feriado, o cartão segue vermelho (fundo e borda do .is-holiday); só a bolinha aparece. */
 .crc-manual .date.is-today:not(.is-holiday) {
-  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
-}
-.crc-manual .date.is-holiday.is-today {
-  border-color: var(--danger);
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface));
 }
 .crc-manual .date.is-today .day-num {
   display: inline-grid;
@@ -2812,6 +2803,11 @@ body {
   border-radius: 999px;
   background: var(--accent);
   color: #fff;
+  font-weight: 700;
+}
+/* Chips em cima do fundo azulado: texto um pouco mais escuro para manter o contraste (>= 4,5:1) */
+.crc-manual .date.is-today:not(.is-holiday) .cal-chip {
+  color: color-mix(in srgb, var(--tone) 55%, #000);
 }
 /* Folga do DigiSac: mesma família visual dos avisos "Sábado: 1 agente" e "Folga" */
 .crc-manual .cal-leave {
